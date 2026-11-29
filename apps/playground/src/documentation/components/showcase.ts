@@ -4,6 +4,32 @@ export const showcaseDocumentationExamples: Record<
   string,
   { title: string; description: string; sourceName: string }
 > = localizeDocumentation({
+  WlDescriptions: { title: "documentation.strings.release14DescriptionsExampleTitle", description: "documentation.strings.release14DescriptionsExampleDescription", sourceName: "showcase/WlDescriptions.vue" },
+  WlCopyButton: { title: "documentation.strings.release14CopyExampleTitle", description: "documentation.strings.release14CopyExampleDescription", sourceName: "showcase/WlCopyButton.vue" },
+  WlAvatarGroup: { title: "documentation.strings.release14AvatarGroupExampleTitle", description: "documentation.strings.release14AvatarGroupExampleDescription", sourceName: "showcase/WlAvatarGroup.vue" },
+  WlFieldGroup: { title: "documentation.strings.release14FieldGroupExampleTitle", description: "documentation.strings.release14FieldGroupExampleDescription", sourceName: "showcase/WlFieldGroup.vue" },
+  WlTimeline: { title: "documentation.strings.release14TimelineExampleTitle", description: "documentation.strings.release14TimelineExampleDescription", sourceName: "showcase/WlTimeline.vue" },
+  WlInputOtp: { title: "documentation.strings.release14OtpExampleTitle", description: "documentation.strings.release14OtpExampleDescription", sourceName: "showcase/WlInputOtp.vue" },
+  WlStepper: {
+    title: "documentation.strings.release14StepperScenarioTitle",
+    description: "documentation.strings.release14StepperScenarioDescription",
+    sourceName: "showcase/WlStepper.vue"
+  },
+  WlNavigationMenu: {
+    title: "documentation.strings.release14NavigationScenarioTitle",
+    description: "documentation.strings.release14NavigationScenarioDescription",
+    sourceName: "showcase/WlNavigationMenu.vue"
+  },
+  WlTree: {
+    title: "documentation.strings.release14TreeScenarioTitle",
+    description: "documentation.strings.release14TreeScenarioDescription",
+    sourceName: "showcase/WlTree.vue"
+  },
+  WlTreeSelect: {
+    title: "documentation.strings.release14TreeSelectScenarioTitle",
+    description: "documentation.strings.release14TreeSelectScenarioDescription",
+    sourceName: "showcase/WlTreeSelect.vue"
+  },
   WlContextMenu: { title: "documentation.strings.generatedWlContextMenuTitle", description: "documentation.strings.generatedWlContextMenuDescription", sourceName: "showcase/WlContextMenu.vue" },
   WlTooltip: { title: "documentation.strings.generatedWlTooltipTitle", description: "documentation.strings.generatedWlTooltipDescription", sourceName: "showcase/WlTooltip.vue" },
   WlToolbar: { title: "documentation.strings.generatedWlToolbarTitle", description: "documentation.strings.generatedWlToolbarDescription", sourceName: "showcase/WlToolbar.vue" },

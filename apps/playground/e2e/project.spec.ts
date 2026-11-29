@@ -126,7 +126,9 @@ test("navigates from the design system, opens release anchors and restores the p
   await expect(page).toHaveURL((url) => playgroundRouteParams(url).get("view") === "changelog" && playgroundRouteParams(url).get("lang") === "ru" && url.hash === "#project-changelog");
   await expect(page.getByRole("heading", { name: "История изменений", exact: true })).toBeInViewport();
   const release = history.sections.find((section) => section.version)!;
-  await page.getByRole("navigation", { name: "Версии в истории изменений" }).getByRole("link", { name: release.title, exact: true }).click();
+  const releaseLink = page.getByRole("navigation", { name: "Версии в истории изменений" }).locator(`a[href="#${release.id}"]`);
+  await expect(releaseLink).toHaveAccessibleName(release.prepared ? `${release.version} — подготовлено` : release.title);
+  await releaseLink.click();
   await expect(page).toHaveURL(new RegExp(`#${release.id}$`));
   await page.reload();
   await expect(page.locator(".project-main")).toBeVisible();

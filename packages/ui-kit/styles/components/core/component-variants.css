@@ -8,7 +8,11 @@
     color: var(--wl-text-muted);
     font-weight: normal;
   }
-  .wl-steps:where([data-orientation="vertical"]) { flex-direction: column; align-items: stretch; }
+  .wl-steps:where([data-orientation="vertical"]) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--wl-space-sm);
+  }
   .wl-steps:where([data-orientation="vertical"]) :where(.wl-steps__line) { display: none; }
   .wl-steps__step:where(button) { border: 0; background: transparent; font: inherit; text-align: start; cursor: pointer; }
   .wl-steps__step:where([disabled]) { opacity: .5; cursor: not-allowed; }

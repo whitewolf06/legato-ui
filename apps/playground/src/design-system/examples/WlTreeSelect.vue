@@ -21,6 +21,7 @@ const folders = computed<readonly WlTreeNode[]>(() => [
       v-model="target"
       :nodes="folders"
       name="folder"
+      :placeholder="t('examples.release14.chooseFolder')"
       :aria-labelledby="labelId"
       clearable
       v-bind="preview"

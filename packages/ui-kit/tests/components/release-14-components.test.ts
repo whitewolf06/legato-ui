@@ -73,6 +73,27 @@ describe("Legato UI 1.4 components", () => {
     wrapper.unmount();
   });
 
+  it("shows visible copy feedback and restores the configured label", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    const wrapper = mount(WlCopyButton, { props: { text: "ORD-184", label: "Copy order" } });
+    try {
+      const button = wrapper.get("button");
+      expect(button.text()).toBe("Copy order");
+      await button.trigger("click");
+      await nextTick();
+      expect(button.text()).toBe("Copied");
+      expect(wrapper.get('[role="status"]').text()).toBe("Copied");
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(button.text()).toBe("Copy order");
+      expect(wrapper.get('[role="status"]').text()).toBe("");
+    } finally {
+      wrapper.unmount();
+      vi.useRealTimers();
+    }
+  });
+
   it("pastes a numeric code into a single named field and preserves zero prefixes", async () => {
     const form = document.createElement("form");
     document.body.append(form);
@@ -283,6 +304,13 @@ describe("Legato UI 1.4 components", () => {
     expect(control.element.value).toBe("0973");
     expect(control.element.selectionStart).toBe(2);
     expect(wrapper.emitted("complete")).toEqual([["0973"]]);
+
+    control.element.value = "09873";
+    control.element.setSelectionRange(3, 3);
+    await control.trigger("input");
+    expect(control.element.value).toBe("0983");
+    expect(control.element.selectionStart).toBe(3);
+    expect(wrapper.emitted("complete")).toEqual([["0973"], ["0983"]]);
     wrapper.unmount();
   });
 

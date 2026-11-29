@@ -26,7 +26,7 @@ const primaryExamples = Object.fromEntries(Object.keys(releaseComponentDescripti
     sourceName: `../../design-system/examples/${name}.vue`
   }];
 }));
-const examples = { ...additionalExamples, ...primaryExamples };
+const examples = [...Object.entries(additionalExamples), ...Object.entries(primaryExamples)];
 const accessibility = { ...inputDocumentationAccessibility, ...showcaseDocumentationAccessibility, ...releaseComponentAccessibility };
 
 beforeAll(async () => {
@@ -36,13 +36,12 @@ beforeAll(async () => {
 describe("every component has copyable documentation and individual accessibility rules", () => {
   it("covers every entry in the manifest alongside the dedicated Button guide", () => {
     const names = wlManifest.map((entry) => entry.name).filter((name) => name !== "WlButton").sort();
-    expect(Object.keys(examples).sort()).toEqual(names);
+    expect([...new Set(examples.map(([name]) => name))].sort()).toEqual(names);
     expect(Object.keys(accessibility).sort()).toEqual(names);
-    expect(Object.keys(primaryExamples).filter((name) => name in additionalExamples)).toEqual([]);
     const files = ["inputs", "showcase"].flatMap((group) => readdirSync(join(directory, group)).filter((file) => file.endsWith(".vue")).map((file) => group + "/" + file)).sort();
     expect(Object.values(additionalExamples).map((example) => example.sourceName).sort()).toEqual(files);
   });
-  for (const [name, example] of Object.entries(examples)) it(name + ": the live SFC also compiles as a public consumer", () => {
+  for (const [name, example] of examples) it(name + " " + ("titleKey" in example ? "primary" : "showcase") + ": the live SFC also compiles as a public consumer", () => {
     const primary = "titleKey" in example;
     expect(example.title.trim().length).toBeGreaterThan(primary ? 0 : 8);
     expect(example.title).not.toBe(primary ? example.titleKey : "");

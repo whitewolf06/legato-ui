@@ -5,6 +5,7 @@
     flex-wrap: wrap;
     align-items: stretch;
     gap: var(--wl-space-xs);
+    inline-size: max-content;
     max-inline-size: 100%;
     direction: ltr;
   }
@@ -17,13 +18,14 @@
     margin: 0;
     padding: 0;
     border: 0;
-    outline: none;
     color: transparent;
     -webkit-text-fill-color: transparent;
     caret-color: transparent;
     background: transparent;
     font-size: 16px;
   }
+  /* The visual cells draw focus for this transparent input. */
+  .wl-input-otp__input:focus-visible { outline: none; }
   .wl-input-otp__input::selection { background: transparent; color: transparent; }
   .wl-input-otp__cell {
     display: grid;

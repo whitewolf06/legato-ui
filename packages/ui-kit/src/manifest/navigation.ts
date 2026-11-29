@@ -6,26 +6,26 @@ export const navigationManifest = /* @__PURE__ */ defineComponentManifest([
     category: "navigation",
     description: "A step list and current panel with application-controlled transitions.",
     props: [
-      { name: "items", type: "array", required: true },
-      { name: "clickable", type: "boolean" },
-      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal" },
-      { name: "canGoBack", type: "boolean", default: true },
-      { name: "canGoNext", type: "boolean", default: true },
-      { name: "pt", type: "object" }
+      { name: "items", type: "array", required: true, description: "Ordered step descriptors." },
+      { name: "clickable", type: "boolean", description: "Allow activating a step directly through the step list." },
+      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal", description: "Direction of the step list and its arrow-key navigation." },
+      { name: "canGoBack", type: "boolean", default: true, description: "Allow the default Back action." },
+      { name: "canGoNext", type: "boolean", default: true, description: "Allow the default Next action. Applications own validation." },
+      { name: "pt", type: "object", description: "Attributes for the wrapper, steps, panel and actions." }
     ],
     slots: [{ name: "default" }, { name: "actions" }],
-    emits: [],
-    model: { name: "current", type: "number" }
+    emits: [{ name: "update:current", payload: "number", description: "The zero-based index requested by a step or navigation action." }],
+    model: { name: "current", type: "number", description: "Zero-based index of the current step and panel." }
   },
   {
     name: "WlNavigationMenu",
     category: "navigation",
     description: "A landmark with links and one level of disclosure groups.",
     props: [
-      { name: "items", type: "array", required: true },
-      { name: "label", type: "string" },
-      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal" },
-      { name: "pt", type: "object" }
+      { name: "items", type: "array", required: true, description: "Links and one level of disclosure groups." },
+      { name: "label", type: "string", description: "Accessible name of the navigation landmark." },
+      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal", description: "Layout of the top-level links and groups." },
+      { name: "pt", type: "object", description: "Attributes of the landmark, lists, items, links and disclosures." }
     ],
     slots: [{ name: "link" }],
     emits: []

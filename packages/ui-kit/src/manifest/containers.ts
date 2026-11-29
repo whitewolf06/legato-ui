@@ -7,7 +7,7 @@ export const containersManifest = /* @__PURE__ */ defineComponentManifest([
     category: "containers",
     description: "Joins a field, an action or an add-on with a shared edge.",
     props: [
-      { name: "pt", type: "object" }
+      { name: "pt", type: "object", description: "Attributes of the group, prefix and suffix." }
     ],
     slots: [{ name: "default" }, { name: "prefix" }, { name: "suffix" }],
     emits: []

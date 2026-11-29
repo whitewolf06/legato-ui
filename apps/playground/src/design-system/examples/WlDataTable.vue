@@ -4,7 +4,7 @@ import { WlButton, WlCheckbox, WlDataTable } from "legato-ui";
 import { computed, ref } from "vue";
 import { usePlaygroundI18n } from "../../i18n";
 
-defineProps<{ preview?: Record<string, unknown> }>();
+const props = defineProps<{ preview?: Record<string, unknown> }>();
 const { t } = usePlaygroundI18n();
 interface Order { id: number; total: number; address: string }
 const rows = Array.from({ length: 10000 }, (_, index): Order => ({
@@ -12,6 +12,7 @@ const rows = Array.from({ length: 10000 }, (_, index): Order => ({
   total: 50 + ((index * 137) % 1250),
   address: `${index + 8} Maple Avenue`
 }));
+const displayedRows = computed(() => props.preview?.virtual === false ? rows.slice(0, 24) : rows);
 const columns = computed<readonly WlDataTableColumn<Order>[]>(() => [
   { key: "id", label: t("documentation.strings.virtualOrder"), width: 132, sortable: true, pinned: "start" },
   { key: "address", label: t("documentation.strings.virtualAddress"), width: 210, sortable: true },
@@ -48,7 +49,7 @@ const sortRows: WlDataTableSortFn<Order> = (data, order) => {
     v-model:selection="selection"
     v-model:column-widths="widths"
     :hidden-columns="hiddenColumns"
-    :value="rows"
+    :value="displayedRows"
     :columns="columns"
     :sort-fn="sortRows"
     :aria-label="t('documentation.strings.virtualDataDescription')"
@@ -56,6 +57,7 @@ const sortRows: WlDataTableSortFn<Order> = (data, order) => {
     row-key="id"
     selection-mode="multiple"
     virtual
+    sticky-header
     multi-sort
     resizable-columns
     striped
@@ -64,7 +66,7 @@ const sortRows: WlDataTableSortFn<Order> = (data, order) => {
     <template #toolbar>
       <div class="wl-inline" data-space="md">
         <WlCheckbox v-model="showAddress">{{ t('documentation.strings.virtualShowAddress') }}</WlCheckbox>
-        <WlButton size="sm" @click="table?.scrollToRow(rows.length - 1)">{{ t('documentation.strings.virtualLast') }}</WlButton>
+        <WlButton size="sm" @click="table?.scrollToRow(displayedRows.length - 1)">{{ t('documentation.strings.virtualLast') }}</WlButton>
       </div>
     </template>
     <template #selection-bar="{ selectedKeys, clear }">

@@ -5,8 +5,7 @@ For the package rename and upgrade steps, see the [1.2.0 migration guide](docs/m
 
 ## 1.4.0 — prepared
 
-The candidate is implemented and verified locally. GitHub CI, manual screen-reader
-acceptance, npm publication and site deployment are separate release steps.
+The candidate is implemented and verified locally.
 
 - The component catalog now has 72 components. The ten GAVIAUI-27 additions span compact
   components, step and menu navigation, and shared tree selection.
@@ -15,6 +14,13 @@ acceptance, npm publication and site deployment are separate release steps.
 - Expose selective CSS imports and preserve the full stylesheet entry point.
 - Maintain four active themes. Keep three frozen themes in the package through
   1.x. [Upgrade and theme migration](docs/migration-1.4.0.md)
+
+### Pending release steps
+
+- Complete GitHub CI and manual screen-reader acceptance.
+- Refresh the Playground quality snapshot with `pnpm test:coverage && pnpm quality:update`
+  after separate approval for the coverage run.
+- Publish to npm and deploy the site.
 
 ## Release history
 

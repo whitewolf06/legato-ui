@@ -13,32 +13,39 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
     category: "inputs",
     description: "One form field with visual cells for a short numeric code.",
     props: [
-      { name: "length", type: "number", default: 6 },
-      { name: "disabled", type: "boolean" },
-      { name: "invalid", type: "boolean" },
-      { name: "pt", type: "object" }
+      { name: "length", type: "number", default: 6, description: "Number of digits in the code." },
+      { name: "disabled", type: "boolean", description: "Prevent entry and exclude the value from form submission." },
+      { name: "invalid", type: "boolean", description: "Expose an invalid state on the native input." },
+      { name: "pt", type: "object", description: "Attributes for the wrapper, native input and visual cells." }
     ],
     slots: [],
-    emits: [{ name: "complete" }],
-    model: { name: "modelValue", type: "string" }
+    emits: [
+      { name: "complete" },
+      { name: "update:modelValue", payload: "string", description: "The updated code after editing, which may be incomplete." }
+    ],
+    model: { name: "modelValue", type: "string", description: "Code as a string, including leading zeros." }
   },
   {
     name: "WlTreeSelect",
     category: "inputs",
     description: "A form control for choosing one key from a tree.",
     props: [
-      { name: "nodes", type: "array", required: true },
-      { name: "placeholder", type: "string" },
-      { name: "clearable", type: "boolean" },
-      { name: "disabled", type: "boolean" },
-      { name: "invalid", type: "boolean" },
-      { name: "name", type: "string" },
-      { name: "form", type: "string" },
-      { name: "pt", type: "object" }
+      { name: "nodes", type: "array", required: true, description: "Nested choices with unique keys." },
+      { name: "placeholder", type: "string", description: "Text shown before a choice is made." },
+      { name: "clearable", type: "boolean", description: "Offer a separate clear action." },
+      { name: "disabled", type: "boolean", description: "Prevent interaction and exclude the value from form submission." },
+      { name: "invalid", type: "boolean", description: "Expose a validation error on the trigger." },
+      { name: "name", type: "string", description: "Name of the submitted form value." },
+      { name: "form", type: "string", description: "ID of the associated native form when mounted outside it." },
+      { name: "motion", type: "boolean", description: "Animate the panel. Defaults to WlConfig.motion." },
+      { name: "pt", type: "object", description: "Attributes of the trigger, display and overlay." }
     ],
     slots: [{ name: "node" }, { name: "empty" }],
-    emits: [],
-    model: { name: "modelValue", type: "WlTreeKey | null" }
+    emits: [
+      { name: "update:modelValue", payload: "WlTreeKey | null", description: "The new selected key, or null after clearing the field." },
+      { name: "update:expandedKeys", payload: "readonly WlTreeKey[]", description: "The updated keys of expanded branches." }
+    ],
+    model: { name: "modelValue", type: "WlTreeKey | null", description: "Selected node key, or null when no node is selected." }
   },
   {
     name: "WlTagsInput",

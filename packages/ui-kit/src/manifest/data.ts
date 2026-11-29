@@ -14,11 +14,11 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
     category: "data",
     description: "Render a large list with fixed-height items.",
     props: [
-      { name: "items", type: "array", required: true },
-      { name: "itemHeight", type: "number", required: true },
-      { name: "height", type: "union", default: 320 },
-      { name: "itemKey", type: "union" },
-      { name: "overscan", type: "number", default: 4 }
+      { name: "items", type: "array", required: true, description: "Items available in the list." },
+      { name: "itemHeight", type: "number", required: true, description: "Height of every item in pixels." },
+      { name: "height", type: "union", default: 320, description: "Scrolling viewport height in pixels or as a CSS length." },
+      { name: "itemKey", type: "union", description: "Field or function resolving the stable key of an item." },
+      { name: "overscan", type: "number", default: 4, description: "Additional items rendered on either side of the viewport." }
     ],
     slots: [],
     emits: []
@@ -28,25 +28,33 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
     category: "data",
     description: "A table with optional virtualization, multi-column sorting, selection, and row details.",
     props: [
-      { name: "value", type: "array", required: true },
-      { name: "columns", type: "array", required: true },
-      { name: "rowKey", type: "union" },
-      { name: "selectionMode", type: "enum", values: ["single", "multiple"] },
-      { name: "multiSort", type: "boolean", default: false },
-      { name: "resizableColumns", type: "boolean", default: false },
-      { name: "virtual", type: "union", default: false }
+      { name: "value", type: "array", required: true, description: "All rows available to this table. Fetching and paging belong to the application." },
+      { name: "columns", type: "array", required: true, description: "Typed field and virtual columns." },
+      { name: "rowKey", type: "union", description: "Field or callback returning the stable key of each row." },
+      { name: "selectionMode", type: "enum", values: ["single", "multiple"], description: "Selection behavior. The model stores row keys in both modes." },
+      { name: "multiSort", type: "boolean", default: false, description: "Keep multiple sort entries in priority order." },
+      { name: "resizableColumns", type: "boolean", default: false, description: "Let users resize columns using a pointer or keyboard." },
+      { name: "virtual", type: "union", default: false, description: "Render fixed-height data rows and separate fixed-height detail rows." }
     ],
     slots: [],
-    emits: []
+    emits: [
+      { name: "rowClick", payload: "[detail: WlTableRowClick<Row>]" },
+      { name: "update:sort", payload: "WlDataTableSort", description: "The next sort entry, ordered list of sort entries, or null to clear sorting." },
+      { name: "update:selection", payload: "PropertyKey[]", description: "The updated list of selected row keys." },
+      { name: "update:expanded", payload: "PropertyKey[]", description: "The updated list of expanded row keys." },
+      { name: "update:hiddenColumns", payload: "string[]", description: "The updated list of hidden column keys." },
+      { name: "update:columnWidths", payload: "Record<string, number>", description: "Updated widths in pixels, keyed by column." }
+    ],
+    model: { name: "sort", type: "WlDataTableSort", description: "Active sort entries. An empty sort is represented by null." }
   },
   {
     name: "WlDescriptions",
     category: "data",
     description: "Ordered label and value pairs that adapt to the available width.",
     props: [
-      { name: "items", type: "array", required: true },
-      { name: "columns", type: "enum", values: [1, 2, 3, 4], default: 2 },
-      { name: "pt", type: "object" }
+      { name: "items", type: "array", required: true, description: "Ordered label and value pairs." },
+      { name: "columns", type: "enum", values: [1, 2, 3, 4], default: 2, description: "Maximum number of columns when the container has enough room." },
+      { name: "pt", type: "object", description: "Attributes for the description list, items, terms and values." }
     ],
     slots: [{ name: "value" }, { name: "empty" }],
     emits: []
@@ -56,11 +64,11 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
     category: "data",
     description: "A list of visible avatars with a count of remaining participants.",
     props: [
-      { name: "items", type: "array", required: true },
-      { name: "max", type: "number" },
-      { name: "size", type: "enum", values: [24, 28, 32, 36, 48], default: 32 },
-      { name: "label", type: "string" },
-      { name: "pt", type: "object" }
+      { name: "items", type: "array", required: true, description: "People in display order." },
+      { name: "max", type: "number", description: "Number of avatars shown before the remaining count." },
+      { name: "size", type: "enum", values: [24, 28, 32, 36, 48], default: 32, description: "Avatar size in pixels." },
+      { name: "label", type: "string", description: "Accessible name of the group." },
+      { name: "pt", type: "object", description: "Attributes for the list, individual items and overflow item." }
     ],
     slots: [{ name: "overflow" }],
     emits: []
@@ -70,8 +78,8 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
     category: "data",
     description: "A vertical list of dated events in application-defined order.",
     props: [
-      { name: "items", type: "array", required: true },
-      { name: "pt", type: "object" }
+      { name: "items", type: "array", required: true, description: "Events in the display order chosen by the application." },
+      { name: "pt", type: "object", description: "Attributes for the list, item, marker, date and content." }
     ],
     slots: [{ name: "marker" }, { name: "content" }, { name: "empty" }],
     emits: []
@@ -81,14 +89,18 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
     category: "data",
     description: "An interactive hierarchy with independent focus, selection and expansion.",
     props: [
-      { name: "nodes", type: "array", required: true },
-      { name: "label", type: "string" },
-      { name: "disabled", type: "boolean" },
-      { name: "pt", type: "object" }
+      { name: "nodes", type: "array", required: true, description: "Nested nodes with unique keys." },
+      { name: "label", type: "string", description: "Accessible label for the tree." },
+      { name: "disabled", type: "boolean", description: "Prevent focus and selection of all nodes." },
+      { name: "pt", type: "object", description: "Attributes of the tree and its rendered rows." }
     ],
     slots: [{ name: "node" }, { name: "empty" }],
-    emits: [{ name: "select" }],
-    model: { name: "modelValue", type: "WlTreeKey | null" }
+    emits: [
+      { name: "select" },
+      { name: "update:modelValue", payload: "WlTreeKey | null", description: "The key selected by activating a node." },
+      { name: "update:expandedKeys", payload: "readonly WlTreeKey[]", description: "The updated keys of expanded branches." }
+    ],
+    model: { name: "modelValue", type: "WlTreeKey | null", description: "Selected node key, or null when no node is selected." }
   },
   {
     name: "WlTable",

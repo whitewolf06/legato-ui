@@ -2,9 +2,10 @@
 import { type AriaAttributes, computed, ref, useAttrs, watch } from "vue";
 import type { WlPt } from "../pt-types";
 import type { WlTreeExpose, WlTreeKey, WlTreeNode, WlTreeNodeSlotProps } from "../tree-types";
-import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
+import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
 import { useAnchoredOverlay } from "../utils/anchoredOverlay";
 import { splitInputAttrs } from "../utils/inputAttrs";
+import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
 import { indexWlTree } from "../utils/tree";
 import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
@@ -12,7 +13,7 @@ import WlTree from "./WlTree.vue";
 
 defineOptions({ inheritAttrs: false });
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   /** Nested choices with unique keys. */
   nodes: readonly WlTreeNode[];
   /** Text shown before a choice is made. */
@@ -27,9 +28,11 @@ const props = defineProps<{
   name?: string;
   /** ID of the associated native form when mounted outside it. */
   form?: string;
+  /** Animate the panel. Defaults to WlConfig.motion. */
+  motion?: boolean;
   /** Attributes of the trigger, display and overlay. */
   pt?: WlPt<"treeSelect">;
-}>();
+}>(), { motion: undefined });
 
 const selected = defineModel<WlTreeKey | null>({ default: null });
 const expandedKeys = defineModel<readonly WlTreeKey[]>("expandedKeys", { default: () => [] });
@@ -50,7 +53,9 @@ const ariaInvalid = computed(() => props.invalid || triggerAttrs.value["aria-inv
 const tree = ref<WlTreeExpose>();
 const uid = useWlHydrationId();
 const panelId = `wl-tree-select-${uid}-panel`;
-const selectedLabel = computed(() => selected.value === null ? undefined : indexWlTree(props.nodes).get(selected.value)?.node.label);
+const treeIndex = computed(() => indexWlTree(props.nodes));
+const selectedLabel = computed(() => selected.value === null ? undefined : treeIndex.value.get(selected.value)?.node.label);
+const motion = useWlMotion(computed(() => props.motion));
 const { anchor, panel, visible, style, show, hide } = useAnchoredOverlay({
   onOpen: () => tree.value?.focus(true)
 });
@@ -111,7 +116,7 @@ defineExpose({ focus: (): void => anchor.value?.focus() });
       :aria-label="locale.clear"
       :disabled="disabled"
       @click="clear"
-    ><WlIcon name="close" :size="14" /></button>
+    ><WlIcon name="x" :size="14" /></button>
     <input
       v-if="name && selected !== null"
       type="hidden"
@@ -121,30 +126,38 @@ defineExpose({ focus: (): void => anchor.value?.focus() });
       :disabled="disabled"
     />
     <Teleport to="body">
-      <!-- Tab is delegated from focused rows so navigation resumes at the opener. -->
-      <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
-      <div
-        v-if="visible"
-        ref="panel"
-        v-bind="section('panel')"
-        class="wl-tree-select__panel"
-        :style="style"
-        @keydown.tab="closeAndFocus"
+      <Transition
+        name="wl-pop-motion"
+        :css="motion"
+        @before-leave="markOverlayLeaving"
+        @before-enter="restoreOverlayEntering"
+        @leave-cancelled="restoreOverlayEntering"
       >
-        <WlTree
-          :id="panelId"
-          ref="tree"
-          v-bind="section('tree')"
-          v-model="selected"
-          v-model:expanded-keys="expandedKeys"
-          :nodes="nodes"
-          :label="label"
-          @select="closeAndFocus"
+        <!-- Tab is delegated from focused rows so navigation resumes at the opener. -->
+        <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
+        <div
+          v-if="visible"
+          ref="panel"
+          v-bind="section('panel')"
+          class="wl-tree-select__panel"
+          :style="style"
+          @keydown.tab="closeAndFocus"
         >
-          <template v-if="$slots.node" #node="scope"><slot name="node" v-bind="scope"></slot></template>
-          <template v-if="$slots.empty" #empty><slot name="empty"></slot></template>
-        </WlTree>
-      </div>
+          <WlTree
+            :id="panelId"
+            ref="tree"
+            v-bind="section('tree')"
+            v-model="selected"
+            v-model:expanded-keys="expandedKeys"
+            :nodes="nodes"
+            :label="label"
+            @select="closeAndFocus"
+          >
+            <template v-if="$slots.node" #node="scope"><slot name="node" v-bind="scope"></slot></template>
+            <template v-if="$slots.empty" #empty><slot name="empty"></slot></template>
+          </WlTree>
+        </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

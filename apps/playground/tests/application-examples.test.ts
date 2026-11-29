@@ -21,11 +21,12 @@ describe("application previews", () => {
     });
   });
 
-  it("closes on the backdrop and returns focus to the project link", async () => {
+  it.each(["border", "drag"] as const)("keeps the dialog open on %s and restores focus on backdrop click", async (scenario) => {
     const gallery = mount(ApplicationExampleGallery, { attachTo: document.body });
     try {
       const panel = gallery.get("dialog");
       const dialog = panel.element as HTMLDialogElement;
+      vi.spyOn(dialog, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 80, 600, 400));
       const close = vi.fn(() => {
         dialog.open = false;
         dialog.dispatchEvent(new Event("close"));
@@ -40,7 +41,25 @@ describe("application previews", () => {
       expect(dialog.open).toBe(true);
       await panel.get(".project-preview-header").trigger("click");
       expect(close).not.toHaveBeenCalled();
-      await panel.trigger("click");
+      const outside = { button: 0, clientX: 30, clientY: 40 };
+      if (scenario === "border") {
+        const border = { button: 0, clientX: 100, clientY: 100 };
+        await panel.trigger("pointerdown", border);
+        await panel.trigger("click", border);
+      } else {
+        await panel.get(".project-preview-header").trigger("pointerdown", { button: 0, clientX: 140, clientY: 100 });
+        await panel.trigger("pointerup", outside);
+        // The browser can target the common ancestor when a press crosses the boundary.
+        await panel.trigger("click", outside);
+      }
+      expect(close).not.toHaveBeenCalled();
+      expect(dialog.open).toBe(true);
+      await panel.trigger("pointerdown", outside);
+      await panel.trigger("pointercancel", outside);
+      await panel.trigger("click", outside);
+      expect(close).not.toHaveBeenCalled();
+      await panel.trigger("pointerdown", outside);
+      await panel.trigger("click", outside);
       expect(close).toHaveBeenCalledOnce();
       expect(document.activeElement).toBe(card.element);
     } finally {

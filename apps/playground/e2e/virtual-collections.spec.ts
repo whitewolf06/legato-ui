@@ -12,18 +12,19 @@ function isInsideScrollport(scrollport: Locator, selector: string) {
 
 test("scrolls a 10000-item list through native scrolling and the exposed index action", async ({ page }) => {
   await page.goto("/en/docs/components/WlVirtualList/");
-  const list = page.locator('[data-wl="virtual-list"]');
+  const example = page.getByTestId("ds-example-preview");
+  const list = example.locator('[data-wl="virtual-list"]');
   await expect(list.getByRole("listitem").first()).toHaveAttribute("aria-posinset", "1");
   await list.evaluate((element) => element.scrollTo({ top: 36 * 200 }));
   await expect(list.locator('[aria-posinset="201"]')).toBeAttached();
-  await page.getByRole("button", { name: "Last record" }).click();
+  await example.getByRole("button", { name: "Last record" }).click();
   await expect.poll(() => isInsideScrollport(list, '[aria-posinset="10000"]')).toBe(true);
   expect(await list.getByRole("listitem").count()).toBeLessThan(25);
 });
 
 test("keeps virtual detail rows fixed and exposes interactive column controls", async ({ page }) => {
   await page.goto("/en/docs/components/WlDataTable/");
-  const table = page.locator('[data-wl="data-table"]');
+  const table = page.getByTestId("ds-example-preview").locator('[data-wl="data-table"]');
   await expect(table.getByRole("table")).toHaveAttribute("aria-rowcount", "10001");
   await table.getByRole("button", { name: "Expand row 1", exact: true }).click();
   const detail = table.locator(".wl-data-table__expansion-content");

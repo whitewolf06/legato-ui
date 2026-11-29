@@ -42,10 +42,13 @@ function updateSelection(): void {
 function write(raw: string, caret: number): void {
   const control = input.value;
   if (!control || control.readOnly || props.disabled) return;
-  const next = sanitize(raw);
+  const digits = raw.replace(/\D/g, "");
   const position = sanitize(raw.slice(0, caret)).length;
-  control.value = next;
-  control.setSelectionRange(position, position);
+  const overflow = Math.max(0, digits.length - count.value);
+  // Replace the digits following the edit when the code has no room to grow.
+  const next = digits.slice(0, position) + digits.slice(position + overflow);
+  if (control.value !== next) control.value = next;
+  if (control.selectionStart !== position || control.selectionEnd !== position) control.setSelectionRange(position, position);
   updateSelection();
   if (next !== value.value) {
     model.value = next;

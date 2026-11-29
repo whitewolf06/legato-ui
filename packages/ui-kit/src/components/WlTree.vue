@@ -193,6 +193,12 @@ defineExpose({ focus } satisfies WlTreeExpose);
           :selected="selected === node.key"
         >{{ node.label }}</slot>
       </span>
+      <WlIcon
+        v-if="selected === node.key"
+        class="wl-tree__check"
+        name="check"
+        :size="16"
+      />
     </div>
     <div
       v-if="!rows.length"

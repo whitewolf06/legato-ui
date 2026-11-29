@@ -18,6 +18,7 @@ The catalog now includes 72 components. See the [1.4.0 upgrade guide](docs/migra
 - Add `WlTree` and `WlTreeSelect` with shared nodes and keys, independent selection and expansion, and keyboard navigation. `WlTreeSelect` supports native form submission.
 - Add `WlVirtualList` and `WlDataTable`, opt-in virtualization in Select, MultiSelect and Autocomplete, and optional row expansion, density and sticky columns in Table.
 - Expose selective CSS imports while preserving the existing full stylesheet and token cascade.
+- Expand optional `primitives.css` helpers with flex alignment and wrap attributes, surface variants and padding, text truncation, tabular numerals and semantic text colors.
 
 ### Changed
 
@@ -44,9 +45,20 @@ The catalog now includes 72 components. See the [1.4.0 upgrade guide](docs/migra
 - Distinguish keyboard focus from selected options in WlMultiSelect and align the count with the label in small WlChip instances.
 - Apply distinct semantic tones to component variants and improve status contrast in built-in themes. The Legato palettes use blue for information, amber for warnings and cherry red for destructive actions.
 - Organize component documentation into focused examples with inline controls, live previews and copyable Vue code.
+- Describe the APIs of the twelve new components and add focused Playground examples and controls.
 - Add a searchable component catalog in English and Russian, with shared navigation between documentation, examples and the project landing page.
 - Open the first live example when entering Components. The catalog sidebar lists every component, and the documentation sidebar links to the catalog. Both sections share the landing page width and Font link.
 - Clarify the WlNumberInput manifest description so the catalog loads only the core font subset on first visit.
+
+### Fixed
+
+- Keep the OTP focus ring on the active cell and preserve trailing digits when editing a full code.
+- Distinguish selected tree nodes from pointer hover and keyboard focus in Tree and TreeSelect.
+- Preserve expanded DataTable content when rows update or are sorted.
+- Keep project previews open when a pointer is released on the dialog border or dragged out from inside.
+- Reuse the TreeSelect node index across selections and honor app and instance motion settings in its overlay.
+- Render the clear icon in TreeSelect and add spacing between vertical steps.
+- Show a temporary success label on CopyButton while retaining the live status announcement.
 
 ## 1.3.0 — 2026-11-24
 

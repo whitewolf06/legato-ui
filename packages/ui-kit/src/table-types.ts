@@ -118,11 +118,15 @@ export type WlDataTableSlots<Row extends object = WlTableRow> = {
   toolbar?: (props: {}) => unknown;
   /** Bulk actions for the selected rows. */
   "selection-bar"?: (props: { selectedKeys: readonly PropertyKey[]; clear: () => void }) => unknown;
+  /** Content of a virtual column cell. Narrow unknown values for keys without a row field. */
   [name: `cell-${string}`]: ((props: WlTableCellSlotProps<Row, string>) => unknown) | undefined;
+  /** Custom column heading with the column and current sort state. */
   [name: `header-${string}`]: ((props: WlDataTableHeaderSlotProps<Row>) => unknown) | undefined;
 } & {
+  /** Cells for known row fields preserve the corresponding field value type. */
   [Key in WlTableFieldKey<Row> as `cell-${Key}`]?: (props: WlTableCellSlotProps<Row, Key>) => unknown;
 } & {
+  /** Column headings for known row fields preserve their key domain. */
   [Key in WlTableFieldKey<Row> as `header-${Key}`]?: (props: WlDataTableHeaderSlotProps<Row, Key>) => unknown;
 };
 

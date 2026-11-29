@@ -864,8 +864,8 @@
       "selection-bar": "\"selection-bar\"?: (props: { selectedKeys: readonly PropertyKey[]; clear: () => void }) => unknown;",
       "cell-${string}": "[name: `cell-${string}`]: ((props: WlTableCellSlotProps<Row, string>) => unknown) | undefined;",
       "header-${string}": "[name: `header-${string}`]: ((props: WlDataTableHeaderSlotProps<Row>) => unknown) | undefined;",
-      "cell-${Key}": "{ [Key in WlTableFieldKey<Row> as `cell-${Key}`]?: (props: WlTableCellSlotProps<Row, Key>) => unknown; }",
-      "header-${Key}": "{ [Key in WlTableFieldKey<Row> as `header-${Key}`]?: (props: WlDataTableHeaderSlotProps<Row, Key>) => unknown; }"
+      "cell-${Key}": "{ /** Cells for known row fields preserve the corresponding field value type. */ [Key in WlTableFieldKey<Row> as `cell-${Key}`]?: (props: WlTableCellSlotProps<Row, Key>) => unknown; }",
+      "header-${Key}": "{ /** Column headings for known row fields preserve their key domain. */ [Key in WlTableFieldKey<Row> as `header-${Key}`]?: (props: WlDataTableHeaderSlotProps<Row, Key>) => unknown; }"
     },
     "emits": {
       "rowClick": "[detail: WlTableRowClick<Row>]"
@@ -913,7 +913,11 @@
       "footer": "Footer content spanning all columns.",
       "caption": "Custom accessible table caption.",
       "toolbar": "Filters and actions above the table.",
-      "selection-bar": "Bulk actions for the selected rows."
+      "selection-bar": "Bulk actions for the selected rows.",
+      "cell-${string}": "Content of a virtual column cell. Narrow unknown values for keys without a row field.",
+      "header-${string}": "Custom column heading with the column and current sort state.",
+      "cell-${Key}": "Cells for known row fields preserve the corresponding field value type.",
+      "header-${Key}": "Column headings for known row fields preserve their key domain."
     },
     "eventDescriptions": {
       "rowClick": "Pointer click on a row outside its interactive controls."
@@ -3173,6 +3177,7 @@
       "invalid": "boolean",
       "name": "string",
       "form": "string",
+      "motion": "boolean",
       "pt": "WlPt<\"treeSelect\">"
     },
     "slots": {
@@ -3199,6 +3204,7 @@
       "invalid": "Expose a validation error on the trigger.",
       "name": "Name of the submitted form value.",
       "form": "ID of the associated native form when mounted outside it.",
+      "motion": "Animate the panel. Defaults to WlConfig.motion.",
       "pt": "Attributes of the trigger, display and overlay."
     },
     "slotDescriptions": {

@@ -7,12 +7,28 @@ const flags = new Set([
   "disabled", "loading", "invalid", "active", "indeterminate", "removable", "hoverable",
   "thin", "dot", "closable", "compact", "light", "motion", "multiple"
 ]);
+const additionalControls: Readonly<Record<string, Readonly<Record<string, true | readonly number[]>>>> = {
+  WlDescriptions: { columns: true },
+  WlCopyButton: { iconOnly: true },
+  WlAvatarGroup: { max: [0, 1, 2, 4] },
+  WlInputOtp: { length: [4, 6, 8] },
+  WlStepper: { orientation: true, clickable: true, canGoBack: true, canGoNext: true },
+  WlNavigationMenu: { orientation: true },
+  WlTreeSelect: { clearable: true },
+  WlDataTable: { stickyHeader: true, multiSort: true, resizableColumns: true, striped: true, selectionMode: true },
+  WlVirtualList: { itemHeight: [32, 36, 48], height: [180, 252, 360], overscan: [0, 4, 8] }
+};
 /** Only real public props are exposed; unsupported states are never passed to components. */
 export function stateControls(entry: WlComponentManifest): WlPropManifest[] {
   // These containers belong to App.vue. Their props are configured on that single instance.
   if (entry.name === "WlToast" || entry.name === "WlConfirmDialog") return [];
-  return entry.props.filter((prop) => (axes.has(prop.name) && prop.values?.length)
-    || (flags.has(prop.name) && (prop.type === "boolean")));
+  return entry.props.flatMap((prop) => {
+    const additional = additionalControls[entry.name]?.[prop.name];
+    if (additional && additional !== true) return [{ ...prop, values: additional }];
+    if ((prop.values?.length && (additional || axes.has(prop.name)))
+      || (prop.type === "boolean" && (additional || flags.has(prop.name)))) return [prop];
+    return [];
+  });
 }
 export function stateCases(entry: WlComponentManifest): StateCase[] {
   const cases: StateCase[] = [{ id: "default", get label() {

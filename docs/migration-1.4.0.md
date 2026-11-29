@@ -30,6 +30,11 @@ different pair.
 
 ## Optional changes for existing applications
 
+- Review custom semantic color overrides, including `--wl-info-text` and
+  `--wl-info-soft`. The Legato themes use blue for information, amber for
+  warnings and cherry red for destructive actions.
+- `WlMultiSelect` marks selected options with a checkmark and shows keyboard
+  focus separately. Use the `option` slot to render custom rows.
 - Use [selective CSS imports](guide/getting-started.md#selective-css-imports)
   for entry points that render only a few components.
 - If you use `wl-type-scale`, review controls at sm, md and lg with your

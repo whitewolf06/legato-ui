@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "../../public/project-previews/gallery.css";
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { playgroundLocale } from "../i18n";
 import { playgroundNavigationKey } from "../playground-navigation";
@@ -18,6 +17,7 @@ const initialTheme = ref(theme.value);
 const openTarget = ref<{ view?: string; order?: string }>({});
 const previewWidth = ref<"desktop" | "phone">("desktop");
 let opener: HTMLElement | undefined;
+let pressedOnBackdrop = false;
 
 const copy = computed(() => playgroundLocale.value === "ru"
   ? {
@@ -46,6 +46,7 @@ function show(event: MouseEvent, example: ApplicationExample): void {
     previewWidth.value = "desktop";
   }
   opener = event.currentTarget instanceof HTMLElement ? event.currentTarget : undefined;
+  pressedOnBackdrop = false;
   panel.showModal();
   panel.querySelector<HTMLButtonElement>("[data-project-close]")?.focus();
 }
@@ -55,8 +56,25 @@ function restoreFocus(): void {
   opener = undefined;
 }
 
+function isBackdrop(event: MouseEvent): boolean {
+  const panel = dialog.value;
+  if (!panel?.open || event.target !== panel) return false;
+  const { left, right, top, bottom } = panel.getBoundingClientRect();
+  return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom;
+}
+
+function startBackdropPress(event: PointerEvent): void {
+  pressedOnBackdrop = event.button === 0 && isBackdrop(event);
+}
+
+function cancelBackdropPress(): void {
+  pressedOnBackdrop = false;
+}
+
 function closeOnBackdrop(event: MouseEvent): void {
-  if (event.target === dialog.value && dialog.value?.open) dialog.value.close();
+  const shouldClose = pressedOnBackdrop && isBackdrop(event);
+  pressedOnBackdrop = false;
+  if (shouldClose) dialog.value?.close();
 }
 
 function syncTheme(): void {
@@ -80,11 +98,17 @@ watch(playgroundLocale, () => {
   openTarget.value = {};
 });
 onMounted(() => {
-  dialog.value?.addEventListener("click", closeOnBackdrop);
+  const panel = dialog.value;
+  panel?.addEventListener("pointerdown", startBackdropPress);
+  panel?.addEventListener("pointercancel", cancelBackdropPress);
+  panel?.addEventListener("click", closeOnBackdrop);
   window.addEventListener("message", receive);
 });
 onBeforeUnmount(() => {
-  dialog.value?.removeEventListener("click", closeOnBackdrop);
+  const panel = dialog.value;
+  panel?.removeEventListener("pointerdown", startBackdropPress);
+  panel?.removeEventListener("pointercancel", cancelBackdropPress);
+  panel?.removeEventListener("click", closeOnBackdrop);
   window.removeEventListener("message", receive);
 });
 </script>
@@ -120,7 +144,7 @@ onBeforeUnmount(() => {
       ref="dialog"
       class="project-preview"
       aria-labelledby="project-preview-title"
-      closedby="any"
+      closedby="closerequest"
       @close="restoreFocus"
     >
       <header class="project-preview-header">
@@ -180,3 +204,7 @@ onBeforeUnmount(() => {
     </dialog>
   </div>
 </template>
+
+<style>
+@import "/project-previews/gallery.css";
+</style>

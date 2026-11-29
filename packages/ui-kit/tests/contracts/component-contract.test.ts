@@ -196,7 +196,7 @@ describe("component public contract", () => {
   it("documents the optional motion API for every animated surface", () => {
     for (const name of [
       "WlDialog", "WlConfirmDialog", "WlDrawer", "WlPopover", "WlMenu",
-      "WlSelect", "WlMultiSelect", "WlAutocomplete", "WlDatePicker",
+      "WlSelect", "WlMultiSelect", "WlAutocomplete", "WlTreeSelect", "WlDatePicker",
       "WlCommandPalette", "WlToast"
     ]) {
       const entry = wlManifest.find((component) => component.name === name);

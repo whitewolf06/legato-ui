@@ -14,6 +14,12 @@ describe("public changelog rendering", () => {
     const source = readFileSync(fileURLToPath(new NodeURL("../../../CHANGELOG.md", import.meta.url)), "utf8");
     const document = parseChangelog(source, docsBase);
     expect(document.sections[0]).toMatchObject({ title: "Unreleased", id: "project-unreleased", unreleased: true });
+    const release14 = document.sections.find((section) => section.version === "1.4.0");
+    const release14Notes = release14?.blocks.flatMap((block) => block.kind === "list" ? block.items.map(text) : []);
+    expect(release14Notes).toEqual(expect.arrayContaining([
+      "Preserve expanded DataTable content when rows update or are sorted.",
+      "Keep the OTP focus ring on the active cell and preserve trailing digits when editing a full code."
+    ]));
     const versions = document.sections.filter((section) => section.version).map((section) => section.version);
     // New releases precede the immutable historical tail; publishing must not drop it.
     expect(versions.slice(versions.indexOf("0.9.1"))).toEqual(["0.9.1", "0.8.1", "0.7.1", "0.7.0", "0.6.0", "0.3.0", "0.2.1", "0.2.0", "0.1.0"]);

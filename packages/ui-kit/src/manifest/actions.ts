@@ -14,14 +14,14 @@ export const actionsManifest = /* @__PURE__ */ defineComponentManifest([
     category: "actions",
     description: "Copies text with a status announcement and leaves focus on the action.",
     props: [
-      { name: "text", type: "string", required: true },
-      { name: "label", type: "string" },
-      { name: "ariaLabel", type: "string" },
-      { name: "iconOnly", type: "boolean" },
-      { name: "variant", type: "enum", values: ["primary", "secondary", "ghost", "soft", "link"], default: "secondary" },
-      { name: "size", type: "enum", values: ["xs", "sm", "md", "lg"], default: "md" },
-      { name: "disabled", type: "boolean" },
-      { name: "pt", type: "object" }
+      { name: "text", type: "string", required: true, description: "Plain text sent to the browser clipboard after user activation." },
+      { name: "label", type: "string", description: "Visible button label and fallback accessible name." },
+      { name: "ariaLabel", type: "string", description: "Accessible action name, particularly for icon-only use." },
+      { name: "iconOnly", type: "boolean", description: "Show only the icon." },
+      { name: "variant", type: "enum", values: ["primary", "secondary", "ghost", "soft", "link"], default: "secondary", description: "Visual treatment of the button." },
+      { name: "size", type: "enum", values: ["xs", "sm", "md", "lg"], default: "md", description: "Size of the button." },
+      { name: "disabled", type: "boolean", description: "Prevent activation." },
+      { name: "pt", type: "object", description: "Attributes for the wrapper, native button and live status." }
     ],
     slots: [{ name: "default" }],
     emits: [{ name: "copied" }, { name: "error" }]

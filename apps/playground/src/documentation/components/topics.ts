@@ -64,16 +64,20 @@ const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly st
   WlToast: { preview: [] },
   WlToolbar: { placement: ["orientation", "loop", "disabled"] },
   WlTooltip: { placement: ["placement", "content"], behavior: ["showDelay", "hideDelay", "disabled"] },
-  WlDescriptions: { preview: ["columns"] },
-  WlCopyButton: { appearance: ["iconOnly", "variant", "size"], states: ["disabled"] },
-  WlAvatarGroup: { preview: ["max", "size"] },
-  WlInputOtp: { preview: ["disabled", "invalid"] },
-  WlStepper: { preview: ["orientation"] },
-  WlNavigationMenu: { preview: ["orientation"] },
-  WlTree: { preview: ["disabled"] },
-  WlTreeSelect: { preview: ["clearable", "disabled", "invalid"] },
-  WlDataTable: { behavior: ["multiSort", "resizableColumns", "striped"] },
-  WlVirtualList: { size: ["itemHeight", "overscan"] }
+  WlDescriptions: { appearance: ["columns"], data: [] },
+  WlCopyButton: { appearance: ["iconOnly", "variant", "size"], content: ["text", "label", "ariaLabel"], states: ["disabled"] },
+  WlAvatarGroup: { size: ["size"], limits: ["max"] },
+  WlTimeline: { preview: [], data: [] },
+  WlInputOtp: { limits: ["length"], states: ["disabled", "invalid"] },
+  WlStepper: { appearance: ["orientation", "clickable"], behavior: ["canGoBack", "canGoNext"] },
+  WlNavigationMenu: { placement: ["orientation"], content: ["label"] },
+  WlTree: { states: ["disabled"], content: ["label"], data: [] },
+  WlTreeSelect: { selection: ["clearable", "placeholder"], states: ["invalid", "disabled"], behavior: ["motion"] },
+  WlDataTable: {
+    behavior: ["virtual", "stickyHeader", "resizableColumns"], appearance: ["density", "striped"],
+    selection: ["selectionMode", "multiSort"], states: ["loading"]
+  },
+  WlVirtualList: { size: ["itemHeight", "height"], behavior: ["overscan"], data: ["emptyMessage"] }
 };
 
 export interface ComponentExampleTopic {

@@ -135,6 +135,30 @@ it("renders a regular table with natural details, controls column visibility and
   wrapper.unmount();
 });
 
+it.each(["value", "sort"])("keeps expanded row content mounted when %s changes", async (source) => {
+  const records = [rows[2]!, rows[0]!, rows[1]!];
+  const wrapper = mount(WlDataTable<Row>, {
+    props: {
+      value: records, rowKey: "id", expanded: [2],
+      columns: [{ key: "label", label: "Name", sortable: true }],
+      sortFn: (data) => [...data].sort((left, right) => left.id - right.id)
+    },
+    slots: { expansion: () => h("input", { "aria-label": "Detail draft" }) }
+  });
+  const details = () => wrapper.get(".wl-table__expansion");
+  const originalRow = details().element;
+  await details().get("input").setValue("Unsaved draft");
+
+  const [update, expectedRows] = source === "value"
+    ? [{ value: records.map((row) => ({ ...row, label: `Updated ${row.id}` })) }, ["Updated 2", "Updated 0", "Updated 1"]] as const
+    : [{ sort: { key: "label", direction: "asc" } }, ["Record 0", "Record 1", "Record 2"]] as const;
+  await wrapper.setProps(update);
+  expect(wrapper.findAll("[data-row-index]").map((row) => row.text())).toEqual(expectedRows);
+  expect(details().element).toBe(originalRow);
+  expect(details().get("input").element.value).toBe("Unsaved draft");
+  wrapper.unmount();
+});
+
 it("preserves selection outside the provided rows and separates empty and loading states", async () => {
   const wrapper = mount(WlDataTable<Row>, {
     props: { value: rows.slice(0, 2), columns: [{ key: "label", label: "Name" }], rowKey: "id", selectionMode: "multiple" },

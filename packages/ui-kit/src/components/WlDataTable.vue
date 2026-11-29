@@ -126,10 +126,14 @@ const sticky = computed(() => tableStickyStyles(visibleColumns.value, sideOf, wi
 
 const sortEntries = computed<readonly WlTableSort[]>(() => !sort.value ? [] : "key" in sort.value ? [sort.value] : sort.value);
 const sortedRows = computed(() => props.sortFn && sort.value && sortEntries.value.length ? props.sortFn(props.value, sort.value) : props.value);
-const entries = computed<Entry[]>(() => sortedRows.value.map((row, index) => {
-  const key = tableRowKey(props.rowKey, row, index);
-  return { row, index, key: isTableKey(key) ? key : index, expansionKey: Symbol() };
-}));
+const entries = computed<Entry[]>((previous) => {
+  const expansionKeys = new Map(previous?.map(({ key, expansionKey }) => [key, expansionKey]));
+  return sortedRows.value.map((row, index) => {
+    const candidateKey = tableRowKey(props.rowKey, row, index);
+    const key = isTableKey(candidateKey) ? candidateKey : index;
+    return { row, index, key, expansionKey: expansionKeys.get(key) ?? Symbol() };
+  });
+});
 const selectedKeys = computed(() => new Set(selection.value));
 const availableKeys = computed(() => new Set(entries.value.map((entry) => entry.key)));
 const selectedCount = computed(() => [...selectedKeys.value].filter((key) => availableKeys.value.has(key)).length);

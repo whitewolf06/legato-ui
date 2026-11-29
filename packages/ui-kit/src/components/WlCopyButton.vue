@@ -85,7 +85,7 @@ async function copyText(): Promise<void> {
       @click="copyText"
     >
       <template #icon><WlIcon :name="copied ? 'check' : 'copy'" /></template>
-      <template v-if="!iconOnly" #default><slot :copied="copied">{{ label ?? locale.copy }}</slot></template>
+      <template v-if="!iconOnly" #default><slot :copied="copied">{{ copied ? locale.copied : (label ?? locale.copy) }}</slot></template>
     </WlButton>
     <span v-bind="section('status')" class="wl-visually-hidden" role="status">
       {{ copied ? locale.copied : failed ? locale.copyFailed : "" }}

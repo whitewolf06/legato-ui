@@ -18,6 +18,27 @@ test("submits one OTP field without dropping leading zeros @cross-browser", asyn
   await expect(example.locator("output")).toHaveText("003247");
 });
 
+test("shows OTP focus only on the current digit and preserves trailing digits on edit @cross-browser", async ({ page, baseURL }) => {
+  const example = await openExample(page, baseURL, "WlInputOtp");
+  const otp = example.locator('[data-wl="input-otp"]');
+  const input = otp.getByRole("textbox", { name: "Verification code" });
+  const cells = otp.locator(".wl-input-otp__cell");
+  await input.fill("112312");
+  await input.press("Home");
+  await expect(input).toBeFocused();
+  await expect(input).toHaveCSS("outline-style", "none");
+  await expect(cells.first()).toHaveCSS("outline-style", "solid");
+  const bounds = await otp.boundingBox();
+  const last = await cells.last().boundingBox();
+  expect(Math.abs(bounds!.x + bounds!.width - last!.x - last!.width)).toBeLessThan(1);
+
+  const third = await cells.nth(2).boundingBox();
+  await page.mouse.click(third!.x + third!.width / 2, third!.y + third!.height / 2);
+  await input.press("9");
+  await expect(input).toHaveValue("119312");
+  await expect(cells.nth(3)).toHaveAttribute("data-caret", "true");
+});
+
 test("moves into the accepted step and keeps application validation in control @cross-browser", async ({ page, baseURL }) => {
   const example = await openExample(page, baseURL, "WlStepper");
   const next = example.getByRole("button", { name: "Next", exact: true });
