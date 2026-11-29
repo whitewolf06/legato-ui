@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("WlContextMenu", () => {
   test("keyboard invocation and nested choice", { tag: "@cross-browser" }, async ({ page }) => {
-    await page.goto("/?view=docs&component=WlContextMenu&lang=en&theme=gavia");
+    await page.goto("/?view=docs&component=WlContextMenu&lang=en&theme=legato");
     const target = page.locator("[data-context-example]").first();
     await target.focus();
     await target.press("Shift+F10");

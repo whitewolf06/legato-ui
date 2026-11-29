@@ -21,6 +21,7 @@ import { computed, nextTick, ref, useAttrs, watch } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlMultiSelectModel, WlOptionDisabled, WlOptionGroupChildrenResolver, WlOptionKeyResolver, WlOptionLabel, WlOptionLeaf, WlOptionValue, WlOptionValueResolver, WlSelectionExpose } from "../selection-types";
+import type { WlVirtualOptions } from "../selection-types";
 import type { WlDensity, WlMultiSelectDisplay, WlSizeSm } from "../types";
 import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncement";
 import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
@@ -31,7 +32,8 @@ import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
 import { createOptionGroupKey, optionSections } from "../utils/optionGroups";
 import { optionDisabled as resolveOptionDisabled, optionKey as resolveOptionKey, optionLabel as resolveOptionLabel, optionValue as resolveOptionValue, useWlListbox } from "../utils/options";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
+import { useVirtualOptions } from "../utils/virtualOptions";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
@@ -100,6 +102,8 @@ const props = withDefaults(defineProps<{
   maxSelectedLabels?: number;
   /** List animation; defaults to WlConfig.motion (true). */
   motion?: boolean;
+  /** Render a window of fixed-height option rows. Disabled by default. */
+  virtual?: WlVirtualOptions;
   /** Attributes of internal Legato UI elements. */
   pt?: WlPt<"multiselect">;
 }>(), {
@@ -148,7 +152,8 @@ const query = ref("");
 const groupKey = createOptionGroupKey();
 const section = useWlPt("multiselect", computed(() => props.pt));
 const motion = useWlMotion(computed(() => props.motion));
-const generatedListId = `wl-multiselect-list-${useWlId()}`;
+const uid = useWlHydrationId();
+const generatedListId = `wl-multiselect-list-${uid}`;
 const listAttrs = computed(() => {
   const control = getWlControlProps(mergeWlAttrs(attrGroups.value.inputAttrs, section("hiddenInput")));
   return mergeWlAttrs({ id: generatedListId, "aria-label": control.ariaLabel ?? props.placeholder ?? locale.value.options, "aria-labelledby": control.ariaLabelledby }, section("list"));
@@ -207,11 +212,14 @@ function remove(value: WlOptionValue<Option, TResolver>): void {
   if (props.disabled) return;
   model.value = model.value.filter((current) => !Object.is(current, value));
 }
+const virtualOptions = useVirtualOptions(() => props.virtual, list, () => groups.value);
+const { enabled: virtualEnabled, visibleGroups, itemHeight: optionHeight, before, after } = virtualOptions;
 const { active, optionId, activeDescendant, onKeydown: navigate } = useWlListbox({
   listId: () => String(listAttrs.value.id), count: () => filtered.value.length,
   isDisabled: (index) => props.loading || isDisabled(filtered.value[index] as Option),
   label: (index) => resolveOptionLabel(filtered.value[index] as Option, props.optionLabel),
-  onSelect: choose, onClose: hide, list
+  onSelect: choose, onClose: hide, list,
+  scrollToOption: virtualOptions.scrollToOption, isRendered: virtualOptions.isRendered
 });
 function open(_event?: Event): void {
   if (props.disabled) return;
@@ -248,6 +256,7 @@ useWlResultsAnnouncement({
     class="wl-multiselect"
     :class="[`wl-multiselect--${size}`, { 'is-invalid': invalid, 'is-disabled': disabled, 'is-compact': density === 'compact' }]"
     data-wl="multiselect"
+    :data-wl-uid="uid"
     :data-size="size"
     :data-density="density"
     :aria-busy="loading || undefined"
@@ -372,22 +381,30 @@ useWlResultsAnnouncement({
             ref="list"
             v-bind="listAttrs"
             class="wl-select__list"
+            :class="{ 'wl-select__list--virtual': virtualEnabled && !loading }"
+            :style="virtualEnabled ? { '--wl-virtual-option-height': `${optionHeight}px` } : undefined"
             role="listbox"
             aria-multiselectable="true"
             :aria-busy="loading || undefined"
           >
+            <div
+              v-if="virtualEnabled && !loading && before > 0"
+              role="presentation"
+              aria-hidden="true"
+              :style="{ height: `${before}px` }"
+            ></div>
             <div v-if="loading" v-bind="section('loadingMessage')" class="wl-select__empty wl-select-panel__message">
               <slot name="loading">{{ locale.loading }}</slot>
             </div>
             <div
-              v-for="(group, groupIndex) in groups"
+              v-for="group in visibleGroups"
               v-else
-              :key="groupKey(group.group, groupIndex)"
+              :key="groupKey(group.group, group.groupIndex)"
               :role="group.group !== undefined ? 'group' : undefined"
               :aria-label="group.group !== undefined ? group.label : undefined"
             >
               <div
-                v-if="group.group !== undefined"
+                v-if="group.showHeading && group.group !== undefined"
                 v-bind="section('optionGroup')"
                 class="wl-select__group-label"
                 role="presentation"
@@ -405,6 +422,8 @@ useWlResultsAnnouncement({
                 :key="keyOf(option, index)"
                 class="wl-select__option wl-select-panel__option"
                 role="option"
+                :aria-posinset="virtualEnabled ? index + 1 : undefined"
+                :aria-setsize="virtualEnabled ? filtered.length : undefined"
                 :data-active="active === index"
                 :aria-selected="isSelected(option)"
                 :aria-disabled="isDisabled(option) || undefined"
@@ -429,6 +448,12 @@ useWlResultsAnnouncement({
                 </slot>
               </div>
             </div>
+            <div
+              v-if="virtualEnabled && !loading && after > 0"
+              role="presentation"
+              aria-hidden="true"
+              :style="{ height: `${after}px` }"
+            ></div>
             <div
               v-if="!loading && filtered.length === 0"
               v-bind="section('emptyMessage')"

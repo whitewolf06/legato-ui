@@ -3,16 +3,16 @@
 From 1.2.0 onward the npm name is `legato-ui`. Existing applications can keep their
 old imports with the dependency `"gavia-ui": "npm:legato-ui@^1.2.0"`.
 
-A Vue 3 + TypeScript component library and design system. Plain CSS, seven themes,
-explicit style imports and no runtime dependencies. Vue `^3.4.0` is the only
+A Vue 3 + TypeScript component library and design system. Plain CSS, four active
+themes, explicit style imports and no runtime dependencies. Vue `^3.4.0` is the only
 required peer. TypeScript consumers need TypeScript 5.4 or later.
 
 Source and package archive version: **{{version}}**.
 Prerelease versions use npm `next` after publication; opt in with `legato-ui@next`
 or an exact candidate version. The ordinary install command below selects stable.
-[Documentation](https://whitewolf06.github.io/legato-ui/docs/) ·
-[Русский](https://whitewolf06.github.io/legato-ui/ru/docs/) ·
-[Playground](https://whitewolf06.github.io/legato-ui/) ·
+[Documentation](https://legato-ui.ru/docs/) ·
+[Русский](https://legato-ui.ru/ru/docs/) ·
+[Component catalog](https://legato-ui.ru/docs/components/) ·
 [Repository](https://github.com/whitewolf06/legato-ui) ·
 [Changelog](https://github.com/whitewolf06/legato-ui/blob/main/CHANGELOG.md) ·
 [Migration guides](https://github.com/whitewolf06/legato-ui/blob/main/docs/migration.md)
@@ -51,9 +51,13 @@ import { WlButton } from "legato-ui";
 
 ## Themes and customization
 
-Legato (`legato`), Legato Dark (`legato-dark`), Gavia (`gavia`), Gavia Dark (`gavia-dark`), Classic (`white`), Classic Dark
-(`graphite`) and Newspaper (`newspaper`) share the same components. Import the
-corresponding `legato-ui/themes/<theme>.css` and set `data-wl-theme`.
+Legato (`legato`), Legato Dark (`legato-dark`), Classic (`white`) and
+Classic Dark (`graphite`) are the active themes. Import the corresponding
+`legato-ui/themes/<theme>.css` and set `data-wl-theme`.
+
+Gavia (`gavia`), Gavia Dark (`gavia-dark`) and Newspaper (`newspaper`)
+are deprecated as of 1.4.0. Their CSS imports, identifiers and theme
+configuration remain supported throughout the 1.x line.
 
 Tokens use the stable `--wl-*` namespace. Props, slots and pass-through sections
 let applications extend components; optional `WlConfig` supplies shared locale,
@@ -97,7 +101,7 @@ to preserve mark placement. The stylesheet also registers Gavia Sans and Gavia f
 
 The npm package contains the WOFF2 web fonts and their OFL notices. TTF files and
 the font QA report stay in the source repository. Download the full font family
-from the [font page](https://whitewolf06.github.io/legato-ui/font/); release
+from the [font page](https://legato-ui.ru/font/); release
 attachments, when published, are listed in
 [GitHub Releases](https://github.com/whitewolf06/legato-ui/releases).
 

@@ -59,7 +59,7 @@ usePageAnchor(projectElement);
           :key="section.id"
           class="project-link"
           :href="`#${section.id}`"
-        >{{ section.title }}</a>
+        >{{ section.prepared && section.version ? t('shell.ProjectInfo.preparedVersion', { arg0: section.version }) : section.title }}</a>
       </nav>
       <div class="wl-stack" data-space="md">
         <template v-for="(block, index) in changelog.introduction" :key="index">
@@ -87,6 +87,7 @@ usePageAnchor(projectElement);
           </h3>
           <p v-if="section.date" class="wl-text-small wl-text-muted"><time :datetime="section.date">{{ section.date }}</time></p>
           <p v-if="section.unreleased" class="wl-text-small wl-text-muted">{{ t('shell.ProjectInfo.text364') }}</p>
+          <p v-else-if="section.prepared" class="wl-text-small wl-text-muted">{{ t('shell.ProjectInfo.preparedStatus') }}</p>
         </header>
         <template v-for="(block, index) in section.blocks" :key="index">
           <!-- ChangelogInline renders the heading as accessible text, code and links. -->

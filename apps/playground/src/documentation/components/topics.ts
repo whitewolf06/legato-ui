@@ -55,7 +55,7 @@ const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly st
   WlStatCard: { appearance: ["tone", "progress", "icon"], content: ["label", "value", "description"] },
   WlSteps: { selection: ["clickable", "orientation"] },
   WlSwitch: { appearance: ["size", "labelPosition", "density"], states: ["loading", "invalid", "disabled"] },
-  WlTable: { behavior: ["stickyHeader", "loading"], data: ["emptyMessage"] },
+  WlTable: { behavior: ["stickyHeader", "loading", "expandable"], appearance: ["striped", "density"], data: ["emptyMessage"] },
   WlTabs: { placement: ["orientation"], behavior: ["lazy", "keepAlive"] },
   WlTag: { appearance: ["tone", "removable", "disabled"], size: ["size", "density"] },
   WlTagsInput: { limits: ["max", "allowDuplicates"], states: ["readonly", "invalid", "disabled"] },
@@ -63,7 +63,17 @@ const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly st
   WlTimePicker: { format: ["hourFormat", "minTime", "maxTime"], states: ["size", "invalid", "disabled"] },
   WlToast: { preview: [] },
   WlToolbar: { placement: ["orientation", "loop", "disabled"] },
-  WlTooltip: { placement: ["placement", "content"], behavior: ["showDelay", "hideDelay", "disabled"] }
+  WlTooltip: { placement: ["placement", "content"], behavior: ["showDelay", "hideDelay", "disabled"] },
+  WlDescriptions: { preview: ["columns"] },
+  WlCopyButton: { appearance: ["iconOnly", "variant", "size"], states: ["disabled"] },
+  WlAvatarGroup: { preview: ["max", "size"] },
+  WlInputOtp: { preview: ["disabled", "invalid"] },
+  WlStepper: { preview: ["orientation"] },
+  WlNavigationMenu: { preview: ["orientation"] },
+  WlTree: { preview: ["disabled"] },
+  WlTreeSelect: { preview: ["clearable", "disabled", "invalid"] },
+  WlDataTable: { behavior: ["multiSort", "resizableColumns", "striped"] },
+  WlVirtualList: { size: ["itemHeight", "overscan"] }
 };
 
 export interface ComponentExampleTopic {

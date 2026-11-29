@@ -1,0 +1,18 @@
+@layer wl.components {
+
+  /* ---------- Keyframes ---------- */
+  @keyframes wl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes wl-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}

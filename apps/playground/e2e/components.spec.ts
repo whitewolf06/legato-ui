@@ -278,7 +278,7 @@ test("command palette keeps focus behavior with entry and exit motion", { tag: "
   await expect(page.locator("#palette-open")).toBeFocused();
 });
 
-test("command palette search focus ring stays inside its Gavia panel", { tag: "@cross-browser" }, async ({ page, browserName }, testInfo) => {
+test("command palette search focus ring stays inside its Legato panel", { tag: "@cross-browser" }, async ({ page, browserName }, testInfo) => {
   const trigger = page.locator("#palette-open");
   await trigger.focus();
   await trigger.press("Enter");
@@ -287,7 +287,7 @@ test("command palette search focus ring stays inside its Gavia panel", { tag: "@
   await expect(input).toBeFocused();
   await expect(page.locator(".wl-command-palette")).toHaveCSS("opacity", "1");
 
-  await page.evaluate(() => document.documentElement.setAttribute("data-wl-theme", "gavia"));
+  await page.evaluate(() => document.documentElement.setAttribute("data-wl-theme", "legato"));
   const indicator = await search.evaluate((row) => {
     const panel = row.parentElement!;
     const input = row.querySelector("input")!;
@@ -314,7 +314,7 @@ test("command palette search focus ring stays inside its Gavia panel", { tag: "@
   expect(indicator.inputOutline).toBe("none");
   expect(indicator.radius).toBeGreaterThan(0);
   expect(indicator.contained).toBe(true);
-  await captureChromiumArtifact(page, browserName, { path: testInfo.outputPath("palette-focus-gavia.png") });
+  await captureChromiumArtifact(page, browserName, { path: testInfo.outputPath("palette-focus-legato.png") });
 
   const palette = page.locator(".wl-command-palette");
   const listbox = palette.getByRole("listbox");
@@ -384,7 +384,7 @@ test("toast, confirmation and tooltip remain accessible", { tag: "@cross-browser
 
 // Catalog completeness/drawings are asset contracts; theme rendering has dedicated visual/a11y suites.
 test("the icon catalog size control updates a real SVG", async ({ page }) => {
-  await page.goto(russianPlaygroundUrl("/?view=docs&section=icons&theme=gavia"));
+  await page.goto(russianPlaygroundUrl("/?view=docs&section=icons&theme=legato"));
   await expect(page.locator(".pg-brand .pg-kit-version")).toHaveText(`v${uiKitVersion}`);
   const catalog = page.getByTestId("docs-icon-catalog");
   const drawing = catalog.locator('svg[data-icon="check"]');

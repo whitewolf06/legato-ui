@@ -1,5 +1,8 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { playgroundThemes } from "../src/active-themes";
+
+export const activeShowcaseThemes = playgroundThemes.map((name) => wlDesignThemes.find((theme) => theme.name === name)!);
 
 /** Exercise the same dropdown interaction a playground user performs. */
 export async function chooseDropdownOption(page: Page, control: Locator, label: string): Promise<void> {
@@ -19,7 +22,7 @@ export async function chooseDropdownOption(page: Page, control: Locator, label: 
 
 export async function chooseShowcaseTheme(page: Page, label: string): Promise<void> {
   await chooseDropdownOption(page, page.getByRole("combobox", { name: "Тема оформления", exact: true }), label);
-  const theme = wlDesignThemes.find((item) => item.label === label);
+  const theme = activeShowcaseThemes.find((item) => item.label === label);
   if (!theme) throw new Error("Unknown showcase theme: " + label);
   await expect(page.locator("html")).toHaveAttribute("data-wl-theme", theme.name);
 }

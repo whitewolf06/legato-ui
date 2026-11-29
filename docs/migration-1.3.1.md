@@ -1,6 +1,6 @@
-# Upgrading from Legato UI 1.3.0 to 1.3.1
+# Changes prepared for Legato UI 1.3.1
 
-Update `legato-ui` to `^1.3.1`. Existing imports, props, events, slots and Vue peer requirements carry forward.
+The prepared 1.3.1 fixes are included in 1.4.0. See the [1.4.0 migration guide](migration-1.4.0.md) for the current upgrade instructions. Existing imports, props, events, slots and Vue peer requirements carry forward.
 
 ## Semantic colors
 

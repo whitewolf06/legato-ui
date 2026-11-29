@@ -1,0 +1,10 @@
+@layer wl.components {
+
+  /* ---------- Skeleton ---------- */
+  .wl-skeleton {
+    display: block;
+    border-radius: 5px;
+    background: var(--wl-bg-hover);
+    animation: wl-pulse 1.4s ease-in-out infinite;
+  }
+}

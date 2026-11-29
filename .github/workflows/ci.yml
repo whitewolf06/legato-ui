@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gavia-ci-${{ github.workflow }}-${{ github.ref }}
+  group: legato-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   verify:
@@ -137,7 +137,7 @@ jobs:
           build: "true"
       - name: Build production interaction fixture
         env:
-          GAVIA_E2E_BUILD: "1"
+          LEGATO_E2E_BUILD: "1"
         run: pnpm build:playground
       - name: Set up cached browser
         id: browser-setup
@@ -167,7 +167,7 @@ jobs:
           if-no-files-found: ignore
   visual:
     timeout-minutes: 15
-    name: Reviewed visual regression (desktop/mobile, five themes)
+    name: Reviewed visual regression (desktop/mobile, four active themes)
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -178,7 +178,7 @@ jobs:
           build: "true"
       - name: Build production interaction fixture
         env:
-          GAVIA_E2E_BUILD: "1"
+          LEGATO_E2E_BUILD: "1"
         run: pnpm build:playground
       - name: Set up cached browser
         uses: ./.github/actions/playwright

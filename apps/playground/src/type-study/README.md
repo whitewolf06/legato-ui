@@ -1,15 +1,16 @@
 # Legato Sans — font page
 
 `?view=font` is a separate section of the main playground, accessible from
-the shared header, mobile menu and command palette. Direct links also work
-on GitHub Pages: `/legato-ui/?view=font&theme=gavia#wl-type-weights`.
-Navigation preserves the theme and subpath; the theme is stored in the URL query.
+the shared header, mobile menu and command palette. Open
+`/ru/font/?theme=legato#wl-type-weights` on the primary site or
+`/legato-ui/?view=font&theme=legato#wl-type-weights` on GitHub Pages.
+Navigation preserves the active theme and the site base path.
 
 The page shows Legato Sans 0.6 with three headings, two paragraphs,
 interface labels and amounts, numerals, alphabets and all six weights.
-The hero heading uses Legato Sans in both Legato themes, its Gavia Sans alias in
-both Gavia themes, system sans in Classic / Classic Dark and Georgia in Newspaper.
-Letter, text, numeral and weight specimens below use Legato Sans in all themes.
+The hero heading uses Legato Sans in both Legato themes and system sans in
+Classic and Classic Dark. Letter, text, numeral and weight specimens use
+Legato Sans in all four active themes.
 The presentation and surrounding elements follow the theme tokens.
 Code examples use `--wl-mono`.
 
@@ -56,8 +57,8 @@ Open `http://127.0.0.1:5178/?view=font`.
 
 ## Checks
 
-Navigation: `packages/ui-kit/tests/playground-navigation.test.ts`.
+Navigation: `apps/playground/tests/playground-navigation.test.ts`.
 Interaction and font files: `apps/playground/e2e/font-page.spec.ts`.
 Checks cover Russian/English, both styles, sample weight and size,
-six pairs of faces, seven themes, regular and mobile navigation,
+six pairs of faces, active themes, desktop and mobile navigation,
 absence of old versions and horizontal overflow.

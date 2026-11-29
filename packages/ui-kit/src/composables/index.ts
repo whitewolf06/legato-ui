@@ -20,3 +20,5 @@ export { useWlToast } from "./useWlToast";
 export type { WlToastApi, WlToastController, WlToastOptions } from "./useWlToast";
 export { useWlTypeahead } from "./useWlTypeahead";
 export type { WlTypeaheadOptions } from "./useWlTypeahead";
+export { useWlVirtualizer } from "./useWlVirtualizer";
+export type { WlVirtualItem, WlVirtualizerOptions, WlVirtualizerResult, WlVirtualScrollOptions } from "./useWlVirtualizer";

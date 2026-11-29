@@ -4,6 +4,7 @@ import { createWlTheme, parseWlThemeConfig, type WlThemeConfig, type WlThemeOver
 import { getWlContrastRatio, normalizeWlHex } from "legato-ui/utils";
 import { localizeContrastLabel } from "../design-system/localized-tokens";
 import { translate as t } from "../i18n";
+import { normalizePlaygroundTheme, type PlaygroundTheme } from "../themes";
 
 // Browser-local drafts keep their original palette-only version 1 format.
 export const THEME_DRAFT_SCHEMA_VERSION = 1 as const;
@@ -62,7 +63,7 @@ export interface ThemeContrast {
 }
 export interface ThemeDraft {
   name: string;
-  baseTheme: WlThemeName;
+  baseTheme: PlaygroundTheme;
   palette: ThemePalette;
 }
 interface ThemeSpec extends WlThemeConfig { palette: ThemePalette }
@@ -100,7 +101,7 @@ export function getThemeContrast(palette: ThemePalette, baseTheme: WlThemeName):
 
 export function isThemeNameValid(name: string): boolean {
   try {
-    parseWlThemeConfig({ schemaVersion: 2, name, baseTheme: "gavia" });
+    parseWlThemeConfig({ schemaVersion: 2, name, baseTheme: "legato" });
     return true;
   } catch {
     return false;
@@ -111,7 +112,8 @@ export function parseThemeDraft(value: unknown): ThemeDraft | null {
   if (!value || typeof value !== "object" || !("schemaVersion" in value) || value.schemaVersion !== THEME_DRAFT_SCHEMA_VERSION) return null;
   try {
     const draft = parseWlThemeConfig(value);
-    return { name: draft.name, baseTheme: draft.baseTheme, palette: draft.palette as ThemePalette };
+    const baseTheme = normalizePlaygroundTheme(draft.baseTheme);
+    return baseTheme ? { name: draft.name, baseTheme, palette: draft.palette as ThemePalette } : null;
   } catch {
     return null;
   }

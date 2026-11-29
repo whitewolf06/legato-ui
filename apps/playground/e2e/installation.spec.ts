@@ -9,7 +9,7 @@ test("home installs the published release and documentation uses the current pac
       value: { writeText: async (value: string) => { (window as unknown as { copiedInstallation: string }).copiedInstallation = value; } }
     });
   });
-  await page.goto(russianPlaygroundUrl("/?view=home&theme=gavia"));
+  await page.goto(russianPlaygroundUrl("/?view=home&theme=legato"));
   const install = page.getByTestId("project-npm-status");
   const managers = install.getByRole("group", { name: "Менеджер пакетов для установки" });
   for (const [name, prefix] of [["pnpm", "pnpm add"], ["npm", "npm install"], ["Bun", "bun add"]]) {
@@ -21,7 +21,7 @@ test("home installs the published release and documentation uses the current pac
     await expect(install.getByRole("status")).toHaveText("Команда установки скопирована.");
     expect(await page.evaluate(() => (window as unknown as { copiedInstallation: string }).copiedInstallation)).toBe(command);
   }
-  await page.goto(russianPlaygroundUrl("/?view=docs&theme=gavia"));
+  await page.goto(russianPlaygroundUrl("/?view=docs&theme=legato"));
   const docsManagers = page.getByRole("group", { name: "Менеджер пакетов для установки" });
   for (const [name, prefix] of [["pnpm", "pnpm add"], ["npm", "npm install"], ["Bun", "bun add"]]) {
     await docsManagers.getByRole("button", { name, exact: true }).click();

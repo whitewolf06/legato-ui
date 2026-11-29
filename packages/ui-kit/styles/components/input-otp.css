@@ -1,0 +1,54 @@
+@layer wl.components {
+  .wl-input-otp {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--wl-space-xs);
+    max-inline-size: 100%;
+    direction: ltr;
+  }
+  .wl-input-otp__input {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: transparent;
+    background: transparent;
+    font-size: 16px;
+  }
+  .wl-input-otp__input::selection { background: transparent; color: transparent; }
+  .wl-input-otp__cell {
+    display: grid;
+    place-items: center;
+    inline-size: clamp(1.75rem, 12vw, var(--wl-input-height));
+    min-block-size: var(--wl-input-height);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-corner-input);
+    font: 600 var(--wl-type-control-size)/1 var(--wl-font);
+    font-variant-numeric: tabular-nums;
+    background: var(--wl-bg);
+    color: var(--wl-text);
+  }
+  .wl-input-otp:focus-within .wl-input-otp__cell[data-caret] {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: 1px;
+  }
+  .wl-input-otp:focus-within .wl-input-otp__cell[data-selected] {
+    border-color: var(--wl-focus-color);
+    background: var(--wl-bg-hover);
+  }
+  .wl-input-otp[data-invalid] { --wl-focus-color: var(--wl-focus-invalid-color); }
+  .wl-input-otp[data-invalid] .wl-input-otp__cell { border-color: var(--wl-danger); }
+  .wl-input-otp[data-disabled] .wl-input-otp__cell {
+    background: var(--wl-bg-raised);
+    color: var(--wl-text-3);
+  }
+}

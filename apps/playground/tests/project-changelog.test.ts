@@ -68,12 +68,15 @@ describe("public changelog rendering", () => {
     const source = "# Changelog\n\n## Unreleased\n\n## 1.0.0-rc.1 — prepared\n\n### Changed\n\n- Candidate notes.\n\n## 0.12.1 — 2026-10-12\n\n- Published stable notes.";
     const document = parseChangelog(source, docsBase);
     expect(document.sections[1]).toMatchObject({
-      title: "1.0.0-rc.1 — prepared", unreleased: false
+      title: "1.0.0-rc.1 — prepared", version: "1.0.0-rc.1", prepared: true, unreleased: false
     });
-    expect(document.sections[1]!.version).toBeUndefined();
     expect(document.sections[1]!.date).toBeUndefined();
     expect(document.sections[1]!.blocks).not.toHaveLength(0);
     expect(document.sections[2]).toMatchObject({ version: "0.12.1", date: "2026-10-12" });
+    const prepared = parseChangelog("## 1.4.0 — подготовлено", docsBase).sections[0];
+    const released = parseChangelog("## 1.4.0 — 2026-11-30", docsBase).sections[0];
+    expect(prepared).toMatchObject({ version: "1.4.0", prepared: true, id: released!.id });
+    expect(released?.prepared).toBeUndefined();
   });
 
   it.each(["1.0.0-alpha.1", "1.0.0-beta.1", "1.0.0-rc.1"])("renders a dated %s independently of the stable npm version", (version) => {

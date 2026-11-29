@@ -1,0 +1,5 @@
+@layer wl.components {
+  .wl-select__header { padding: var(--wl-space-xs); }
+  .wl-select__group-label { padding: var(--wl-space-sm); font-weight: 600; color: var(--wl-text-muted); }
+  .wl-multiselect__select-all { display: inline-flex; align-items: center; gap: var(--wl-space-sm); padding: var(--wl-space-xs); }
+}

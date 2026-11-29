@@ -36,7 +36,7 @@ export function gaviaSeoAssets(base = pagesAddress, mode = "production", noindex
       this.emitFile({ type: "asset", fileName: "robots.txt", source: "User-agent: *\nAllow: /\n\nSitemap: " + base + "sitemap.xml\n" });
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' + entries.join("\n") + "</urlset>\n" });
       this.emitFile({ type: "asset", fileName: "route-manifest.json", source: JSON.stringify({ base: deploymentBase, home: hosted ? "catalog" : "home", routes }, null, 2) + "\n" });
-      const summary = ["# Legato UI", "", "> Independent Vue 3 and TypeScript components with explicit CSS and seven themes.", "", "Vue ^3.4.0 is the only required peer. Import CSS explicitly; router and business state belong to the consumer.", "", "## Guides",
+      const summary = ["# Legato UI", "", "> Independent Vue 3 and TypeScript components with explicit CSS and four active themes. Three deprecated themes retain package support.", "", "Vue ^3.4.0 is the only required peer. Import CSS explicitly; router and business state belong to the consumer.", "", "## Guides",
         ...documentationGuideSections.map((section) => `- [${section}](${base}docs/${section}/)`), "", "## Components", ...components.map((name) => `- [${name}](${base}docs/components/${name}/)`), "", "## Reference", `- [Full text](${base}llms-full.txt)`, "- [Canonical repository](https://github.com/whitewolf06/legato-ui)", ""].join("\n");
       this.emitFile({ type: "asset", fileName: "llms.txt", source: summary });
       const directory = new URL("../../../docs/guide/", import.meta.url);

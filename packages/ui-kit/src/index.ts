@@ -1,5 +1,8 @@
 export * from "./components";
 export * from "./types";
+export type { WlAvatarGroupItem, WlDescriptionItem, WlTimelineItem } from "./display-types";
+export type { WlNavigationMenuGroup, WlNavigationMenuItem, WlNavigationMenuLink, WlStepperActionsSlotProps, WlStepperPanelSlotProps } from "./workflow-types";
+export type { WlTreeExpose, WlTreeKey, WlTreeNode, WlTreeNodeSlotProps } from "./tree-types";
 export * from "./design-system";
 export { WL_ICON_NAMES } from "./icons.generated";
 export { resolveWlIconName } from "./iconNames";

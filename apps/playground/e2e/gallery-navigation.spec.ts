@@ -71,7 +71,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   pageErrors.set(page, errors);
   page.on("pageerror", (error) => errors.push(error.message));
   // The former gallery URL remains a supported alias, including the Pages prefix.
-  const docsUrl = new URL("?view=components&theme=gavia", baseURL ?? "http://127.0.0.1:4173/").href;
+  const docsUrl = new URL("?view=components&theme=legato", baseURL ?? "http://127.0.0.1:4173/").href;
   await page.goto(russianPlaygroundUrl(docsUrl), { waitUntil: "domcontentloaded" });
   // The SPA bootstrap and Docs chunk can finish after the static document loads.
   await page.getByTestId("docs-page").waitFor({ state: "visible" });

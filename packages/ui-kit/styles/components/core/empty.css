@@ -1,0 +1,33 @@
+@layer wl.components {
+
+  /* ---------- Empty ---------- */
+  .wl-empty {
+    border: 2px dashed var(--wl-border);
+    border-radius: var(--wl-radius-lg);
+    padding: calc(36 * var(--wl-space-unit)) calc(20 * var(--wl-space-unit));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--wl-text-3);
+  }
+  .wl-empty__icon {
+    color: var(--wl-text-3);
+    margin-bottom: calc(6 * var(--wl-space-unit));
+  }
+  .wl-empty__title {
+    font-size: var(--wl-component-subheading-font-size, 13.5px);
+    font-weight: 600;
+    color: var(--wl-text-2);
+  }
+  .wl-empty__desc {
+    font-size: var(--wl-component-small-font-size, 12.5px);
+    line-height: 1.55;
+    color: var(--wl-text-muted);
+    max-width: var(--wl-empty-description-max-width);
+    margin-top: var(--wl-space-xs);
+  }
+  .wl-empty__action {
+    margin-top: calc(14 * var(--wl-space-unit));
+  }
+}

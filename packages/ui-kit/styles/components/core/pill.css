@@ -1,0 +1,56 @@
+@layer wl.components {
+
+  /* ---------- Pill ---------- */
+  .wl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--wl-space-unit));
+    width: fit-content;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    height: 22px;
+    padding: 0 calc(10 * var(--wl-space-unit));
+    border-radius: 11px;
+    font-size: var(--wl-component-small-font-size, 11.5px);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .wl-pill__label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .wl-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
+  }
+  .wl-pill--neutral {
+    background: var(--wl-bg-hover);
+    color: var(--wl-text-2);
+  }
+  .wl-pill--info {
+    background: var(--wl-accent-soft);
+    color: var(--wl-text-accent);
+  }
+  .wl-pill:where([data-tone="info"]) {
+    background: var(--wl-info-soft);
+    color: var(--wl-info-text);
+  }
+  .wl-pill--ok {
+    background: var(--wl-success-soft);
+    color: var(--wl-ok-text);
+  }
+  .wl-pill--warn {
+    background: var(--wl-warn-soft);
+    color: var(--wl-warn-text);
+  }
+  .wl-pill--err {
+    background: var(--wl-danger-soft);
+    color: var(--wl-text-danger);
+  }
+}

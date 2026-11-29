@@ -1,0 +1,35 @@
+@layer wl.components {
+
+  /* ---------- Tooltip ---------- */
+  .wl-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: var(--wl-overlay-z);
+  }
+  .wl-tooltip__text {
+    display: block;
+    background: var(--wl-tooltip-bg);
+    color: var(--wl-tooltip-text);
+    font-size: var(--wl-component-small-font-size, 11.5px);
+    font-weight: 500;
+    padding: var(--wl-space-xs) calc(9 * var(--wl-space-unit));
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: var(--wl-shadow-card);
+  }
+  .wl-tooltip__arrow {
+    display: none;
+  }
+
+  .wl-dialog-host,
+  .wl-drawer-host {
+    position: fixed;
+    inset: 0;
+    z-index: var(--wl-mask-z);
+    pointer-events: none;
+  }
+  .wl-dialog-host > .wl-dialog,
+  .wl-drawer-host > .wl-drawer {
+    pointer-events: auto;
+  }
+}

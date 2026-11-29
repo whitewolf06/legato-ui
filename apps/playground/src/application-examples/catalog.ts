@@ -72,13 +72,11 @@ export function applicationExample(id: string | null): ApplicationExample | unde
 }
 
 export function applicationExampleHref(
-  id: ApplicationExampleId, locale: PlaygroundLocale, options: { theme?: WlThemeName; view?: string; order?: string } = {}
+  id: ApplicationExampleId, locale: PlaygroundLocale, options: { embed?: boolean; theme?: WlThemeName; view?: string; order?: string } = {}
 ): string {
   const query = new URLSearchParams({ app: id, lang: locale });
-  if (options.theme) {
-    query.set("embed", "1");
-    query.set("theme", options.theme);
-  }
+  if (options.embed) query.set("embed", "1");
+  if (options.theme) query.set("theme", options.theme);
   if (options.view) query.set("view", options.view);
   if (options.order) query.set("order", options.order);
   return import.meta.env.BASE_URL + "examples/?" + query.toString();

@@ -4491,7 +4491,7 @@
       "layer": "foundation",
       "type": "string",
       "category": "typography",
-      "description": "Compatibility value for font-component-inherit.",
+      "description": "At the root, inherit gives the custom property its guaranteed-invalid value so component CSS uses its fallback. The optional type scale assigns a semantic role to each participating component alias.",
       "value": "inherit"
     },
     {

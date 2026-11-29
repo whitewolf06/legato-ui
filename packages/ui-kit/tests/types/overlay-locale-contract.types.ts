@@ -1,6 +1,6 @@
 import type {
   WlConfirmApi, WlConfirmOptions, WlDatePickerLocale, WlFilterBarExpose, WlFilterBarSlots,
-  WlLocale, WlLocaleInput, WlPopoverExpose, WlResolvedLocale, WlToastApi, WlToastOptions
+  WlLocale, wlLocaleEn, WlLocaleInput, wlLocaleRu, WlPopoverExpose, WlResolvedLocale, WlToastApi, WlToastOptions
 } from "../../src";
 /** Compile-only public overlay, locale, service-routing and model-modifier assertions. */
 import {
@@ -13,6 +13,18 @@ import {
 type DialogProps = InstanceType<typeof WlDialog>["$props"];
 type DrawerProps = InstanceType<typeof WlDrawer>["$props"];
 type FilterProps = InstanceType<typeof WlFilterBar>["$props"];
+
+export function checkLegacyNormalizedLocale() {
+  const {
+    copy, copied, copyFailed, avatarGroup, avatarGroupMore, previousStep, nextStep,
+    expandRow, collapseRow, expandRowColumn, resizeColumn, ...legacy
+  } = normalizeWlLocale();
+  const en: typeof wlLocaleEn = legacy;
+  const ru: typeof wlLocaleRu = legacy;
+  const normalized: ReturnType<typeof normalizeWlLocale> = legacy;
+  return [en, ru, normalized, copy, copied, copyFailed, avatarGroup, avatarGroupMore,
+    previousStep, nextStep, expandRow, collapseRow, expandRowColumn, resizeColumn];
+}
 
 export function overlayLocaleConsumerTypes(
   popover: InstanceType<typeof WlPopover>, filters: InstanceType<typeof WlFilterBar>

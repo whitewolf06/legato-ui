@@ -11,6 +11,7 @@ const rows = computed<MaterialRow[]>(() => [
 ]);
 const sort = ref<WlTableSort | null>(null);
 const selection = ref<PropertyKey[]>([]);
+const expanded = ref<PropertyKey[]>([]);
 const sortRows: WlTableSortFn<MaterialRow> = (value, order) => [...value].sort((left, right) => {
   const result = (order.key === "name" ? left.name : left.status).localeCompare(order.key === "name" ? right.name : right.status);
   return order.direction === "asc" ? result : -result;
@@ -22,6 +23,7 @@ const sortRows: WlTableSortFn<MaterialRow> = (value, order) => [...value].sort((
     <WlTable
       v-model:sort="sort"
       v-model:selection="selection"
+      v-model:expanded="expanded"
       :columns="[
         { key: 'name', label: t('examples.material_0074'), sortable: true },
         { key: 'status', label: t('examples.status_0067'), sortable: true }
@@ -33,6 +35,9 @@ const sortRows: WlTableSortFn<MaterialRow> = (value, order) => [...value].sort((
       :sort-fn="sortRows"
       :pt="{ root: { style: { overflowX: 'auto' } } }"
       v-bind="preview"
-    ><template #cell-status="{ value }"><WlPill tone="info" :label="String(value)" /></template></WlTable>
+    >
+      <template #cell-status="{ value }"><WlPill tone="info" :label="String(value)" /></template>
+      <template #expansion="{ row }"><p>{{ row.name }} · {{ row.status }}</p></template>
+    </WlTable>
   </div>
 </template>

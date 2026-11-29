@@ -112,6 +112,14 @@ function numericControl(entry: WlComponentManifest, prop: WlPropManifest): Docum
     numberMax = 2;
   }
   if (entry.name === "WlIcon" && prop.name === "size") numberMax = 128;
+  if (entry.name === "WlVirtualList" && prop.name === "itemHeight") {
+    numberMin = 24;
+    numberMax = 100;
+  }
+  if (entry.name === "WlVirtualList" && prop.name === "overscan") {
+    numberMin = 0;
+    numberMax = 16;
+  }
   return { ...prop, editor: "number", numberMin, numberMax, numberStep };
 }
 

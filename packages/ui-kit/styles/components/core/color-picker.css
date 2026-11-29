@@ -1,0 +1,72 @@
+@layer wl.components {
+  /* ---------- ColorPicker ---------- */
+  .wl-color-picker {
+    display: inline-flex;
+    flex-direction: column;
+    gap: calc(10 * var(--wl-space-unit));
+  }
+  .wl-color-picker__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wl-colorpick-gap);
+    max-width: var(--wl-color-picker-max-width);
+  }
+  .wl-color-picker__sw {
+    width: var(--wl-colorpick-sw);
+    height: var(--wl-colorpick-sw);
+    border-radius: var(--wl-radius-sm);
+    border: 1px solid var(--wl-ink-a08);
+    cursor: pointer;
+    transition:
+      transform var(--wl-dur-1) var(--wl-ease),
+      box-shadow var(--wl-dur-1) var(--wl-ease);
+  }
+  .wl-color-picker__sw:hover {
+    transform: scale(1.1);
+  }
+  .wl-color-picker__sw:disabled {
+    cursor: not-allowed;
+  }
+  .wl-color-picker.is-disabled {
+    opacity: 0.5;
+  }
+  .wl-color-picker__sw:disabled:hover {
+    transform: none;
+  }
+  .wl-color-picker__sw.is-selected {
+    box-shadow:
+      0 0 0 1px var(--wl-accent),
+      var(--wl-focus-ring);
+  }
+  .wl-color-picker[data-size="sm"] .wl-color-picker__sw {
+    width: var(--wl-colorpick-sw-sm);
+    height: var(--wl-colorpick-sw-sm);
+  }
+  .wl-color-picker__hex {
+    width: 112px;
+    height: var(--wl-input-height-sm);
+    padding: 0 calc(10 * var(--wl-space-unit));
+    font-family: var(--wl-mono);
+    font-size: var(--wl-component-control-font-size, 12.5px);
+    color: var(--wl-text);
+    background: var(--wl-bg);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-radius-sm);
+    transition:
+      border-color var(--wl-dur-2) var(--wl-ease),
+      box-shadow var(--wl-dur-2) var(--wl-ease);
+  }
+  .wl-color-picker__hex::placeholder {
+    color: var(--wl-text-3);
+  }
+  .wl-color-picker__hex:focus {
+    border-color: var(--wl-accent);
+    box-shadow: var(--wl-focus-ring);
+  }
+  .wl-color-picker__hex.is-invalid {
+    border-color: var(--wl-danger);
+  }
+  .wl-color-picker__hex.is-invalid:focus {
+    box-shadow: var(--wl-focus-ring-danger);
+  }
+}

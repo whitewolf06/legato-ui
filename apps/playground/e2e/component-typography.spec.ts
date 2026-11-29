@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { playgroundThemes } from "../src/active-themes";
 
 const sizes = [
   [".wl-card__title", 14, 22], [".wl-card__subtitle", 12.5, 14], [".wl-card__content", 13.5, 18],
@@ -8,7 +8,7 @@ const sizes = [
   [".wl-select__label", 13.5, 18], [".wl-multiselect__chip-label", 12, 14]
 ] as const;
 
-for (const { name: theme } of wlDesignThemes) {
+for (const theme of playgroundThemes) {
   test(`${theme}: semantic component typography is opt-in and enlarged text fits @cross-browser`, async ({ page }) => {
     await page.goto(`/?view=docs&section=typography&theme=${theme}&lang=en`, { waitUntil: "domcontentloaded" });
     const example = page.getByTestId("semantic-component-example");
@@ -72,7 +72,7 @@ async function openSelectList(page: Page, control: Locator) {
   return list;
 }
 
-for (const { name: theme } of wlDesignThemes) {
+for (const theme of playgroundThemes) {
   test(`${theme}: selection typography retains 1.2 field, option and chip sizes`, async ({ page }) => {
     const fixture = await selectTypographyFixture(page, theme);
     const group = fixture.getByTestId("scaled-selects");
@@ -206,7 +206,7 @@ test("selection typography stays local to the section and its teleported panels"
   await expect(suggestions.getByRole("option").first()).toHaveCSS("font-size", "20px");
   await fixture.getByLabel("Local scale").uncheck();
   await group.evaluate((el) => {
-    el.setAttribute("data-wl-theme", "newspaper");
+    el.setAttribute("data-wl-theme", "white");
     el.style.setProperty("--wl-input-font-size", "17px");
   });
   expect(await fontSizes(group.locator('[data-placeholder="true"]'))).toEqual(["17px", "17px"]);

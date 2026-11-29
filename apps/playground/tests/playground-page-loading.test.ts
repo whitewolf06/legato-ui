@@ -64,8 +64,8 @@ beforeEach(async () => {
   pages.waits.clear();
   await setPlaygroundLocale("en");
   await ensurePlaygroundMessages(["documentation", "examples", "changelog"], "en");
-  playgroundThemePreference.value = "gavia";
-  window.history.replaceState(null, "", "/?lang=en&theme=gavia");
+  playgroundThemePreference.value = "legato";
+  window.history.replaceState(null, "", "/?lang=en&theme=legato");
   vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 });
 afterEach(async () => {
@@ -137,7 +137,7 @@ describe("Playground page loading", () => {
     const app = await openApp();
     const docs = deferred();
     pages.waits.set("docs", docs.promise);
-    window.history.replaceState(null, "", "/?view=docs&lang=en&theme=gavia");
+    window.history.replaceState(null, "", "/?view=docs&lang=en&theme=legato");
     window.dispatchEvent(new PopStateEvent("popstate"));
     await flushPromises();
     expect(app.find('[data-page="home"]').exists()).toBe(true);

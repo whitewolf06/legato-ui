@@ -91,34 +91,35 @@ modes. Vue Router belongs only to the Playground, never the library runtime.
 
 ## Playground theme
 
-System mode uses Legato in light mode and Legato Dark in dark mode. The selector lists Legato, Legato Dark, Gavia, Gavia Dark, Classic, Classic Dark and Newspaper from the public `wlDesignThemes` catalogue.
+System mode uses Legato in light mode and Legato Dark in dark mode. The selector
+offers Legato, Legato Dark, Classic and Classic Dark.
 
 The `theme` parameter preserves direct links. For example,
 `/legato-ui/docs/colors/?theme=white` loads Classic;
-`theme=graphite` loads Classic Dark, and `theme=gavia-dark` loads Gavia Dark.
+`theme=graphite` loads Classic Dark. Legacy links and saved preferences map
+`gavia` to `legato`, `gavia-dark` to `legato-dark` and `newspaper` to `white`.
 The displayed Classic / Classic Dark names do not rename legacy query or CSS
 identifiers. Selecting a theme updates this parameter while preserving the
 section, hash and other parameters. Back/Forward restores the page's theme.
-Invalid links fall back to the saved preference, then to system mode. All CSS files are imported explicitly before Vue
-starts.
+Invalid links fall back to the saved preference, then to system mode. Theme CSS
+is imported explicitly before Vue starts.
 
 The top right of the first screen has a ghost `WlIconButton` with a 32 px sun
 or moon icon and a 44 × 44 px hit area. Its regular state has no background;
-a visible outline marks focus. It switches Legato ↔ Legato Dark, Gavia ↔ Gavia Dark and Classic ↔
-Classic Dark. From Newspaper it switches to Classic Dark; selecting it again
-returns to Newspaper. The icon indicates the destination light or dark theme.
+a visible outline marks focus. It switches Legato ↔ Legato Dark and Classic ↔
+Classic Dark. The icon indicates the destination light or dark theme.
 
 The library retains Classic as the base values in `styles/base.css` and the
 JavaScript resolver default. To use Legato in an application, import
 `legato-ui/styles/fonts/legato.css` and `legato-ui/themes/legato.css`, then set
 `data-wl-theme="legato"` on `html`. The dark variant uses `legato-dark` for the
-CSS filename and attribute. Gavia and Gavia Dark remain available through their
-existing theme IDs. See the [theme guide](../guide/theming.md).
-The Docs installation example shows the current package with Classic.
-The home installation command and runnable online examples use the confirmed npm release.
+CSS filename and attribute. The three frozen themes retain their public IDs and
+CSS imports in the 1.x package. See the [theme guide](../guide/theming.md).
+The Docs installation example uses Legato. Installation links and online
+examples use the confirmed npm release. The live Playground uses the source version.
 
-Both Legato themes show the printed arch on paper. Gavia, Classic and Newspaper
-use the daytime lake panorama. Gavia Dark and Classic Dark load its night version
+Both Legato themes show the printed arch on paper. Classic uses the daytime lake
+panorama. Classic Dark loads its night version
 on demand. When the View Transitions API is available,
 theme switching creates one transition for the whole page. Otherwise colour
 tokens apply immediately and the hero image crossfades. The night layer appears
@@ -132,7 +133,7 @@ themes use forest and reed illustrations. Content, links, installation commands 
 the same sources in every theme. Images contain no text and are hidden from
 screen readers.
 
-In Gavia, text over photographs uses the primary dark colour. Project-card
+In the Classic themes, text over photographs uses the readable foreground colour. Project-card
 background images have 0.5 opacity, and links keep their underline. This keeps
 text readable over dark areas of the forest and grain images; there is no
 separate white panel over the first screen.
@@ -297,7 +298,7 @@ remain separately authorized acceptance steps.
 
 Targeted Vitest checks cover the manifest, consumer-code compilation, legacy
 routes and active-heading selection. E2E scenarios cover real navigation through
-the public component manifest, files/dates/overlays, 320 px, all seven themes and scrollspy. See the
+the public component manifest, files/dates/overlays, 320 px, four active themes and scrollspy. See the
 [DatePicker contract: single date and range](../guide/date-picker.md).
 
 Record Docs changes under Unreleased in the root changelog. Package documentation

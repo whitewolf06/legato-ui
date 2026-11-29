@@ -2,7 +2,7 @@ import { wlManifest } from "legato-ui";
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { documentationRoutes, gaviaSeoAssets } from "../build/seo-assets";
-import { stackBlitzFields } from "../src/design-system/stackblitz";
+import { stackBlitzFields, stackBlitzRequiredVersion } from "../src/design-system/stackblitz";
 import { documentationGuide, documentationGuideHeadingId, documentationGuideSections } from "../src/documentation/guides";
 import { loadDocumentationSearch, searchDocumentation } from "../src/documentation/search";
 
@@ -45,6 +45,14 @@ it("builds an editable public consumer from the exact copied SFC", () => {
   expect(legacy["project[files][src/main.ts]"]).toContain('import "legato-ui/themes/gavia.css"');
   const feedback = stackBlitzFields("const toast = useWlToast(); const confirm = useWlConfirm();", "1.3.0");
   expect(feedback["project[files][src/main.ts]"]).toContain("h(App), h(WlToast), h(WlConfirmDialog)");
+});
+
+it("requires the version that exports the imported example components", () => {
+  const prepared = 'import { WlButton,\n WlTreeSelect as Tree, type WlTreeNode } from "legato-ui";';
+  expect(stackBlitzRequiredVersion(prepared, "1.3.0")).toBe("1.4.0");
+  expect(stackBlitzRequiredVersion(prepared, "1.4.0")).toBeUndefined();
+  expect(stackBlitzRequiredVersion(prepared, "1.10.0")).toBeUndefined();
+  expect(stackBlitzRequiredVersion('import { WlButton, WlTooltip } from "legato-ui";', "1.3.0")).toBeUndefined();
 });
 
 it("emits canonical multilingual sitemap, prerender input and complete machine-readable API prose", () => {

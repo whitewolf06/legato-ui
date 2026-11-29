@@ -31,6 +31,7 @@ report. Inspect the generated diff. The frozen
 Classic, Classic Dark and Newspaper; do not rewrite the fixture to silence a
 compatibility failure. Theme CSS is covered by `legato-ui/themes/*.css`.
 
-Preview affected states in all seven themes. Browser and visual checks require
+Preview affected states in the four active themes. Token and contrast checks
+cover the three frozen themes too. Browser and visual checks require
 separate authorization, and PNG changes require inspection of their diffs.
 Consumer overrides are described in [the theming guide](../guide/theming.md).

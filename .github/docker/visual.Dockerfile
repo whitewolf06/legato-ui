@@ -11,5 +11,5 @@ RUN node -e "const [major, minor] = process.versions.node.split('.').map(Number)
 COPY . .
 ENV CI=1
 ENV GAVIA_E2E_PRODUCTION=1
-RUN pnpm build && GAVIA_E2E_BUILD=1 pnpm build:playground
+RUN pnpm build && LEGATO_E2E_BUILD=1 pnpm build:playground
 CMD ["pnpm", "exec", "playwright", "test", "-c", "apps/playground/playwright.visual.linux.config.ts"]

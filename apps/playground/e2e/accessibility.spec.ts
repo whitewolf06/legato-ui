@@ -1,10 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test, type TestInfo } from "@playwright/test";
-import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { playgroundThemes } from "../src/active-themes";
 import { russianPlaygroundUrl } from "./playground-url";
 import { chooseDropdownOption } from "./select-helpers";
 
-const themes = wlDesignThemes.map(({ name }) => name);
 // axe executes in Chromium once; behavior remains covered by all browser projects.
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
@@ -95,7 +94,7 @@ const interactiveCases: AuditCase[] = [
   { component: "WlDialog", open: auditOpenDialog }
 ];
 
-for (const theme of themes) {
+for (const theme of playgroundThemes) {
   for (const view of ["home", "font"] as const) {
     test(`${theme}: ${view} page meets automated WCAG 2.2 AA checks`, async ({ page, baseURL }, testInfo) => {
       await page.goto(russianPlaygroundUrl(showcaseUrl(baseURL, view, theme)), { waitUntil: "domcontentloaded" });

@@ -151,6 +151,14 @@ export function renderPrimitiveCss(catalog) {
   }
   if (catalog.componentTypography) {
     lines.push(`  .wl-type-scale { ${Object.entries(catalog.componentTypography).map(([name, role]) => `${name}: var(${role});`).join(" ")} }`);
+    lines.push(
+      "  .wl-type-scale {",
+      "    --wl-scale-control-sm: min(var(--wl-type-small-size), calc(var(--wl-type-control-size) * .99));",
+      "    --wl-scale-control-lg: calc(var(--wl-type-control-size) * 14.5 / 13.5);",
+      "    --wl-select-sm-font-size: var(--wl-scale-control-sm);",
+      "    --wl-select-lg-font-size: var(--wl-scale-control-lg);",
+      "  }"
+    );
   }
   for (const [space, token] of Object.entries(catalog.spacing)) {
     lines.push(`  :where(.wl-stack, .wl-inline, .wl-grid)[data-space="${space}"] { gap: var(${token}); }`);

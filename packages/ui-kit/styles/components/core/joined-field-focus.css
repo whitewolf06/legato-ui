@@ -1,0 +1,11 @@
+@layer wl.components {
+  /* Joined controls draw one outline around the full field. */
+  .wl-dp__input:focus-visible,
+  .wl-dp__trigger:focus-visible {
+    outline: none;
+  }
+  :where(.wl-autocomplete) > .wl-input:focus {
+    outline: none;
+    box-shadow: none;
+  }
+}

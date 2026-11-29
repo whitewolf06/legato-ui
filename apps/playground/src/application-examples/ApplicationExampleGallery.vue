@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import { computed, inject, onMounted, onUnmounted, ref, watch } from "vue";
+import "../../public/project-previews/gallery.css";
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { playgroundLocale } from "../i18n";
 import { playgroundNavigationKey } from "../playground-navigation";
 import {
   applicationEscapeEvent, type ApplicationExample, applicationExampleHref, applicationExamples,
-  applicationLocationEvent, applicationThemeEvent, projectPreviewBase, projectPreviewHref
+  applicationLocationEvent, applicationThemeEvent, projectPreviewHref
 } from "./catalog";
 
 const navigation = inject(playgroundNavigationKey, undefined);
 const theme = computed(() => navigation?.theme.value ?? "legato");
-const dark = computed(() => ["legato-dark", "gavia-dark", "graphite"].includes(theme.value));
+const dark = computed(() => theme.value === "legato-dark" || theme.value === "graphite");
 const dialog = ref<HTMLDialogElement>();
 const frame = ref<HTMLIFrameElement>();
 const active = ref<ApplicationExample>();
@@ -28,15 +29,15 @@ const copy = computed(() => playgroundLocale.value === "ru"
       width: "Preview width", desktop: "Desktop", phone: "Phone", close: "Close"
     });
 const source = computed(() => active.value
-  ? applicationExampleHref(active.value.id, playgroundLocale.value, { theme: initialTheme.value })
+  ? applicationExampleHref(active.value.id, playgroundLocale.value, { embed: true, theme: initialTheme.value })
   : undefined);
 const standalone = computed(() => active.value
-  ? applicationExampleHref(active.value.id, playgroundLocale.value, openTarget.value)
+  ? applicationExampleHref(active.value.id, playgroundLocale.value, { ...openTarget.value, theme: theme.value })
   : undefined);
 
 function show(event: MouseEvent, example: ApplicationExample): void {
   const panel = dialog.value;
-  if (!panel || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!panel || typeof panel.showModal !== "function" || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (active.value?.id !== example.id) {
     active.value = example;
@@ -52,6 +53,10 @@ function show(event: MouseEvent, example: ApplicationExample): void {
 function restoreFocus(): void {
   opener?.focus({ preventScroll: true });
   opener = undefined;
+}
+
+function closeOnBackdrop(event: MouseEvent): void {
+  if (event.target === dialog.value && dialog.value?.open) dialog.value.close();
 }
 
 function syncTheme(): void {
@@ -74,20 +79,25 @@ watch(theme, syncTheme);
 watch(playgroundLocale, () => {
   openTarget.value = {};
 });
-onMounted(() => window.addEventListener("message", receive));
-onUnmounted(() => window.removeEventListener("message", receive));
+onMounted(() => {
+  dialog.value?.addEventListener("click", closeOnBackdrop);
+  window.addEventListener("message", receive);
+});
+onBeforeUnmount(() => {
+  dialog.value?.removeEventListener("click", closeOnBackdrop);
+  window.removeEventListener("message", receive);
+});
 </script>
 
 <template>
   <div data-testid="application-examples" data-project-gallery>
-    <link rel="stylesheet" :href="projectPreviewBase + 'gallery.css'" />
     <nav class="project-gallery-nav" :aria-label="copy.group">
       <div class="project-gallery-grid">
         <a
           v-for="example in applicationExamples"
           :key="example.id"
           class="project-gallery-card"
-          :href="applicationExampleHref(example.id, playgroundLocale)"
+          :href="applicationExampleHref(example.id, playgroundLocale, { theme })"
           aria-haspopup="dialog"
           @click="show($event, example)"
         >

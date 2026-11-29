@@ -1,0 +1,182 @@
+@layer wl.components {
+
+  /* ---------- MultiSelect ---------- */
+  .wl-multiselect {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    max-width: var(--wl-multiselect-max-width);
+    min-height: var(--wl-input-height);
+    padding: calc(3 * var(--wl-space-unit)) 32px calc(3 * var(--wl-space-unit)) calc(10 * var(--wl-space-unit));
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-input-radius);
+    font-size: var(--wl-select-font-size, var(--wl-input-font-size));
+    color: var(--wl-text);
+    background: var(--wl-bg);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+  }
+  .wl-multiselect:hover {
+    border-color: var(--wl-border-2);
+  }
+  .wl-multiselect:focus-within {
+    border-color: var(--wl-accent);
+    box-shadow: var(--wl-focus-ring);
+  }
+  .wl-multiselect.is-invalid {
+    border-color: var(--wl-danger);
+  }
+  .wl-multiselect.is-invalid:focus-within {
+    box-shadow: var(--wl-focus-ring-danger);
+  }
+  .wl-multiselect.is-disabled {
+    background: light-dark(var(--wl-gray-100), var(--wl-gray-800));
+    color: var(--wl-text-3);
+    cursor: not-allowed;
+  }
+  .wl-multiselect--sm {
+    min-height: var(--wl-input-height-sm);
+    font-size: var(--wl-select-sm-font-size);
+    border-radius: var(--wl-radius-sm);
+  }
+  .wl-multiselect--lg {
+    min-height: var(--wl-input-height-lg);
+    font-size: var(--wl-select-lg-font-size);
+  }
+  .wl-multiselect.is-compact {
+    --wl-input-height: 34px;
+    --wl-input-height-sm: 28px;
+    --wl-input-height-lg: 42px;
+  }
+  .wl-multiselect__label-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--wl-space-xs);
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wl-multiselect__focus {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .wl-multiselect__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    outline: none;
+  }
+  .wl-multiselect__label[data-placeholder="true"] {
+    color: var(--wl-text-3);
+  }
+  .wl-multiselect__chip-item {
+    display: inline-flex;
+  }
+  .wl-multiselect__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--wl-space-xs);
+    height: 24px;
+    padding: 0 calc(5 * var(--wl-space-unit)) 0 var(--wl-space-sm);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-radius-sm);
+    background: var(--wl-bg-soft);
+    font-size: var(--wl-component-small-font-size, 12px);
+    color: var(--wl-text);
+  }
+  .wl-multiselect__chips {
+    /* The opt-in typography scale sets flex for wrapping. The default uses one row. */
+    display: var(--wl-multiselect-chips-display, grid);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(calc(18px + var(--wl-space-sm) + var(--wl-space-xs) + 5 * var(--wl-space-unit)), max-content);
+    flex-wrap: wrap;
+    gap: var(--wl-space-xs);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wl-multiselect__value-chip {
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 24px;
+    font-size: var(--wl-multiselect-chip-font-size);
+  }
+  .wl-multiselect__value-chip-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wl-multiselect__chip-label {
+    white-space: nowrap;
+  }
+  .wl-multiselect__chip-remove {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--wl-text-2);
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .wl-multiselect__chip-remove:hover {
+    color: var(--wl-danger);
+  }
+  .wl-multiselect__dropdown {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--wl-text-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    pointer-events: none;
+  }
+  .wl-multiselect__dropdown-icon {
+    display: block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .wl-multiselect__clear {
+    color: var(--wl-text-3);
+    margin-right: var(--wl-space-xs);
+  }
+  .wl-multiselect-overlay {
+    margin-top: var(--wl-space-xs);
+    min-width: 200px;
+  }
+  .wl-multiselect__header {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-space-sm);
+    padding: var(--wl-space-2xs) var(--wl-space-xs) var(--wl-space-sm);
+  }
+  .wl-multiselect__filter {
+    flex: 1;
+    min-width: 0;
+  }
+  .wl-multiselect__filter-icon {
+    width: 13px;
+    height: 13px;
+    color: var(--wl-text-3);
+  }
+}

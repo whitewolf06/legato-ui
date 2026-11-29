@@ -1,8 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
-import { resolveWlToken, wlContrastReport, wlDesignThemes, wlDesignTokens } from "../../../packages/ui-kit/src/design-system";
+import { resolveWlToken, wlContrastReport, wlDesignTokens } from "../../../packages/ui-kit/src/design-system";
 import { wlManifest } from "../../../packages/ui-kit/src/manifest";
 import { russianPlaygroundUrl } from "./playground-url";
-import { chooseDropdownOption, chooseShowcaseTheme, expectMainViewCurrent } from "./select-helpers";
+import { activeShowcaseThemes, chooseDropdownOption, chooseShowcaseTheme, expectMainViewCurrent } from "./select-helpers";
 
 type RuntimeCounts = { pageErrors: number; warnings: number; errors: number };
 const nestedRuntime = new WeakMap<Page, RuntimeCounts>();
@@ -155,7 +155,7 @@ test("drawer preserves page width, returns focus and can disable motion", async 
 });
 
 test("themes, nested previews and responsive layout agree with the catalog", async ({ page }, testInfo) => {
-  for (const theme of wlDesignThemes) {
+  for (const theme of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, theme.label);
     await expect(page.locator("html")).toHaveAttribute("data-wl-theme", theme.name);
     // evaluateAll does not retry when a lazy view is still mounting after navigation.
@@ -163,7 +163,7 @@ test("themes, nested previews and responsive layout agree with the catalog", asy
     const readableLabels = await page.locator(".wl-field__hint, .wl-table__th").evaluateAll((elements) => elements.map((element) => getComputedStyle(element).color));
     expect(readableLabels.length).toBeGreaterThan(0);
     expect(readableLabels.every((color) => color === rgb(resolveWlToken("--wl-text-muted", theme.name)))).toBe(true);
-    for (const preview of wlDesignThemes) {
+    for (const preview of activeShowcaseThemes) {
       const colors = await page.locator(`.ds-theme-preview[data-wl-theme="${preview.name}"]`).evaluate((element) => {
         const styles = getComputedStyle(element);
         const button = element.querySelector("button")!;
@@ -180,17 +180,17 @@ test("themes, nested previews and responsive layout agree with the catalog", asy
     await page.screenshot({ path: testInfo.outputPath(`design-system-${theme.name}.png`), fullPage: false });
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const theme of wlDesignThemes) {
+  for (const theme of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, theme.label);
     const durations = await page.locator(".ds-theme-preview").evaluateAll((elements) => elements.map((element) => getComputedStyle(element).getPropertyValue("--wl-dur-5").trim()));
     // Production CSS may omit the leading zero; duration and units stay exact.
-    expect(durations.map((duration) => duration.replace(/^0(?=\.)/, ""))).toEqual(wlDesignThemes.map(() => ".01ms"));
+    expect(durations.map((duration) => duration.replace(/^0(?=\.)/, ""))).toEqual(activeShowcaseThemes.map(() => ".01ms"));
   }
 });
 
 test.describe("nested anchored portal interactions", () => {
   test.describe.configure({ retries: 0, timeout: 45_000 });
-  for (const theme of wlDesignThemes) {
+  for (const theme of activeShowcaseThemes) {
     test(`nested anchored portals: ${theme.label}`, async ({ page }) => {
       await chooseShowcaseTheme(page, theme.label);
       await expect(page.locator("html")).toHaveAttribute("data-wl-theme", theme.name);

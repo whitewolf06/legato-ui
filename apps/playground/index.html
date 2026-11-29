@@ -7,7 +7,9 @@
       // Run before styles/first paint. Keep resolution in sync with themes.ts and i18n/locale.ts.
       (() => {
         const query = new URLSearchParams(location.search);
-        const themes = ["system", "legato", "legato-dark", "gavia", "gavia-dark", "white", "graphite", "newspaper"];
+        const themes = ["system", "legato", "legato-dark", "white", "graphite"];
+        const legacyThemes = new Map([["gavia", "legato"], ["gavia-dark", "legato-dark"], ["newspaper", "white"]]);
+        const normalizeTheme = (value) => legacyThemes.get(value) ?? (themes.includes(value) ? value : undefined);
         let savedTheme = null;
         let savedLocale = null;
         let appliedTheme = null;
@@ -16,31 +18,31 @@
           savedLocale = localStorage.getItem("legato-ui.locale");
           appliedTheme = JSON.parse(localStorage.getItem("legato-ui.applied-theme.v1") || "null");
         } catch { /* Preferences still work without storage. */ }
-        const requestedTheme = query.get("theme");
-        const preference = themes.includes(requestedTheme) ? requestedTheme
-          : themes.includes(savedTheme) ? savedTheme : "system";
+        const requestedTheme = normalizeTheme(query.get("theme"));
+        const preference = requestedTheme ?? normalizeTheme(savedTheme) ?? "system";
         let theme = preference === "system"
           ? typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "legato-dark" : "legato"
           : preference;
         const root = document.documentElement;
         // Restore only the narrow, generated delta; the editable palette uses a separate schema.
         const draft = appliedTheme;
+        const baseTheme = normalizeTheme(draft?.baseTheme);
         if (draft && draft.schemaVersion === 1 && typeof draft.name === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(draft.name)
-          && themes.includes(draft.baseTheme) && draft.baseTheme !== "system" && themes.includes(draft.previousTheme)
+          && baseTheme && baseTheme !== "system" && normalizeTheme(draft.previousTheme)
           && draft.overrides && typeof draft.overrides === "object" && !Array.isArray(draft.overrides)) {
           const entries = Object.entries(draft.overrides);
-          if (themes.includes(requestedTheme) && requestedTheme !== draft.baseTheme) {
+          if (requestedTheme && requestedTheme !== baseTheme) {
             try { localStorage.removeItem("legato-ui.applied-theme.v1"); } catch { /* The direct URL still wins. */ }
           } else if (entries.length <= 64 && entries.every(([name, value]) => /^--wl-[a-z0-9-]+$/.test(name)
             && typeof value === "string" && /^(#[\da-f]{6}|var\(--wl-[a-z0-9-]+\))$/i.test(value))) {
-            theme = draft.baseTheme;
+            theme = baseTheme;
             root.dataset.wlPlaygroundDraft = draft.name;
             for (const [name, value] of entries) root.style.setProperty(name, value);
           }
         }
         if (!root.hasAttribute("data-playground-prerendered")) root.dataset.wlBoot = "loading";
         root.dataset.wlTheme = theme;
-        root.style.colorScheme = ["legato-dark", "gavia-dark", "graphite"].includes(theme) ? "dark" : "light";
+        root.style.colorScheme = theme === "legato-dark" || theme === "graphite" ? "dark" : "light";
         const supported = (value) => value === "en" || value === "ru";
         const requestedLocale = query.get("lang");
         const pathLocale = /\/ru(?:\/|$)/.test(location.pathname) ? "ru"
@@ -55,10 +57,8 @@
       html[data-wl-boot] { background: var(--wl-bg, #faf9f6); color: var(--wl-text, #0f1a23); }
       html[data-wl-boot][data-wl-theme="legato"] { background: var(--wl-bg, #fff); color: var(--wl-text, #201e33); }
       html[data-wl-boot][data-wl-theme="legato-dark"] { background: var(--wl-bg, #14141c); color: var(--wl-text, #ebe9ef); }
-      html[data-wl-boot][data-wl-theme="gavia-dark"] { background: var(--wl-bg, #18191b); color: var(--wl-text, #eceee8); }
       html[data-wl-boot][data-wl-theme="graphite"] { background: var(--wl-bg, #17181c); color: var(--wl-text, #e8eaee); }
       html[data-wl-boot][data-wl-theme="white"] { background: var(--wl-bg, #fff); }
-      html[data-wl-boot][data-wl-theme="newspaper"] { background: var(--wl-bg, #fffefb); }
       html[data-wl-boot] body { margin: 0; }
       .pg-startup { display: none; }
       html[data-wl-boot] .pg-startup {
@@ -74,7 +74,6 @@
       }
       html[data-wl-boot] .pg-static-fallback { display: none; }
       html[data-wl-theme="legato-dark"] .pg-startup-brand,
-      html[data-wl-theme="gavia-dark"] .pg-startup-brand,
       html[data-wl-theme="graphite"] .pg-startup-brand { filter: brightness(0) invert(.93); }
       .pg-startup-message { margin: 0; opacity: .7; }
       .pg-startup-line { width: 160px; height: 2px; overflow: hidden; border-radius: 2px; background: rgb(128 128 128 / 18%); }
@@ -93,12 +92,12 @@
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Legato UI — components and design system for the web</title>
-    <meta name="description" content="Vue 3 components, TypeScript, shared design tokens, seven themes and interactive documentation. Open-source UI library by Dmitry Gorbach." />
+    <meta name="description" content="Vue 3 components, TypeScript, shared design tokens, four active themes and interactive documentation. Open-source UI library by Dmitry Gorbach." />
     <meta name="author" content="Dmitry Gorbach" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Legato UI" />
     <meta property="og:title" content="Legato UI — components and design system for the web" />
-    <meta property="og:description" content="Vue 3 components, TypeScript, shared design tokens, seven themes and interactive documentation. Open-source UI library by Dmitry Gorbach." />
+    <meta property="og:description" content="Vue 3 components, TypeScript, shared design tokens, four active themes and interactive documentation. Open-source UI library by Dmitry Gorbach." />
     <meta property="og:url" content="__LEGATO_PUBLIC_URL__?lang=en" />
     <meta property="og:image" content="__LEGATO_PUBLIC_URL__legato-social.png" />
     <meta property="og:image:width" content="1280" />
@@ -108,7 +107,7 @@
     <meta property="og:locale:alternate" content="ru_RU" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Legato UI — components and design system for the web" />
-    <meta name="twitter:description" content="Vue 3 components, TypeScript, design tokens, seven themes and interactive examples." />
+    <meta name="twitter:description" content="Vue 3 components, TypeScript, design tokens, four active themes and interactive examples." />
     <meta name="twitter:image" content="__LEGATO_PUBLIC_URL__legato-social.png" />
     <link rel="canonical" href="__LEGATO_PUBLIC_URL__?lang=en" />
     <link rel="alternate" hreflang="en" href="__LEGATO_PUBLIC_URL__?lang=en" />
@@ -129,7 +128,7 @@
       </div>
       <main class="pg-static-fallback wl-container wl-stack" data-space="lg">
         <h1>Legato UI</h1>
-        <p>A component library for Vue 3. Buttons, inputs, tables and icons with shared design tokens, seven themes and interactive examples.</p>
+        <p>A component library for Vue 3. Buttons, inputs, tables and icons with shared design tokens, four active themes and interactive examples.</p>
         <p>Created by Dmitry Gorbach, a frontend engineer with over 13 years of commercial development experience.</p>
         <nav aria-label="Documentation and project links">
           <a href="?view=docs&amp;lang=en">Documentation</a>

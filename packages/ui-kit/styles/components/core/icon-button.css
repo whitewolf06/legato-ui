@@ -1,0 +1,83 @@
+@layer wl.components {
+  /* ---------- IconButton ---------- */
+  .wl-iconbtn {
+    width: var(--wl-iconbtn-size);
+    height: var(--wl-iconbtn-size);
+    padding: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--wl-btn-radius);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--wl-iconbtn-ink, var(--wl-text-2));
+    transition:
+      background var(--wl-dur-2) var(--wl-ease),
+      border-color var(--wl-dur-2) var(--wl-ease),
+      color var(--wl-dur-2) var(--wl-ease);
+  }
+  .wl-iconbtn--sm {
+    width: var(--wl-iconbtn-size-sm);
+    height: var(--wl-iconbtn-size-sm);
+    border-radius: var(--wl-btn-radius-sm);
+  }
+  .wl-iconbtn--ghost:hover {
+    background: var(--wl-iconbtn-tint, var(--wl-bg-hover));
+    color: var(--wl-iconbtn-ink, var(--wl-text));
+  }
+  .wl-iconbtn--secondary {
+    background: var(--wl-bg);
+    border-color: var(--wl-iconbtn-border, var(--wl-border));
+  }
+  .wl-iconbtn--secondary:hover {
+    border-color: var(--wl-iconbtn-ink, var(--wl-border-2));
+    color: var(--wl-iconbtn-ink, var(--wl-text));
+  }
+  .wl-iconbtn--soft {
+    background: var(--wl-iconbtn-tint, var(--wl-bg-soft));
+  }
+  .wl-iconbtn--soft:hover {
+    background: var(--wl-iconbtn-hover, var(--wl-bg-hover));
+    color: var(--wl-iconbtn-ink, var(--wl-text));
+  }
+  .wl-iconbtn.is-active {
+    background: var(--wl-iconbtn-tint, var(--wl-accent-soft));
+    border-color: var(--wl-iconbtn-border, var(--wl-accent-border));
+    color: var(--wl-iconbtn-ink, var(--wl-text-accent));
+  }
+  .wl-iconbtn.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .wl-iconbtn__count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 16px;
+    height: 16px;
+    min-height: calc(1lh + 2px);
+    padding: 0 var(--wl-space-xs);
+    border-radius: var(--wl-radius-full);
+    background: var(--wl-action-danger-bg);
+    color: var(--wl-action-danger-text);
+    border: 2px solid var(--wl-bg);
+    font-size: var(--wl-component-small-font-size, 10px);
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .wl-iconbtn__dot {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--wl-action-danger-bg);
+    border: 2px solid var(--wl-bg);
+  }
+}

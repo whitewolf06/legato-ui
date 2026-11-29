@@ -25,6 +25,13 @@ await build({
         assert.ok(!module.renderedExports.includes(name), name + " was retained in the button-only chunk");
       }
       const code = chunks.map((chunk) => chunk.code).join("\n");
+      const css = Object.values(bundle)
+        .filter((file) => file.type === "asset" && file.fileName.endsWith(".css"))
+        .map((file) => String(file.source)).join("\n");
+      assert.match(css, /\.wl-btn\b/, "The selective Button CSS did not resolve");
+      assert.match(css, /--wl-action-primary-bg/, "The token stylesheet did not resolve");
+      assert.match(css, /data-wl-theme=.?legato\b/, "The Legato theme CSS did not resolve");
+      assert.doesNotMatch(css, /\.wl-(calendar|table|sidebar)\b/, "Unrelated component CSS was bundled");
       for (const component of ["dialog", "table", "select", "date-picker", "command-palette", "toast"]) {
         assert.ok(!new RegExp('["\\\']data-wl["\\\']\\s*:\\s*["\\\']' + component + '["\\\']').test(code),
           "Unused component rendering code was retained: " + component);
@@ -34,7 +41,7 @@ await build({
       const kitModules = chunks.flatMap((chunk) => Object.entries(chunk.modules))
         .filter(([id]) => id.replaceAll("\\", "/").startsWith(kitPrefix));
       metrics = {
-        fixture: "WlButton only, Vue runtime included, no CSS or fonts",
+        fixture: "WlButton and selective CSS, Vue runtime included, no fonts",
         jsBytes: Buffer.byteLength(code), jsGzipBytes: gzipSync(code).byteLength,
         kitRenderedBytes: kitModules.reduce((total, [, entry]) => total + entry.renderedLength, 0),
         retainedKitExports: module.renderedExports.sort(),

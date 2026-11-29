@@ -46,7 +46,8 @@ describe("copyable examples are public package consumers", () => {
       const topics = componentExampleTopics(entry.name);
       expect(topics[0]?.id, entry.name).toBe("preview");
       const withSettings = topics.some(({ controls, presets }) => controls.length || presets);
-      expect(withSettings, entry.name).toBe(!["WlConfirmDialog", "WlMenu", "WlToast"].includes(entry.name));
+      const demonstrationsWithoutSettings = ["WlConfirmDialog", "WlFieldGroup", "WlMenu", "WlTimeline", "WlToast"];
+      expect(withSettings, entry.name).toBe(!demonstrationsWithoutSettings.includes(entry.name));
       for (const topic of topics) {
         expect(topic.controls.length + Number(topic.presets), entry.name + " " + topic.id).toBeLessThanOrEqual(3);
         expect(topic.controls.filter((control) => !available.has(control)), entry.name + " " + topic.id).toEqual([]);
@@ -77,6 +78,14 @@ describe("copyable examples are public package consumers", () => {
     expect(documentationControls(autocomplete).map((prop) => prop.name)).not.toContain("multiple");
     const files = wlManifest.find((entry) => entry.name === "WlFilePicker")!;
     expect(documentationControls(files).find((prop) => prop.name === "multiple")?.type).toBe("boolean");
+  });
+  it("keeps the composition-only FieldGroup and Timeline examples free of scalar controls", () => {
+    for (const name of ["WlFieldGroup", "WlTimeline"]) {
+      const entry = wlManifest.find((example) => example.name === name)!;
+      const raw = readFileSync(join(examples, `${name}.vue`), "utf8");
+      expect(documentationControls(entry), name).toEqual([]);
+      expect(documentationControls(entry, raw), name).toEqual([]);
+    }
   });
   it("exposes WlCalendar multiple selection as a boolean with a single-selection default", () => {
     const entry = wlManifest.find((item) => item.name === "WlCalendar")!;

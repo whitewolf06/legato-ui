@@ -1,10 +1,10 @@
 import { createApp } from "vue";
 import "legato-ui/styles/reset.css";
 import "legato-ui/styles/base.css";
-import "legato-ui/styles/fonts/gavia.css";
-import "legato-ui/themes/gavia.css";
+import "legato-ui/styles/fonts/legato.css";
+import "legato-ui/themes/legato.css";
 import "./theme.css";
 import App from "./App.vue";
-document.documentElement.dataset.wlTheme = "gavia";
+document.documentElement.dataset.wlTheme = "legato";
 document.documentElement.dataset.wlBrand = "my-brand";
 createApp(App).mount("#app");

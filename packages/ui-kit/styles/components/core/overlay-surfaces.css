@@ -1,0 +1,64 @@
+@layer wl.components {
+
+  /* ---------- Overlays: dialog & drawer ---------- */
+  .wl-mask {
+    position: fixed;
+    inset: 0;
+    background: var(--wl-mask-bg);
+    z-index: var(--wl-mask-z);
+  }
+  .wl-dialog-mask {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--wl-space-xl);
+    overflow-y: auto;
+  }
+  .wl-dialog {
+    width: 420px;
+    max-width: 92vw;
+    background: var(--wl-bg);
+    border-radius: var(--wl-dialog-radius);
+    box-shadow: var(--wl-shadow-pop);
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    position: relative;
+  }
+  .wl-dialog__header {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--wl-space-unit));
+    padding: calc(18 * var(--wl-space-unit)) calc(20 * var(--wl-space-unit)) 0;
+    flex: none;
+  }
+  .wl-dialog__title {
+    font-family: var(--wl-font-heading);
+    font-size: var(--wl-component-subheading-font-size, 15px);
+    font-weight: 650;
+    color: var(--wl-text);
+    flex: 1;
+  }
+  .wl-dialog__actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--wl-space-xs);
+  }
+  .wl-dialog__content {
+    padding: calc(10 * var(--wl-space-unit)) calc(20 * var(--wl-space-unit)) calc(18 * var(--wl-space-unit));
+    font-size: var(--wl-component-body-font-size, 13.5px);
+    color: var(--wl-text-2);
+    line-height: 1.55;
+    overflow-y: auto;
+  }
+  .wl-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--wl-space-sm);
+    padding: calc(14 * var(--wl-space-unit)) calc(20 * var(--wl-space-unit));
+    border-top: 1px solid var(--wl-border);
+    flex: none;
+  }
+}

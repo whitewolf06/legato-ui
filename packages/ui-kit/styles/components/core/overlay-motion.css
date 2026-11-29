@@ -1,0 +1,78 @@
+@layer wl.components {
+  .wl-pop-motion-enter-active,
+  .wl-pop-motion-leave-active {
+    transition: opacity var(--wl-motion-normal) var(--wl-motion-ease), transform var(--wl-motion-normal) var(--wl-motion-ease);
+  }
+  .wl-pop-motion-enter-from,
+  .wl-pop-motion-leave-to {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+  .wl-pop-motion-leave-active,
+  .wl-dialog-motion-leave-active,
+  .wl-drawer-motion-leave-active,
+  .wl-command-motion-leave-active,
+  .wl-toast-motion-leave-active,
+  .wl-tooltip-motion-leave {
+    pointer-events: none;
+  }
+
+  .wl-dialog-motion-enter-active,
+  .wl-dialog-motion-leave-active,
+  .wl-drawer-motion-enter-active,
+  .wl-drawer-motion-leave-active,
+  .wl-command-motion-enter-active,
+  .wl-command-motion-leave-active {
+    transition: opacity var(--wl-motion-slow) var(--wl-motion-ease);
+  }
+  .wl-dialog-motion-enter-from,
+  .wl-dialog-motion-leave-to,
+  .wl-drawer-motion-enter-from,
+  .wl-drawer-motion-leave-to,
+  .wl-command-motion-enter-from,
+  .wl-command-motion-leave-to {
+    opacity: 0;
+  }
+  .wl-dialog-motion-enter-active :where(.wl-dialog),
+  .wl-dialog-motion-leave-active :where(.wl-dialog),
+  .wl-drawer-motion-enter-active :where(.wl-drawer),
+  .wl-drawer-motion-leave-active :where(.wl-drawer),
+  .wl-command-motion-enter-active :where(.wl-command-palette__panel),
+  .wl-command-motion-leave-active :where(.wl-command-palette__panel) {
+    transition: opacity var(--wl-motion-slow) var(--wl-motion-ease), transform var(--wl-motion-slow) var(--wl-motion-ease);
+  }
+  .wl-dialog-motion-enter-from :where(.wl-dialog),
+  .wl-dialog-motion-leave-to :where(.wl-dialog) {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  .wl-drawer--right { --wl-drawer-motion-x: 24px; --wl-drawer-motion-y: 0px; }
+  .wl-drawer--left { --wl-drawer-motion-x: -24px; --wl-drawer-motion-y: 0px; }
+  .wl-drawer--top { --wl-drawer-motion-x: 0px; --wl-drawer-motion-y: -24px; }
+  .wl-drawer--bottom { --wl-drawer-motion-x: 0px; --wl-drawer-motion-y: 24px; }
+  .wl-drawer-motion-enter-from :where(.wl-drawer),
+  .wl-drawer-motion-leave-to :where(.wl-drawer) {
+    transform: translate(var(--wl-drawer-motion-x), var(--wl-drawer-motion-y));
+  }
+  .wl-command-motion-enter-from :where(.wl-command-palette__panel),
+  .wl-command-motion-leave-to :where(.wl-command-palette__panel) {
+    transform: translateY(-8px) scale(0.985);
+  }
+
+  .wl-toast-motion-enter-active,
+  .wl-toast-motion-leave-active,
+  .wl-toast-motion-move,
+  .wl-tooltip-motion {
+    transition: opacity var(--wl-dur-3) var(--wl-ease), transform var(--wl-dur-3) var(--wl-ease);
+  }
+  .wl-toast-motion-enter-from,
+  .wl-toast-motion-leave-to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .wl-tooltip-motion-enter,
+  .wl-tooltip-motion-leave {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

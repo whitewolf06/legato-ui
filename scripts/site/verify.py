@@ -84,6 +84,11 @@ def check(read, paths, release=None):
             require("ym(114650232" in html and "/ru/docs/#docs-install" in page.anchors, path, "missing Metrika or installation link")
             if "data-project-gallery" in html:
                 check_applications(page, path, lang)
+                if release:
+                    stylesheet = f"_playground/{release}/assets/project-gallery.css"
+                    require(any(link.get("rel") == "stylesheet" and link.get("href") == "/" + stylesheet
+                                for link in page.links), path, "missing versioned gallery stylesheet")
+                    require(read(stylesheet) == read("project-previews/gallery.css"), stylesheet, "gallery stylesheet drift")
             elif "data-application-showcase" in html:
                 check_applications(page, path, lang, LEGACY_APPLICATIONS)
             continue

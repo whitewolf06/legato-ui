@@ -1,0 +1,27 @@
+@layer wl.components {
+  .wl-avatar-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--wl-space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wl-avatar-group__item {
+    display: flex;
+    align-items: center;
+  }
+  .wl-avatar-group__count {
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--wl-avatar-group-size);
+    block-size: var(--wl-avatar-group-size);
+    padding-inline: var(--wl-space-xs);
+    border-radius: 999px;
+    font-size: var(--wl-type-small-size);
+    font-variant-numeric: tabular-nums;
+    color: var(--wl-text-2);
+    background: var(--wl-bg-soft);
+  }
+}

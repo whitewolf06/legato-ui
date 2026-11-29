@@ -1,0 +1,54 @@
+@layer wl.components {
+
+  /* ---------- Badge ---------- */
+  .wl-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--wl-badge-height);
+    height: var(--wl-badge-height);
+    min-height: 1lh;
+    padding: 0 calc(5 * var(--wl-space-unit));
+    border-radius: calc(var(--wl-badge-height) / 2);
+    background: var(--wl-action-primary-bg);
+    color: var(--wl-action-primary-text);
+    font-size: var(--wl-component-small-font-size, 11px);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .wl-badge--gray {
+    background: var(--wl-bg-hover);
+    color: var(--wl-text-2);
+  }
+  .wl-badge:where([data-tone="info"]) {
+    background: var(--wl-info-text);
+    color: var(--wl-bg);
+  }
+  .wl-badge--success {
+    background: var(--wl-ok-text);
+    color: var(--wl-bg);
+  }
+  .wl-badge--warn {
+    background: var(--wl-action-warning-bg);
+    color: var(--wl-action-warning-text);
+  }
+  .wl-badge--danger {
+    background: var(--wl-action-danger-bg);
+    color: var(--wl-action-danger-text);
+  }
+  .wl-badge--dot {
+    width: 8px;
+    height: 8px;
+    min-height: 0;
+    min-width: 8px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--wl-bg);
+  }
+  .wl-chip__label,
+  .wl-chip__count-value,
+  .wl-badge__value {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+}

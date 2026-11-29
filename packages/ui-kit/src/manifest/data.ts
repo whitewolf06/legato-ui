@@ -10,6 +10,87 @@ import {
 
 export const dataManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlVirtualList",
+    category: "data",
+    description: "Render a large list with fixed-height items.",
+    props: [
+      { name: "items", type: "array", required: true },
+      { name: "itemHeight", type: "number", required: true },
+      { name: "height", type: "union", default: 320 },
+      { name: "itemKey", type: "union" },
+      { name: "overscan", type: "number", default: 4 }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
+    name: "WlDataTable",
+    category: "data",
+    description: "A table with optional virtualization, multi-column sorting, selection, and row details.",
+    props: [
+      { name: "value", type: "array", required: true },
+      { name: "columns", type: "array", required: true },
+      { name: "rowKey", type: "union" },
+      { name: "selectionMode", type: "enum", values: ["single", "multiple"] },
+      { name: "multiSort", type: "boolean", default: false },
+      { name: "resizableColumns", type: "boolean", default: false },
+      { name: "virtual", type: "union", default: false }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
+    name: "WlDescriptions",
+    category: "data",
+    description: "Ordered label and value pairs that adapt to the available width.",
+    props: [
+      { name: "items", type: "array", required: true },
+      { name: "columns", type: "enum", values: [1, 2, 3, 4], default: 2 },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "value" }, { name: "empty" }],
+    emits: []
+  },
+  {
+    name: "WlAvatarGroup",
+    category: "data",
+    description: "A list of visible avatars with a count of remaining participants.",
+    props: [
+      { name: "items", type: "array", required: true },
+      { name: "max", type: "number" },
+      { name: "size", type: "enum", values: [24, 28, 32, 36, 48], default: 32 },
+      { name: "label", type: "string" },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "overflow" }],
+    emits: []
+  },
+  {
+    name: "WlTimeline",
+    category: "data",
+    description: "A vertical list of dated events in application-defined order.",
+    props: [
+      { name: "items", type: "array", required: true },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "marker" }, { name: "content" }, { name: "empty" }],
+    emits: []
+  },
+  {
+    name: "WlTree",
+    category: "data",
+    description: "An interactive hierarchy with independent focus, selection and expansion.",
+    props: [
+      { name: "nodes", type: "array", required: true },
+      { name: "label", type: "string" },
+      { name: "disabled", type: "boolean" },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "node" }, { name: "empty" }],
+    emits: [{ name: "select" }],
+    model: { name: "modelValue", type: "WlTreeKey | null" }
+  },
+  {
     name: "WlTable",
     category: "data",
     description:
@@ -23,6 +104,9 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
           "readonly WlTableColumn<Row>[] проверяет ключи полей строки. Для виртуальной колонки (actions) явно укажите kind: \"virtual\". Без columns используется default-слот."
       },
       { name: "loading", type: "boolean", default: false, description: "Состояние загрузки." },
+      { name: "density", type: "enum", default: "default", values: ["default", "compact"] },
+      { name: "striped", type: "boolean", default: false },
+      { name: "expandable", type: "boolean", default: false },
       { name: "emptyMessage", type: "string", description: "Empty-state text; falls back to WlConfig.locale.noData (No data in English)." },
       { name: "pt", type: "object", description: "Атрибуты внутренних элементов Legato UI." }
     ],

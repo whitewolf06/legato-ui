@@ -16,7 +16,7 @@ import { splitInputAttrs } from "../utils/inputAttrs";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
 import Teleport from "../utils/templateTeleport.vue";
 import Transition from "../utils/templateTransition.vue";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
@@ -113,7 +113,7 @@ const range = computed<WlDateRange | null>(() => Array.isArray(model.value) ? mo
 const single = computed(() => typeof model.value === "string" ? model.value : null);
 const start = computed(() => isRange.value ? range.value?.[0] ?? null : single.value);
 const end = computed(() => isRange.value ? range.value?.[1] ?? null : null);
-const uid = useWlId();
+const uid = useWlHydrationId();
 const startId = computed(() => String(attrGroups.value.inputAttrs.id ?? `wl-datepicker-${uid}`));
 const endId = computed(() => `${startId.value}-end`);
 const panelId = `wl-datepicker-panel-${uid}`;
@@ -426,6 +426,7 @@ function onDayKeydown(event: KeyboardEvent, iso: string): void {
     :data-density="props.density"
     :data-selection-mode="props.selectionMode"
     data-wl="date-picker"
+    :data-wl-uid="uid"
     :role="isRange ? 'group' : undefined"
     :aria-label="isRange ? attrGroups.inputAttrs['aria-label'] as string : undefined"
     @click="open"

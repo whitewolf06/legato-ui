@@ -2,7 +2,7 @@ import { type App, type Component, computed, type ComputedRef, type DirectiveBin
 import type { WlPtCallbackOptions, WlPtComponent, WlPtConfig } from "./pt-types";
 import { mergeWlAttrs } from "./utils/attrs";
 export { mergeWlAttrs } from "./utils/attrs";
-import { normalizeWlLocale, type WlLocaleInput } from "./locale";
+import { normalizeWlFullLocale, type WlLocaleInput } from "./locale";
 import { createWlPt } from "./theme";
 
 export interface WlConfigOptions {
@@ -30,7 +30,7 @@ const configKey = Symbol("wl-config");
 const defaults = /* @__PURE__ */ createWlPt();
 const appConfigs = new WeakMap<App, WlConfigOptions>();
 // App-shared computed refs must outlive their first consumer's Vue 3.4 scope.
-const locales = new WeakMap<WlConfigOptions, ComputedRef<ReturnType<typeof normalizeWlLocale>>>();
+const locales = new WeakMap<WlConfigOptions, ComputedRef<ReturnType<typeof normalizeWlFullLocale>>>();
 const iconRegistries = new WeakMap<WlConfigOptions, ComputedRef<Readonly<Record<string, Component>>>>();
 const emptyIcons: Readonly<Record<string, Component>> = Object.freeze({});
 const defaultSections = new Map<string, Record<string, unknown>>();
@@ -140,11 +140,11 @@ export function wlConfigForDirective(instance: DirectiveBinding["instance"]): Wl
     ?? (context?.app ? appConfigs.get(context.app) : undefined) ?? {};
 }
 
-export function useWlLocale(): ComputedRef<ReturnType<typeof normalizeWlLocale>> {
+export function useWlLocale(): ComputedRef<ReturnType<typeof normalizeWlFullLocale>> {
   const config = injectedConfig();
   let locale = locales.get(config);
   if (!locale) {
-    locale = effectScope(true).run(() => computed(() => normalizeWlLocale(config.locale)))!;
+    locale = effectScope(true).run(() => computed(() => normalizeWlFullLocale(config.locale)))!;
     locales.set(config, locale);
   }
   return locale;

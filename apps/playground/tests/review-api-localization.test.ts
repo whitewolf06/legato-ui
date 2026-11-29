@@ -16,7 +16,7 @@ it("translates all source API prose and new component manifest prose through pai
   const sourceProse = Object.values(apiMetadata).flatMap((api) => [
     ...Object.values(api.descriptions), ...Object.values(api.slotDescriptions), ...Object.values(api.eventDescriptions)
   ]);
-  for (const entry of wlManifest.filter((component) => newComponents.has(component.name))) {
+  for (const entry of wlManifest.filter((component) => component.introducedIn === "1.4.0" || newComponents.has(component.name))) {
     sourceProse.push(...[
       entry.description, entry.model?.description,
       ...entry.props.map((prop) => prop.description), ...entry.slots.map((slot) => slot.description),

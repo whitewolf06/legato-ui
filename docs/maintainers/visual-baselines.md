@@ -4,13 +4,11 @@ All commands here require separate authorization for heavy checks. Inspect the
 expected/actual/diff before updating PNGs; Windows/Chromium stays canonical.
 
 `pnpm test:visual` compares images with saved PNGs through
-Playwright `toHaveScreenshot` rather than only taking screenshots. It compares six
-recipes, complex content, button/palette focus, invalid fields and open
-Select/Dialog/Drawer in Classic, Classic Dark and Newspaper on desktop/mobile.
-Separate Gavia and Gavia Dark baselines check real Gavia Sans, home,
-font page and open Select/Dialog. On Windows, Legato and Legato Dark also have
-desktop and mobile baselines for installation, the profile form, and open
-WlSelect and WlMultiSelect. The installation images show the public package
+Playwright `toHaveScreenshot`. The active matrix covers Legato, Legato Dark,
+Classic and Classic Dark on desktop and mobile. It includes the home page and
+navigation, key recipes, forms and focus states, and open Dialog, Drawer,
+CommandPalette, Select and MultiSelect. Legato and Legato Dark verify real
+Legato Sans loading. The installation images show the public package
 name, published version and current token count. Check these values against
 the site when reviewing an image change.
 
@@ -18,8 +16,8 @@ Baselines: `apps/playground/e2e/visual-baselines/`.
 Canonical environment: Windows + Chromium from pinned Playwright 1.58.2;
 CI uses a separate `windows-2022` job. Desktop: 1280×900,
 mobile: 390×844; DPR 1, ru-RU, UTC, fixed date, reduced motion.
-Classic baseline fonts are Arial and monospaced Consolas;
-Newspaper retains its heading-font role. Allowed difference: 0.2% of pixels.
+Classic baseline fonts are Arial and monospaced Consolas.
+Allowed difference: 0.2% of pixels.
 During capture, the playground header uses normal positioning so it does not cover
 the top of tall examples. Functional tests retain the actual sticky header.
 Select list screenshots wait for panel entry and align only the frame origin

@@ -1,0 +1,61 @@
+@layer wl.components {
+  .wl-select__clear,
+  .wl-autocomplete__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 24px;
+    min-height: 24px;
+    padding: var(--wl-space-xs);
+    border: 0;
+    border-radius: var(--wl-input-radius);
+    background: transparent;
+    color: var(--wl-text-3);
+    cursor: pointer;
+  }
+  .wl-select__clear:focus-visible,
+  .wl-autocomplete__clear:focus-visible {
+    outline: none;
+    box-shadow: var(--wl-focus-ring);
+  }
+  .wl-autocomplete__clear {
+    /* The adjacent dropdown shares a one-pixel border seam. */
+    min-width: 25px;
+    border-block: 1px solid var(--wl-border);
+    border-inline-end: 1px solid var(--wl-border);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    background: var(--wl-bg);
+  }
+  .wl-autocomplete:where(:has(> .wl-autocomplete__dropdown)) > :where(.wl-autocomplete__clear) {
+    border-radius: 0;
+  }
+  .wl-autocomplete:where(:has(> .wl-input:focus)) > :where(.wl-autocomplete__clear) {
+    border-color: var(--wl-accent);
+  }
+  .wl-autocomplete:where(.is-invalid) > :where(.wl-autocomplete__clear) {
+    border-color: var(--wl-danger);
+  }
+  .wl-autocomplete__clear:where(:disabled),
+  .wl-autocomplete__dropdown:where(:disabled) {
+    background: light-dark(var(--wl-gray-100), var(--wl-gray-800));
+    opacity: 1;
+  }
+  :where(.wl-select__option, .wl-multiselect__option, .wl-autocomplete__option)[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  @supports not (background: light-dark(white, black)) {
+    .wl-input:disabled,
+    .wl-input.is-disabled,
+    .wl-textarea:disabled,
+    .wl-textarea.is-disabled,
+    .wl-select.is-disabled,
+    .wl-multiselect.is-disabled,
+    .wl-autocomplete__clear:where(:disabled),
+    .wl-autocomplete__dropdown:where(:disabled) {
+      background: color-mix(in srgb, var(--wl-bg) 90%, var(--wl-text));
+    }
+  }
+}

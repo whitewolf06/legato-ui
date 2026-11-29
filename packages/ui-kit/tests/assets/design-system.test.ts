@@ -37,6 +37,19 @@ describe("design system public contract", () => {
     expect(resolveWlToken("--wl-btn-height")).toBe("40px");
     expect(resolveWlToken("--wl-input-radius", "newspaper")).toBe("6px");
   });
+  it("preserves the inheritance chain used by component typography fallbacks", () => {
+    const definitions = new Map<string, string>(wlDesignTokens.map(({ name, value }) => [name, value]));
+    expect(definitions.get("--wl-font-component-inherit")).toBe("inherit");
+    expect(definitions.get("--wl-type-component-inherit")).toBe("var(--wl-font-component-inherit)");
+    for (const name of [
+      "--wl-component-small-font-size", "--wl-component-label-font-size",
+      "--wl-component-control-font-size", "--wl-component-body-font-size",
+      "--wl-component-subheading-font-size", "--wl-component-heading-font-size",
+      "--wl-component-title-font-size"
+    ]) {
+      expect(definitions.get(name), name).toBe("var(--wl-type-component-inherit)");
+    }
+  });
   it("exposes accessible action roles while preserving the old palette", () => {
     expect(resolveWlToken("--wl-action-primary-text", "graphite")).toBe("#17181c");
     expect(resolveWlToken("--wl-on-accent", "graphite")).toBe("#ffffff");

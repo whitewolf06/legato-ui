@@ -1,0 +1,15 @@
+@layer wl.components {
+
+  /* ---------- Icon ---------- */
+  .wl-icon {
+    display: inline-flex;
+    flex: none;
+    vertical-align: middle;
+    color: currentColor;
+  }
+  .wl-icon--slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

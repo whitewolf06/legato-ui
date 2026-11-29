@@ -7,15 +7,20 @@
  * @slot cell-<key> - Scope { row: Row, value: Row[key] }; virtual columns have value: unknown.
  * @slot empty - Custom content for an empty table.
  * @slot loading - Content displayed while application work is pending.
+ * @slot expansion - Content of an expanded row.
+ * @slot footer - Footer rows and cells.
  */
 import { computed } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
-import type { WlTableColumn, WlTableRow, WlTableRowClass, WlTableRowKey, WlTableSelectionMode, WlTableSlots, WlTableSort, WlTableSortFn } from "../table-types";
+import type { WlTableColumn, WlTableRow, WlTableRowClass, WlTableRowClick, WlTableRowKey, WlTableSelectionMode, WlTableSlots, WlTableSort, WlTableSortFn } from "../table-types";
+import type { WlDensity } from "../types";
 import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { formatWlLocaleText } from "../locale";
 import { isWlDevelopment } from "../utils/development";
-import { useWlId } from "../utils/useWlId";
+import { isTableControlClick, isTableKey, tableRowKey, tableStickyStyles, tableWidth } from "../utils/table";
+import { useWlHydrationId } from "../utils/useWlId";
+import WlIcon from "./WlIcon.vue";
 
 const props = withDefaults(defineProps<{
   /**
@@ -49,6 +54,14 @@ const props = withDefaults(defineProps<{
   sortFn?: WlTableSortFn<NoInfer<Row>>;
   /** Enable single or multiple row selection; the selection model stores row keys. */
   selectionMode?: WlTableSelectionMode;
+  /** Vertical padding used by header and body cells. */
+  density?: WlDensity;
+  /** Alternate the background of data rows. */
+  striped?: boolean;
+  /** Show a disclosure control and render the expansion slot for expanded keys. */
+  expandable?: boolean;
+  /** Modifier contract for expanded row keys. */
+  expandedModifiers?: WlNoModelModifiers;
   /**
    * Loading state.
    * @default false
@@ -66,6 +79,10 @@ const props = withDefaults(defineProps<{
   value: () => [], columns: undefined, stickyHeader: false, loading: false
 });
 
+const emit = defineEmits<{
+  /** Pointer click on the row outside its interactive controls. */
+  rowClick: [detail: WlTableRowClick<Row>];
+}>();
 /** Selected sort key/direction, or null for unsorted rows.
  * Paired with update:sort.
  * @default null
@@ -76,10 +93,13 @@ const sort = defineModel<WlTableSort | null, never>("sort", { default: null });
  * @default []
  */
 const selection = defineModel<PropertyKey[], never>("selection", { default: () => [] });
+/** Stable keys of expanded rows. Paired with update:expanded. */
+const expanded = defineModel<PropertyKey[], never>("expanded", { default: () => [] });
 const slots = defineSlots<WlTableSlots<Row>>();
 const locale = useWlLocale();
 const section = useWlPt("table", computed(() => props.pt));
-const selectionName = `wl-table-selection-${useWlId()}`;
+const uid = useWlHydrationId();
+const selectionName = `wl-table-selection-${uid}`;
 let warnedMissingKey = false;
 let warnedInvalidKey = false;
 
@@ -96,12 +116,14 @@ const currentKeys = computed(() => [...new Set(entries.value.map((entry) => entr
 const selectedCount = computed(() => currentKeys.value.filter((key) => selectedKeys.value.has(key)).length);
 const allSelected = computed(() => currentKeys.value.length > 0 && selectedCount.value === currentKeys.value.length);
 const partlySelected = computed(() => selectedCount.value > 0 && !allSelected.value);
+const expandedKeys = computed(() => new Set(expanded.value));
+const columnCount = computed(() => (props.columns?.length ?? 0) + Number(Boolean(props.selectionMode)) + Number(Boolean(props.expandable)));
+const stickyStyles = computed(() => tableStickyStyles(props.columns ?? [], (column) => column.sticky, (column) => column.width,
+  `${(Number(Boolean(props.selectionMode)) + Number(Boolean(props.expandable))) * 2.75}rem`));
 
 function keyOf(row: Row, index: number): PropertyKey {
-  const key = typeof props.rowKey === "function"
-    ? props.rowKey(row, index)
-    : props.rowKey === undefined ? index : row[props.rowKey];
-  if (typeof key === "string" || typeof key === "number" || typeof key === "symbol") return key;
+  const key = tableRowKey(props.rowKey, row, index);
+  if (isTableKey(key)) return key;
   if (isWlDevelopment() && !warnedInvalidKey) {
     warnedInvalidKey = true;
     console.warn("WlTable: rowKey must resolve to a string, number or symbol; using the row index for invalid keys.");
@@ -109,7 +131,7 @@ function keyOf(row: Row, index: number): PropertyKey {
   return index;
 }
 function widthOf(col: WlTableColumn): string | undefined {
-  return col.width === undefined ? undefined : typeof col.width === "number" ? `${col.width}px` : col.width;
+  return tableWidth(col.width) ?? (col.sticky ? "10rem" : undefined);
 }
 function valueOf(row: Row, key: string): unknown {
   return (row as WlTableRow)[key];
@@ -145,6 +167,17 @@ function selectAll(): void {
     ? selection.value.filter((key) => !currentKeys.value.includes(key))
     : [...new Set([...selection.value, ...currentKeys.value])];
 }
+function toggleExpanded(key: PropertyKey): void {
+  expanded.value = expandedKeys.value.has(key)
+    ? expanded.value.filter((value) => value !== key && !Object.is(value, key))
+    : [...expanded.value, key];
+}
+function expansionId(index: number): string {
+  return `wl-table-expansion-${uid}-${index}`;
+}
+function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: MouseEvent): void {
+  if (!props.loading && !isTableControlClick(event)) emit("rowClick", { ...entry, event });
+}
 </script>
 
 <template>
@@ -152,6 +185,9 @@ function selectAll(): void {
     v-bind="section('root')"
     class="wl-table"
     data-wl="table"
+    :data-wl-uid="uid"
+    :data-density="density"
+    :data-striped="striped || undefined"
     :aria-busy="loading || undefined"
   >
     <slot v-if="!columns || columns.length === 0"></slot>
@@ -185,12 +221,20 @@ function selectAll(): void {
             />
           </th>
           <th
+            v-if="expandable"
+            v-bind="section('expansionHeader')"
+            class="wl-table__th wl-table__disclosure"
+            scope="col"
+            :aria-label="locale.expandRowColumn"
+          ></th>
+          <th
             v-for="col in columns"
             :key="col.key"
             v-bind="section('headerCell')"
             class="wl-table__th"
             :class="{ 'wl-table__cell--num': col.numeric }"
-            :style="{ width: widthOf(col), textAlign: col.align }"
+            :style="{ width: widthOf(col), minWidth: col.sticky ? widthOf(col) : undefined, textAlign: col.align, ...stickyStyles.get(col.key) }"
+            :data-sticky="col.sticky"
             :aria-sort="directionOf(col) === 'asc' ? 'ascending' : directionOf(col) === 'desc' ? 'descending' : undefined"
             scope="col"
           >
@@ -222,49 +266,82 @@ function selectAll(): void {
         </tr>
       </thead>
       <tbody v-bind="section('tbody')" class="wl-table__body">
-        <tr
-          v-for="entry in entries"
-          :key="entry.key"
-          v-bind="section('bodyRow')"
-          class="wl-table__row"
-          :class="classOf(entry.row, entry.index)"
-          :data-selected="selectionMode ? selectedKeys.has(entry.key) : undefined"
-          :aria-selected="selectionMode ? selectedKeys.has(entry.key) : undefined"
-        >
-          <td v-if="selectionMode" v-bind="section('selectionCell')" class="wl-table__td wl-table__selection">
-            <input
-              v-bind="section('selectionInput')"
-              :type="selectionMode === 'multiple' ? 'checkbox' : 'radio'"
-              :name="selectionMode === 'single' ? selectionName : undefined"
-              :checked="selectedKeys.has(entry.key)"
-              :disabled="loading"
-              :aria-label="formatWlLocaleText(locale.selectRow, { row: entry.index + 1 })"
-              @change="selectRow(entry.key)"
-            />
-          </td>
-          <td
-            v-for="col in columns"
-            :key="col.key"
-            class="wl-table__td"
-            :class="{ 'wl-table__cell--num': col.numeric }"
-            :style="{ textAlign: col.align }"
+        <template v-for="entry in entries" :key="entry.key">
+          <!-- Interactive cells supply their own keyboard actions. Row click is a pointer convenience. -->
+          <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+          <tr
+            v-bind="section('bodyRow')"
+            class="wl-table__row"
+            :class="classOf(entry.row, entry.index)"
+            :data-selected="selectionMode ? selectedKeys.has(entry.key) : undefined"
+            :aria-selected="selectionMode ? selectedKeys.has(entry.key) : undefined"
+            :data-stripe="striped && entry.index % 2 === 1 ? '' : undefined"
+            @click="clickRow(entry, $event)"
           >
-            <slot
-              :name="`cell-${col.key}`"
-              :row="entry.row"
-              :value="valueOf(entry.row, col.key)"
-              :row-index="entry.index"
-              :row-key="entry.key"
-              :selected="selectedKeys.has(entry.key)"
-            >{{ valueOf(entry.row, col.key) }}</slot>
-          </td>
-        </tr>
+            <td v-if="selectionMode" v-bind="section('selectionCell')" class="wl-table__td wl-table__selection">
+              <input
+                v-bind="section('selectionInput')"
+                :type="selectionMode === 'multiple' ? 'checkbox' : 'radio'"
+                :name="selectionMode === 'single' ? selectionName : undefined"
+                :checked="selectedKeys.has(entry.key)"
+                :disabled="loading"
+                :aria-label="formatWlLocaleText(locale.selectRow, { row: entry.index + 1 })"
+                @change="selectRow(entry.key)"
+              />
+            </td>
+            <td v-if="expandable" v-bind="section('expansionToggleCell')" class="wl-table__td wl-table__disclosure">
+              <button
+                v-bind="section('expansionToggle')"
+                type="button"
+                class="wl-table__expand"
+                :aria-label="formatWlLocaleText(expandedKeys.has(entry.key) ? locale.collapseRow : locale.expandRow, { row: entry.index + 1 })"
+                :aria-expanded="expandedKeys.has(entry.key)"
+                :aria-controls="expandedKeys.has(entry.key) ? expansionId(entry.index) : undefined"
+                :disabled="loading"
+                @click="toggleExpanded(entry.key)"
+              ><WlIcon :name="expandedKeys.has(entry.key) ? 'chevron-down' : 'chevron-right'" :size="16" /></button>
+            </td>
+            <td
+              v-for="col in columns"
+              :key="col.key"
+              class="wl-table__td"
+              :class="{ 'wl-table__cell--num': col.numeric }"
+              :style="{ textAlign: col.align, ...stickyStyles.get(col.key) }"
+              :data-sticky="col.sticky"
+            >
+              <slot
+                :name="`cell-${col.key}`"
+                :row="entry.row"
+                :value="valueOf(entry.row, col.key)"
+                :row-index="entry.index"
+                :row-key="entry.key"
+                :selected="selectedKeys.has(entry.key)"
+              >{{ valueOf(entry.row, col.key) }}</slot>
+            </td>
+          </tr>
+          <tr v-if="expandable && expandedKeys.has(entry.key)" v-bind="section('expansionRow')" class="wl-table__expansion">
+            <td
+              v-bind="section('expansionCell')"
+              :id="expansionId(entry.index)"
+              :colspan="columnCount"
+              class="wl-table__td"
+            >
+              <slot
+                name="expansion"
+                :row="entry.row"
+                :row-index="entry.index"
+                :row-key="entry.key"
+              ></slot>
+            </td>
+          </tr>
+        </template>
         <tr v-if="entries.length === 0 && !loading" v-bind="section('emptyMessage')">
-          <td v-bind="section('emptyMessageCell')" class="wl-table__empty-cell" :colspan="columns.length + (selectionMode ? 1 : 0)">
+          <td v-bind="section('emptyMessageCell')" class="wl-table__empty-cell" :colspan="columnCount">
             <slot name="empty">{{ emptyMessage ?? locale.noData }}</slot>
           </td>
         </tr>
       </tbody>
+      <tfoot v-if="slots.footer" v-bind="section('footer')"><slot name="footer"></slot></tfoot>
     </table>
     <div v-if="loading" v-bind="section('mask')" class="wl-table__mask">
       <slot name="loading"><span

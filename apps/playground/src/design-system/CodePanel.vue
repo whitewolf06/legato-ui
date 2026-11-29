@@ -18,7 +18,7 @@ import { computed, onBeforeUnmount, ref, watch } from "vue";
 import type { CodeLanguage } from "./highlighting/tokenizer";
 import { gaviaProjectInfo } from "../project/project-info";
 import CodeHighlight from "./CodeHighlight.vue";
-import { stackBlitzFields } from "./stackblitz";
+import { stackBlitzFields, stackBlitzRequiredVersion } from "./stackblitz";
 const clipboard = useWlClipboard();
 const copiedSource = ref<string>();
 const fullOpen = ref(!!props.expanded);
@@ -29,7 +29,8 @@ const manual = ref(false);
 let copyRevision = 0;
 let disposed = false;
 const runnable = computed(() => /<template[\s>]/.test(props.source) && /from ["']legato-ui["']/.test(props.source));
-const sandboxFields = computed(() => runnable.value
+const requiredVersion = computed(() => runnable.value ? stackBlitzRequiredVersion(props.source, gaviaProjectInfo.publishedVersion) : undefined);
+const sandboxFields = computed(() => runnable.value && !requiredVersion.value
   ? stackBlitzFields(props.source, gaviaProjectInfo.publishedVersion, gaviaProjectInfo.publishedName)
   : {});
 watch(visibleSource, () => {
@@ -61,7 +62,7 @@ defineExpose({ copy });
 <template>
   <div class="ds-source wl-stack" :class="{ 'ds-source--embedded': embedded || excerpt }" data-space="sm">
     <form
-      v-if="runnable"
+      v-if="runnable && !requiredVersion"
       method="post"
       action="https://stackblitz.com/run?file=src%2FApp.vue"
       target="_blank"
@@ -85,6 +86,9 @@ defineExpose({ copy });
         <template #icon><WlIcon name="arrow-up-right" :size="14" /></template>
       </WlButton>
     </form>
+    <p v-else-if="requiredVersion" class="wl-text-small wl-text-muted">
+      {{ t('shell.design_system.CodePanel.stackBlitzRequiresVersion', { arg0: requiredVersion, arg1: gaviaProjectInfo.publishedVersion }) }}
+    </p>
     <div class="ds-source-frame">
       <details :open="expanded" @toggle="fullOpen = ($event.currentTarget as HTMLDetailsElement).open">
         <summary class="ds-source-summary">{{ title ?? t('shell.design_system.CodePanel.text365') }}</summary>

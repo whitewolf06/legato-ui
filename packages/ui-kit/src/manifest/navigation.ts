@@ -2,6 +2,35 @@ import { defineComponentManifest } from "./types";
 
 export const navigationManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlStepper",
+    category: "navigation",
+    description: "A step list and current panel with application-controlled transitions.",
+    props: [
+      { name: "items", type: "array", required: true },
+      { name: "clickable", type: "boolean" },
+      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal" },
+      { name: "canGoBack", type: "boolean", default: true },
+      { name: "canGoNext", type: "boolean", default: true },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "default" }, { name: "actions" }],
+    emits: [],
+    model: { name: "current", type: "number" }
+  },
+  {
+    name: "WlNavigationMenu",
+    category: "navigation",
+    description: "A landmark with links and one level of disclosure groups.",
+    props: [
+      { name: "items", type: "array", required: true },
+      { name: "label", type: "string" },
+      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal" },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "link" }],
+    emits: []
+  },
+  {
     name: "WlContextMenu",
     category: "navigation",
     description: "Pointer and keyboard context menu with nested and checked items.",

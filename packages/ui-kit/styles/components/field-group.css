@@ -1,0 +1,44 @@
+@layer wl.components {
+  .wl-field-group {
+    display: inline-flex;
+    align-items: stretch;
+    inline-size: 100%;
+    min-inline-size: 0;
+    isolation: isolate;
+  }
+  .wl-field-group > :where(*) {
+    position: relative;
+    min-inline-size: 0;
+  }
+  .wl-field-group > :where(:focus-within) { z-index: 1; }
+  .wl-field-group > :where(.wl-btn, button, .wl-field-group__addon) { flex-shrink: 0; }
+  .wl-field-group > :where(:not(:first-child)) { margin-inline-start: -1px; }
+  .wl-field-group > :where(:not(:first-child)),
+  .wl-field-group > :where(:not(:first-child)) > :where(.wl-input) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .wl-field-group > :where(:not(:last-child)),
+  .wl-field-group > :where(:not(:last-child)) > :where(.wl-input) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .wl-field-group :where(.wl-field-group__addon) {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--wl-space-md);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-corner-input);
+    font-size: var(--wl-type-control-size);
+    color: var(--wl-text-2);
+    background: var(--wl-bg-soft);
+  }
+  .wl-field-group :where(.wl-field-group__addon:not(:first-child)) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .wl-field-group :where(.wl-field-group__addon:not(:last-child)) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+}

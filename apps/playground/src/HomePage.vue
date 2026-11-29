@@ -30,7 +30,7 @@ import { createPlaygroundNavigationUrl as createPlaygroundUrl, parsePlaygroundRo
 import { getInstallCommand, installationManagers, type PackageManager } from "./project/installation";
 import { gaviaProjectInfo as project } from "./project/project-info";
 import QualitySummary from "./project/QualitySummary.vue";
-import { playgroundThemePreference, withPlaygroundTheme } from "./themes";
+import { playgroundThemePreference, playgroundThemes, withPlaygroundTheme } from "./themes";
 import { usePageAnchor } from "./usePageAnchor";
 
 const isDarkTheme = computed(() => catalogSummary.themeColorSchemes[props.theme] === "dark");
@@ -81,7 +81,7 @@ const metrics = [
   { label: t("shell.HomePage.text61"), value: wlManifest.length, icon: "box", caption: "", route: { view: "docs" }, anchor: "docs-components" },
   { label: t("shell.HomePage.text62"), value: WL_ICON_NAMES.length, icon: "image", caption: "", route: { view: "docs", section: "icons" }, anchor: undefined },
   { label: t("shell.HomePage.text63"), value: catalogSummary.tokenCount, icon: "database", caption: t("shell.HomePage.text64"), route: { view: "system" }, anchor: "ds-tokens" },
-  { label: t("shell.HomePage.text65"), value: catalogSummary.themeCount, icon: "grid", caption: t("shell.HomePage.text66"), route: { view: "system" }, anchor: "ds-themes" }
+  { label: t("shell.HomePage.text65"), value: playgroundThemes.length, icon: "grid", caption: t("shell.HomePage.text66"), route: { view: "system" }, anchor: "ds-themes" }
 ] as const;
 function metricHref(route: PlaygroundRoute, anchor?: string): string {
   const current = new URL(typeof window === "undefined" ? "https://whitewolf06.github.io/legato-ui/" : window.location.href);

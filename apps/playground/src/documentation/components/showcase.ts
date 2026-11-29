@@ -47,6 +47,8 @@ export const showcaseDocumentationExamples: Record<
 
 /** Rules reflect each component's actual native DOM and public contract. */
 export const showcaseDocumentationAccessibility: Record<string, readonly string[]> = localizeDocumentation({
+  WlVirtualList: ["documentation.strings.virtualListA11y", "documentation.strings.virtualFixedHeight", "documentation.strings.virtualListLabel"],
+  WlDataTable: ["documentation.strings.virtualTableA11y", "documentation.strings.virtualExpansionA11y", "documentation.strings.virtualTableLabel"],
   WlLink: ["documentation.strings.review_link_a11y_content", "documentation.strings.review_link_a11y_semantics", "documentation.strings.review_link_a11y_keyboard"],
   WlContextMenu: ["documentation.strings.generatedWlContextMenuA11yContent", "documentation.strings.generatedWlContextMenuA11ySemantics", "documentation.strings.generatedWlContextMenuA11yKeyboard"],
   WlTooltip: ["documentation.strings.generatedWlTooltipA11yContent", "documentation.strings.generatedWlTooltipA11ySemantics", "documentation.strings.generatedWlTooltipA11yKeyboard"],

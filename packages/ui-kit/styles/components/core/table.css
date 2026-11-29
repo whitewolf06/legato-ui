@@ -1,0 +1,57 @@
+@layer wl.components {
+  /* ---------- Table ---------- */
+  .wl-table {
+    position: relative;
+    width: 100%;
+  }
+  .wl-table__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--wl-component-body-font-size, 13px);
+    color: var(--wl-text);
+  }
+  .wl-table__th {
+    text-align: left;
+    font-size: var(--wl-component-label-font-size, 11.5px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--wl-text-muted);
+    padding: var(--wl-table-head-pad-y) var(--wl-table-cell-pad-x);
+    border-bottom: 1px solid var(--wl-border);
+  }
+  .wl-table__td {
+    padding: var(--wl-table-cell-pad-y) var(--wl-table-cell-pad-x);
+    border-bottom: 1px solid var(--wl-bg-soft);
+  }
+  .wl-table__row {
+    transition: background var(--wl-dur-1) var(--wl-ease);
+  }
+  .wl-table__row:hover {
+    background: var(--wl-bg-soft);
+  }
+  .wl-table__cell--num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .wl-table__empty-cell {
+    padding: var(--wl-space-xl) var(--wl-table-cell-pad-x);
+    text-align: center;
+    color: var(--wl-text-muted);
+    font-size: var(--wl-component-body-font-size, 13px);
+  }
+  .wl-table__mask {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--wl-ink-a06);
+    z-index: 2;
+  }
+  .wl-table__loading {
+    width: 22px;
+    height: 22px;
+    color: var(--wl-text-accent);
+  }
+}

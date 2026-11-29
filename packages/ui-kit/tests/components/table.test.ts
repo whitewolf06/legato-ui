@@ -1,5 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
+import { h } from "vue";
 import type { WlTableColumn, WlTableRow } from "../../src";
 import type { GlobalMountOptions } from "../mounting-types";
 import { WlConfig } from "../../src";
@@ -23,6 +24,28 @@ const rows: WlTableRow[] = [
   { task: "Отправить отчёт за июнь", project: "Работа", status: "Готово", estimate: "2 ч" }
 ];
 describe("WlTable", () => {
+  it("expands natural-height details and reports row clicks outside interactive cells", async () => {
+    const wrapper = mount(WlTable<WlTableRow>, {
+      props: { value: rows, columns: [{ ...columns[0]!, sticky: "start" }, ...columns.slice(1)], rowKey: "task", expandable: true, striped: true, density: "compact" },
+      slots: {
+        expansion: ({ row }: { row: WlTableRow }) => h("p", String(row.project)),
+        "cell-status": () => h("button", "Action"),
+        footer: () => h("tr", [h("td", "Total")])
+      }
+    });
+    await wrapper.get(".wl-table__expand").trigger("click");
+    expect(wrapper.get(".wl-table__expand").attributes("aria-expanded")).toBe("true");
+    expect(wrapper.get(".wl-table__expansion").text()).toBe("Атлас");
+    expect(wrapper.get("tfoot").text()).toBe("Total");
+    expect(wrapper.attributes("data-density")).toBe("compact");
+    expect(wrapper.findAll("[data-stripe]")).toHaveLength(1);
+    expect(wrapper.findAll('[data-sticky="start"]')).toHaveLength(4);
+    await wrapper.get(".wl-table__row td button:not(.wl-table__expand)").trigger("click");
+    expect(wrapper.emitted("rowClick")).toBeUndefined();
+    await wrapper.get(".wl-table__row td[data-sticky]").trigger("click");
+    expect(wrapper.emitted("rowClick")?.[0]?.[0]).toMatchObject({ row: rows[0], index: 0, key: rows[0]!.task });
+    wrapper.unmount();
+  });
   it("renders headers and rows from the columns prop", () => {
     const wrapper = mount(WlTable<WlTableRow>, { global, props: { value: rows, columns } });
     expect(wrapper.find('[data-wl="table"]').exists()).toBe(true);

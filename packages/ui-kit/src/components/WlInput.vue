@@ -107,6 +107,7 @@ const section = useWlPt("input", computed(() => props.pt));
     :class="wrapClass"
     v-bind="rootAttrs"
     data-wl="input"
+    :data-wl-uid="showCount ? counter.uid : undefined"
     :data-size="size"
     :data-density="density"
     :data-counter="showCount || undefined"

@@ -86,7 +86,7 @@ illustrated variant with sunset lighting and gray-olive water.
 Prompt: [gavia-lake-hero-v1-prompt.txt](../../archives/brand/gavia-lake-hero-v1-prompt.txt).
 Use a new version suffix for future revisions and record source provenance.
 
-Gavia Dark and Classic Dark use [gavia-lake-night-v2.webp](gavia-lake-night-v2.webp):
+Classic Dark uses [gavia-lake-night-v2.webp](gavia-lake-night-v2.webp):
 the same location, shore and loon on a moonlit night with soft blue light.
 The moon replaces the original sun on the left horizon, partly hidden by the
 same ridge. Its silver reflection follows the original sunlight axis.
@@ -94,9 +94,9 @@ The moon’s position is not adjusted to fit the interface.
 [PNG source](../../archives/brand/gavia-lake-night-v2.png) and
 [exact prompts](../../archives/brand/gavia-lake-night-v2-prompt.txt).
 Built-in imagegen, no CLI; 2172 × 724. WebP quality 86, with no crop or color
-changes during export. Gavia, Classic and Newspaper use the daytime scene.
-Gavia Dark and Classic Dark use the nighttime scene. Both Legato themes use
-the Duetto arch.
+changes during export. Classic uses the daytime scene. Both Legato themes use
+the Duetto arch. Gavia, Gavia Dark and Newspaper used these landscapes before
+their retirement from the Playground.
 
 The browser selects a 640, 1024, 1600, 1920 or 2172 px landscape.
 Each landscape loads on the first visit to a theme that uses it. Loaded
@@ -106,9 +106,8 @@ one temporary whole-page transition. Other browsers apply color tokens immediate
 while the hero keeps its image crossfade. `prefers-reduced-motion: reduce`
 disables both transitions.
 A ghost `WlIconButton` in the hero’s upper-right corner has a colored 32 px sun
-or moon icon and a 44 × 44 px hit area. It switches Legato ↔ Legato Dark,
-Gavia ↔ Gavia Dark and Classic ↔ Classic Dark. Newspaper switches to Classic Dark and returns on the
-next click. The idle icon has no background box; keyboard focus adds an outline.
+or moon icon and a 44 × 44 px hit area. It switches Legato ↔ Legato Dark and
+Classic ↔ Classic Dark. The idle icon has no background box and shows a keyboard focus outline.
 
 The previous [v1 night variant](../../archives/brand/gavia-lake-night-v1.webp) is kept for history.
 

@@ -25,7 +25,16 @@ const fixtures: Record<string, Record<string, unknown>> = {
   WlRadioGroup: { options: ["One", "Two"], legend: "Plan" },
   WlTagsInput: { modelValue: ["One"], "aria-label": "Tags" },
   WlTooltip: { visible: true, content: "Details", motion: false },
-  WlSidebar: { groups: [] }
+  WlSidebar: { groups: [] },
+  WlDescriptions: { items: [] },
+  WlAvatarGroup: { items: [] },
+  WlTimeline: { items: [] },
+  WlStepper: { items: [{ key: "one", label: "One" }] },
+  WlNavigationMenu: { items: [] },
+  WlTree: { nodes: [{ key: "one", label: "One" }] },
+  WlTreeSelect: { nodes: [{ key: "one", label: "One" }] },
+  WlVirtualList: { items: ["One"], itemHeight: 36 },
+  WlDataTable: { value: [{ title: "One" }], columns: [{ key: "title", label: "Title" }] }
 };
 
 describe("generated IDs and ID references", () => {
@@ -54,6 +63,9 @@ describe("generated IDs and ID references", () => {
       }
       if (["WlSelect", "WlMultiSelect", "WlAutocomplete"].includes(name)) {
         for (const target of wrapper.findAll('[role="combobox"]')) await target.trigger("keydown", { key: "ArrowDown" });
+      }
+      if (name === "WlTreeSelect") {
+        for (const target of wrapper.findAll('button[aria-haspopup="tree"]')) await target.trigger("click");
       }
       await nextTick();
       const ids = [...document.querySelectorAll<HTMLElement>("[id]")].map((element) => element.id);

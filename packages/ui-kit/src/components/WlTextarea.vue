@@ -106,7 +106,7 @@ const rootClass = computed(() => [
 </script>
 
 <template>
-  <div v-if="showCount" class="wl-textarea-wrap">
+  <div v-if="showCount" class="wl-textarea-wrap" :data-wl-uid="counter.uid">
     <textarea
       ref="control"
       v-bind="controlAttrs"

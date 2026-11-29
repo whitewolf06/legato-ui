@@ -1,0 +1,35 @@
+@layer wl.components {
+  .wl-table:where([data-density="compact"]) {
+    --wl-table-head-pad-y: var(--wl-space-xs);
+    --wl-table-cell-pad-y: var(--wl-space-xs);
+  }
+  .wl-table__row:where([data-stripe]):not(:where([data-selected="true"], :hover)) {
+    background-color: var(--wl-bg-soft);
+  }
+  .wl-table__th:where([data-sticky]),
+  .wl-table__td:where([data-sticky]) {
+    position: sticky;
+    z-index: 1;
+    background: var(--wl-bg);
+  }
+  .wl-table__th:where([data-sticky]) { z-index: 2; }
+  :where(.wl-table__row[data-stripe], .wl-table__row:hover) .wl-table__td:where([data-sticky]) { background: var(--wl-bg-soft); }
+  :where(.wl-table__row[data-selected="true"]) .wl-table__td:where([data-sticky]) { background: var(--wl-accent-soft); }
+  .wl-table:where(:has([data-sticky])) :where(.wl-table__head--sticky) { z-index: 2; }
+  .wl-table:where(:has([data-sticky])) :where(.wl-table__mask) { z-index: 3; }
+  .wl-table__disclosure { width: 2.75rem; text-align: center; }
+  .wl-table__expand {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--wl-radius-sm);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .wl-table__expand:hover { background: var(--wl-bg-soft); }
+  .wl-table__expansion { background: var(--wl-bg-raised); }
+}

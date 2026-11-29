@@ -71,18 +71,21 @@ export const inputDocumentationAccessibility: Record<string, readonly string[]> 
     "documentation.strings.s0277"
   ],
   WlSelect: [
+    "documentation.strings.virtualOptionsA11y",
     "documentation.strings.s0278",
     "documentation.strings.s0279",
     "documentation.strings.s0280",
     "documentation.strings.s0281"
   ],
   WlMultiSelect: [
+    "documentation.strings.virtualOptionsA11y",
     "documentation.strings.s0282",
     "documentation.strings.s0283",
     "documentation.strings.s0284",
     "documentation.strings.s0285"
   ],
   WlAutocomplete: [
+    "documentation.strings.virtualOptionsA11y",
     "documentation.strings.s0286",
     "documentation.strings.s0287",
     "documentation.strings.s0288",

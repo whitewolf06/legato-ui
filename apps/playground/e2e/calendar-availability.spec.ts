@@ -3,7 +3,7 @@ import { chooseDropdownOption } from "./select-helpers";
 
 // Activation is theme-independent; retain native interaction checks in every engine.
 test("calendar activation fires once and disabled dates are skipped @cross-browser", async ({ page }) => {
-  await page.goto("/?view=system&theme=gavia&lang=en");
+  await page.goto("/?view=system&theme=legato&lang=en");
   await chooseDropdownOption(page, page.getByRole("combobox", { name: "Component", exact: true }), "WlCalendar");
   await page.getByTestId("ds-explorer").getByRole("checkbox", { name: "multiple", exact: true }).uncheck();
   const preview = page.getByTestId("ds-example-preview");

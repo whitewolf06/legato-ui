@@ -9,6 +9,38 @@ import {
 
 export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlInputOtp",
+    category: "inputs",
+    description: "One form field with visual cells for a short numeric code.",
+    props: [
+      { name: "length", type: "number", default: 6 },
+      { name: "disabled", type: "boolean" },
+      { name: "invalid", type: "boolean" },
+      { name: "pt", type: "object" }
+    ],
+    slots: [],
+    emits: [{ name: "complete" }],
+    model: { name: "modelValue", type: "string" }
+  },
+  {
+    name: "WlTreeSelect",
+    category: "inputs",
+    description: "A form control for choosing one key from a tree.",
+    props: [
+      { name: "nodes", type: "array", required: true },
+      { name: "placeholder", type: "string" },
+      { name: "clearable", type: "boolean" },
+      { name: "disabled", type: "boolean" },
+      { name: "invalid", type: "boolean" },
+      { name: "name", type: "string" },
+      { name: "form", type: "string" },
+      { name: "pt", type: "object" }
+    ],
+    slots: [{ name: "node" }, { name: "empty" }],
+    emits: [],
+    model: { name: "modelValue", type: "WlTreeKey | null" }
+  },
+  {
     name: "WlTagsInput",
     category: "inputs",
     description: "Editable string tags with validation, duplicate control and form submission.",
@@ -160,6 +192,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
     category: "inputs",
     description: "Выпадающий список с клавиатурной навигацией.",
     props: [
+      { name: "virtual", type: "union", default: false },
       { name: "options", type: "array", default: [], description: "Readonly-список TOption; тип модели определяется optionValue." },
       {
         name: "optionLabel",
@@ -198,6 +231,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
     description:
       "Выбор нескольких значений. Выбранные значения показываются чипами или через запятую; в списке можно включить фильтр.",
     props: [
+      { name: "virtual", type: "union", default: false },
       { name: "options", type: "array", default: [], description: "Readonly-список TOption; тип выбранных значений определяется optionValue." },
       {
         name: "optionLabel",
@@ -249,6 +283,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
     description:
       "Поле с подсказками; список suggestions обновляется по событию complete.",
     props: [
+      { name: "virtual", type: "union", default: false },
       { name: "suggestions", type: "array", default: [], description: "Readonly-список TOption; определяет тип выбранных подсказок." },
       {
         name: "optionLabel",

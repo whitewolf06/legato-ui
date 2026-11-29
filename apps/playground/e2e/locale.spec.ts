@@ -60,7 +60,7 @@ test("the language selector preserves deep routes, themes and anchors through re
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
-  url.search = new URLSearchParams({ view: "docs", component: "WlButton", theme: "gavia-dark", example: "variants" }).toString();
+  url.search = new URLSearchParams({ view: "docs", component: "WlButton", theme: "legato-dark", example: "variants" }).toString();
   url.hash = "docs-button-controls-title";
   await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", {
     configurable: true,
@@ -71,13 +71,13 @@ test("the language selector preserves deep routes, themes and anchors through re
   async function expectLanguage(language: "en" | "ru"): Promise<void> {
     await workspace.waitFor({ state: "visible" });
     await expect(page.locator("html")).toHaveAttribute("lang", language);
-    await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia-dark");
+    await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato-dark");
     await expect(workspace.getByRole("tab", { name: language === "en" ? "Examples" : "Примеры", exact: true })).toHaveAttribute("aria-selected", "true");
     const location = new URL(page.url());
     expect(playgroundBasePath(location)).toBe(url.pathname);
     expect(playgroundRouteParams(location).get("view")).toBe("docs");
     expect(playgroundRouteParams(location).get("component")).toBe("WlButton");
-    expect(location.searchParams.get("theme")).toBe("gavia-dark");
+    expect(location.searchParams.get("theme")).toBe("legato-dark");
     expect(location.searchParams.get("example")).toBe("variants");
     expect(playgroundRouteParams(location).get("lang")).toBe(language);
     expect(location.hash).toBe(url.hash);

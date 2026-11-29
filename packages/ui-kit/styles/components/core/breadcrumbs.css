@@ -1,0 +1,48 @@
+@layer wl.components {
+
+  /* ---------- Breadcrumbs ---------- */
+  .wl-breadcrumbs__list {
+    display: flex;
+    align-items: center;
+    gap: calc(6 * var(--wl-space-unit));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--wl-component-body-font-size, 13px);
+  }
+  .wl-breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--wl-space-unit));
+  }
+  .wl-breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--wl-space-unit));
+    color: var(--wl-text-2);
+    text-decoration: none;
+    border-radius: var(--wl-radius-sm);
+    transition: color var(--wl-dur-2) var(--wl-ease);
+  }
+  .wl-breadcrumbs__link:hover {
+    color: var(--wl-text-accent);
+  }
+  .wl-breadcrumbs__link.is-current {
+    color: var(--wl-text);
+    font-weight: 600;
+  }
+  .wl-breadcrumbs__link.is-current:hover {
+    color: var(--wl-text);
+  }
+  .wl-breadcrumbs__icon {
+    color: var(--wl-text-3);
+  }
+  .wl-breadcrumbs__separator {
+    display: inline-flex;
+    align-items: center;
+    color: var(--wl-text-3);
+  }
+  .wl-breadcrumbs__sep {
+    font-size: var(--wl-component-small-font-size, 12px);
+  }
+}

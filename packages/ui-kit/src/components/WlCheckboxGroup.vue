@@ -10,7 +10,7 @@ import type { WlMultiSelectModel, WlOptionDisabled, WlOptionKeyResolver, WlOptio
 import type { WlDensity, WlSizeSm } from "../types";
 import { mergeWlAttrs, useWlPt } from "../config";
 import { optionDisabled as resolveDisabled, optionLabel as resolveLabel, optionKey as resolveOptionKey, optionValue as resolveValue } from "../utils/options";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlCheckbox from "./WlCheckbox.vue";
 
 const props = withDefaults(defineProps<{
@@ -87,7 +87,8 @@ defineSlots<{
   option?(props: { option: TOption; index: number; checked: boolean; disabled: boolean }): unknown;
 }>();
 const section = useWlPt("checkboxgroup", computed(() => props.pt));
-const prefix = `wl-checkbox-group-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const prefix = `wl-checkbox-group-${hydrationId}`;
 function valueOf(option: TOption): WlOptionValue<TOption, TResolver> {
   return resolveValue(option, props.optionValue as TResolver);
 }
@@ -114,6 +115,7 @@ function change(option: TOption, next: boolean | unknown[]): void {
     v-bind="section('root')"
     class="wl-choice-group wl-checkbox-group"
     data-wl="checkbox-group"
+    :data-wl-uid="hydrationId"
     :data-variant="variant"
     :data-size="size"
     :data-density="density"

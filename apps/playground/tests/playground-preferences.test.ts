@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { detectPlaygroundLocale, parsePlaygroundLocale } from "../src/i18n/locale";
 import { playgroundPreferenceKeys, readPlaygroundPreference, savePlaygroundPreference } from "../src/preferences";
 import { appliedTheme, appliedThemeStorageKey, applyThemeToRoot, clearAppliedTheme, parseAppliedTheme, readAppliedTheme, setAppliedTheme } from "../src/theme-builder/application";
-import { createPlaygroundThemeUrl, initialPlaygroundLightTheme, parsePlaygroundTheme, parsePlaygroundThemePreference, withPlaygroundTheme } from "../src/themes";
+import { createPlaygroundThemeUrl, parsePlaygroundTheme, parsePlaygroundThemePreference, withPlaygroundTheme } from "../src/themes";
 
 const saved = new Map<string, string | null>();
 beforeEach(() => {
@@ -38,12 +38,12 @@ describe("applied Playground palette", () => {
     previousDraft = document.documentElement.dataset.wlPlaygroundDraft;
     previousStored = localStorage.getItem(appliedThemeStorageKey);
     clearAppliedTheme();
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     window.history.replaceState(null, "", "/");
   });
   afterEach(() => {
     clearAppliedTheme();
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     if (previousStyle === null) document.documentElement.removeAttribute("style");
     else document.documentElement.setAttribute("style", previousStyle);
     if (previousTheme) document.documentElement.dataset.wlTheme = previousTheme;
@@ -60,7 +60,7 @@ describe("applied Playground palette", () => {
     expect(readAppliedTheme("")).toBeNull();
     document.documentElement.style.setProperty("--application-color", "red");
     setAppliedTheme(palette, "system");
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     expect(document.documentElement.dataset.wlTheme).toBe("graphite");
     expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("#223344");
     setAppliedTheme({ ...palette, overrides: { "--wl-palette-text": "#ffffff" } }, "white");
@@ -68,7 +68,7 @@ describe("applied Playground palette", () => {
     expect(appliedTheme.value?.previousTheme).toBe("system");
     expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("");
     clearAppliedTheme();
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     expect(document.documentElement.style.getPropertyValue("--wl-palette-text")).toBe("");
     expect(document.documentElement.style.getPropertyValue("--application-color")).toBe("red");
     expect(document.documentElement.dataset.wlPlaygroundDraft).toBeUndefined();
@@ -92,27 +92,38 @@ describe("applied Playground palette", () => {
     expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("#223344");
     // Main's restoration must retain the same delta, then Undo removes it.
     appliedTheme.value = readAppliedTheme("");
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     clearAppliedTheme();
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("");
     expect(document.documentElement.style.colorScheme).toBe("light");
   });
 
-  it("uses Legato on first light paint and honours an existing Gavia preference", () => {
+  it("uses Legato on first paint and migrates a saved Gavia preference", () => {
     runBoot();
     expect(document.documentElement.dataset.wlTheme).toBe("legato");
-    savePlaygroundPreference("theme", "gavia");
+    savePlaygroundPreference("theme", "gavia-dark");
     runBoot();
-    expect(document.documentElement.dataset.wlTheme).toBe("gavia");
-    expect(parsePlaygroundTheme("")).toBe("gavia");
+    expect(document.documentElement.dataset.wlTheme).toBe("legato-dark");
+    expect(parsePlaygroundTheme("")).toBe("legato-dark");
   });
 
-  it("honours direct built-in links in the actual pre-paint resolver", () => {
+  it("keeps applied overrides when the URL and legacy draft normalize to the same theme", () => {
+    const legacy = { ...snapshot, baseTheme: "gavia-dark", previousTheme: "newspaper" };
+    localStorage.setItem(appliedThemeStorageKey, JSON.stringify(legacy));
+    window.history.replaceState(null, "", "/docs/?theme=gavia-dark");
+    runBoot();
+    expect(document.documentElement.dataset.wlTheme).toBe("legato-dark");
+    expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("#223344");
+    expect(readAppliedTheme(window.location.search)).toEqual({ ...palette, baseTheme: "legato-dark", previousTheme: "white" });
+    expect(localStorage.getItem(appliedThemeStorageKey)).toBe(JSON.stringify(legacy));
+  });
+
+  it("uses the normalized explicit link before painting and clears a different palette", () => {
     localStorage.setItem(appliedThemeStorageKey, JSON.stringify(snapshot));
     window.history.replaceState(null, "", "/docs/?theme=newspaper");
     runBoot();
-    expect(document.documentElement.dataset.wlTheme).toBe("newspaper");
+    expect(document.documentElement.dataset.wlTheme).toBe("white");
     expect(document.documentElement.dataset.wlPlaygroundDraft).toBeUndefined();
     expect(localStorage.getItem(appliedThemeStorageKey)).toBeNull();
   });
@@ -138,10 +149,10 @@ describe("applied Playground palette", () => {
       throw new DOMException("Denied", "SecurityError");
     });
     expect(() => setAppliedTheme(palette, "system")).not.toThrow();
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("#223344");
     expect(() => clearAppliedTheme()).not.toThrow();
-    applyThemeToRoot("gavia");
+    applyThemeToRoot("legato");
     expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("");
     vi.restoreAllMocks();
   });
@@ -166,22 +177,12 @@ describe("playground visitor preferences", () => {
 
   it("prioritises a valid theme link, then a saved choice, then the system", () => {
     savePlaygroundPreference("theme", "newspaper");
-    expect(parsePlaygroundTheme("")).toBe("newspaper");
+    expect(parsePlaygroundTheme("")).toBe("white");
     expect(parsePlaygroundTheme("?theme=white")).toBe("white");
     expect(parsePlaygroundTheme("?theme=system")).toBe("legato-dark");
-    expect(parsePlaygroundTheme("?theme=unknown")).toBe("newspaper");
+    expect(parsePlaygroundTheme("?theme=unknown")).toBe("white");
     savePlaygroundPreference("theme", "unknown");
     expect(parsePlaygroundTheme("?theme=unknown")).toBe("legato-dark");
-  });
-
-  it("restores the selected light companion after reloading in dark mode", () => {
-    expect(initialPlaygroundLightTheme("gavia-dark")).toBe("gavia");
-    savePlaygroundPreference("lightTheme", "legato");
-    expect(initialPlaygroundLightTheme("gavia-dark")).toBe("gavia");
-    expect(initialPlaygroundLightTheme("legato-dark")).toBe("legato");
-    savePlaygroundPreference("lightTheme", "newspaper");
-    expect(initialPlaygroundLightTheme("graphite")).toBe("newspaper");
-    expect(initialPlaygroundLightTheme("system")).toBe("legato");
   });
 
   it("remembers system mode rather than freezing the resolved light/dark theme", () => {

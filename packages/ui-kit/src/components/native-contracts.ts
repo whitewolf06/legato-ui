@@ -3,6 +3,7 @@ import type { WlActionAccessibleName, WlButtonAttributes, WlElementAttributes, W
 import type { WlPt, WlPtAttributes, WlPtContext, WlPtSection } from "../pt-types";
 import RawAlert from "./WlAlert.vue";
 import RawAvatar from "./WlAvatar.vue";
+import RawAvatarGroup from "./WlAvatarGroup.vue";
 import RawBadge from "./WlBadge.vue";
 import RawBreadcrumbs from "./WlBreadcrumbs.vue";
 import RawButton from "./WlButton.vue";
@@ -12,18 +13,23 @@ import RawCheckbox from "./WlCheckbox.vue";
 import RawChip from "./WlChip.vue";
 import RawColorPicker from "./WlColorPicker.vue";
 import RawConfirmDialog from "./WlConfirmDialog.vue";
+import RawCopyButton from "./WlCopyButton.vue";
+import RawDescriptions from "./WlDescriptions.vue";
 import RawDialog from "./WlDialog.vue";
 import RawDivider from "./WlDivider.vue";
 import RawDrawer from "./WlDrawer.vue";
 import RawEmpty from "./WlEmpty.vue";
 import RawField from "./WlField.vue";
+import RawFieldGroup from "./WlFieldGroup.vue";
 import RawFilePicker from "./WlFilePicker.vue";
 import RawFileUpload from "./WlFileUpload.vue";
 import RawFilterBar from "./WlFilterBar.vue";
 import RawIcon from "./WlIcon.vue";
 import RawIconButton from "./WlIconButton.vue";
 import RawInput from "./WlInput.vue";
+import RawInputOtp from "./WlInputOtp.vue";
 import RawLink from "./WlLink.vue";
+import RawNavigationMenu from "./WlNavigationMenu.vue";
 import RawNavItem from "./WlNavItem.vue";
 import RawNumberInput from "./WlNumberInput.vue";
 import RawPageHeader from "./WlPageHeader.vue";
@@ -36,15 +42,19 @@ import RawSkeleton from "./WlSkeleton.vue";
 import RawSlider from "./WlSlider.vue";
 import RawSpinner from "./WlSpinner.vue";
 import RawStatCard from "./WlStatCard.vue";
+import RawStepper from "./WlStepper.vue";
 import RawSteps from "./WlSteps.vue";
 import RawSwitch from "./WlSwitch.vue";
 import RawTag from "./WlTag.vue";
 import RawTagsInput from "./WlTagsInput.vue";
 import RawTextarea from "./WlTextarea.vue";
+import RawTimeline from "./WlTimeline.vue";
 import RawTimePicker from "./WlTimePicker.vue";
 import RawToast from "./WlToast.vue";
 import RawToolbar from "./WlToolbar.vue";
 import RawTooltip from "./WlTooltip.vue";
+import RawTree from "./WlTree.vue";
+import RawTreeSelect from "./WlTreeSelect.vue";
 
 /** Preserve the SFC's props, slots, events, exposed methods and static metadata. */
 type ComponentConstructor = abstract new (...args: never[]) => { $props: object };
@@ -141,6 +151,16 @@ type CheckboxContract = {
 
 // Type-only views of the original SFC objects. No wrapper, runtime props or DOM changes.
 export const WlAlert = RawAlert as unknown as WithNativeAttributes<typeof RawAlert, WlElementAttributes>;
+export const WlDescriptions = RawDescriptions as unknown as WithNativeAttributes<typeof RawDescriptions, WlElementAttributes>;
+export const WlCopyButton = RawCopyButton as unknown as WithNativeAttributes<typeof RawCopyButton, WlElementAttributes>;
+export const WlAvatarGroup = RawAvatarGroup as unknown as WithNativeAttributes<typeof RawAvatarGroup, WlElementAttributes>;
+export const WlFieldGroup = RawFieldGroup as unknown as WithNativeAttributes<typeof RawFieldGroup, WlElementAttributes>;
+export const WlTimeline = RawTimeline as unknown as WithNativeAttributes<typeof RawTimeline, WlElementAttributes>;
+export const WlInputOtp = RawInputOtp as unknown as WithNativeAttributes<typeof RawInputOtp, Omit<WlInputAttributes, "maxlength" | "placeholder" | "inputmode" | "multiple" | "accept" | "capture" | "list" | "min" | "max" | "step">>;
+export const WlStepper = RawStepper as unknown as WithNativeAttributes<typeof RawStepper, WlElementAttributes>;
+export const WlNavigationMenu = RawNavigationMenu as unknown as WithNativeAttributes<typeof RawNavigationMenu, WlElementAttributes>;
+export const WlTree = RawTree as unknown as WithNativeAttributes<typeof RawTree, WlElementAttributes>;
+export const WlTreeSelect = RawTreeSelect as unknown as WithNativeAttributes<typeof RawTreeSelect, WlElementAttributes>;
 export const WlAvatar = RawAvatar as unknown as WithNativeAttributes<typeof RawAvatar, WlElementAttributes>;
 export const WlBadge = RawBadge as unknown as WithNativeAttributes<typeof RawBadge, WlElementAttributes>;
 export const WlBreadcrumbs = RawBreadcrumbs as unknown as WithNativeAttributes<typeof RawBreadcrumbs, WlElementAttributes>;

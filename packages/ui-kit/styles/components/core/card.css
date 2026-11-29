@@ -1,0 +1,61 @@
+@layer wl.components {
+
+  /* ---------- Card ---------- */
+  .wl-card {
+    background: var(--wl-bg);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-card-radius);
+    box-shadow: var(--wl-shadow-card);
+  }
+  .wl-card--hoverable {
+    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+    cursor: pointer;
+  }
+  .wl-card--hoverable:hover {
+    border-color: var(--wl-border-2);
+    box-shadow: var(--wl-shadow-pop);
+  }
+  .wl-card__header {
+    overflow: hidden;
+    border-radius: var(--wl-card-radius) var(--wl-card-radius) 0 0;
+  }
+  .wl-card__body {
+    padding: 0;
+  }
+  .wl-card__caption {
+    padding: var(--wl-card-padding-block-start) var(--wl-card-padding-inline) 0;
+  }
+  .wl-card__title {
+    font-family: var(--wl-card-title-font-family);
+    font-size: var(--wl-card-title-font-size);
+    font-weight: var(--wl-card-title-font-weight);
+    line-height: var(--wl-card-title-line-height, revert-layer);
+    color: var(--wl-text);
+  }
+  .wl-card__subtitle {
+    font-family: var(--wl-card-subtitle-font-family, revert-layer);
+    font-size: var(--wl-card-subtitle-font-size);
+    font-weight: var(--wl-card-subtitle-font-weight, revert-layer);
+    line-height: var(--wl-card-subtitle-line-height, revert-layer);
+    color: var(--wl-text-3);
+    margin-top: var(--wl-space-2);
+  }
+  .wl-card__content {
+    padding: var(--wl-card-padding-block-start) var(--wl-card-padding-inline) var(--wl-card-padding-block-end);
+    font-family: var(--wl-card-content-font-family, revert-layer);
+    font-size: var(--wl-card-content-font-size);
+    font-weight: var(--wl-card-content-font-weight, revert-layer);
+    color: var(--wl-text-2);
+    line-height: var(--wl-card-content-line-height);
+  }
+  .wl-card__content--captioned {
+    padding-block-start: var(--wl-card-content-gap);
+  }
+  .wl-card__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-space-sm);
+    padding: var(--wl-card-footer-padding-block) var(--wl-card-padding-inline);
+    border-top: 1px solid var(--wl-border);
+  }
+}

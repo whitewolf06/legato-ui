@@ -9,7 +9,6 @@ import {
 } from "legato-ui";
 import { computed, defineAsyncComponent, nextTick, ref, watch } from "vue";
 import { getLocalizedContrastReport, getLocalizedDesignThemes, getLocalizedDesignTokens, getLocalizedTypography } from "./design-system/localized-tokens";
-import { playgroundThemeOptions } from "./themes";
 const wlDesignTokens = getLocalizedDesignTokens();
 const wlDesignThemes = getLocalizedDesignThemes();
 const wlTypography = getLocalizedTypography();
@@ -54,7 +53,6 @@ const { activeId } = useDocumentationScrollspy({
   key: () => "system",
   headingSelector: ".ds-section[id]"
 });
-const themePreviews = playgroundThemeOptions.map(({ value }) => wlDesignThemes.find((item) => item.name === value)!);
 const semanticColors = ["bg", "bg-soft", "text", "text-muted", "accent", "success", "warn", "danger"] as const;
 const query = ref("");
 const layer = ref("semantic");
@@ -165,7 +163,7 @@ const tokenCode = t("shell.DesignSystem.text167");
           </div>
           <div id="ds-themes" class="wl-grid ds-theme-grid" data-space="lg">
             <article
-              v-for="item in themePreviews"
+              v-for="item in wlDesignThemes"
               :key="item.name"
               :data-wl-theme="item.name"
               class="wl-surface wl-stack ds-theme-preview"

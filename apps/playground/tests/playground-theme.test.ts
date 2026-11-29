@@ -23,7 +23,7 @@ describe("playground theme routes", () => {
     const previousDraft = localStorage.getItem(storageKey);
     localStorage.removeItem(storageKey);
     const wrapper = mount(ThemeBuilderPage, {
-      props: { theme: "gavia" }, global: { plugins: [playgroundI18n as unknown as Plugin] }
+      props: { theme: "legato" }, global: { plugins: [playgroundI18n as unknown as Plugin] }
     });
     try {
       await flushPromises();
@@ -59,7 +59,7 @@ describe("playground theme routes", () => {
     const wrapper = mount(PlaygroundHeader, {
       attachTo: document.body,
       props: {
-        activeView: "theme-builder", theme: "gavia", themePreference: "gavia",
+        activeView: "theme-builder", theme: "legato", themePreference: "legato",
         appliedThemeName: "my-palette", themeOptions: playgroundThemeOptions, version: "1.1.0"
       },
       global: { plugins: [playgroundI18n as unknown as Plugin] }
@@ -69,13 +69,13 @@ describe("playground theme routes", () => {
       expect(selector.text()).toContain("Custom palette: my-palette");
       await selector.trigger("click");
       await flushPromises();
-      const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((element) => element.textContent === "Gavia")!;
+      const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((element) => element.textContent === "Legato")!;
       expect(option).toBeTruthy();
       option.click();
       await flushPromises();
-      expect(wrapper.emitted("theme")).toEqual([["gavia"]]);
+      expect(wrapper.emitted("theme")).toEqual([["legato"]]);
       await wrapper.setProps({ appliedThemeName: undefined });
-      expect(selector.text()).toBe("Gavia");
+      expect(selector.text()).toBe("Legato");
     } finally {
       wrapper.unmount();
       if (fonts) Object.defineProperty(document, "fonts", fonts);
@@ -89,29 +89,34 @@ describe("playground theme routes", () => {
     expect(parsePlaygroundTheme("?theme=")).toBe("legato");
     expect(isPlaygroundTheme({ toString: () => "white" })).toBe(false);
   });
-  it("honours each shipped theme from a deep link", () => {
-    for (const theme of ["legato", "legato-dark", "gavia", "white", "graphite", "newspaper", "gavia-dark"] as const) {
+  it("honours each active theme from a deep link", () => {
+    for (const theme of ["legato", "legato-dark", "white", "graphite"] as const) {
       expect(isPlaygroundTheme(theme)).toBe(true);
       expect(parsePlaygroundTheme("?view=docs&section=colors&theme=" + theme)).toBe(theme);
     }
   });
-  it.each([["legato", "legato-dark"], ["gavia", "gavia-dark"]] as const)("switches between %s and %s", (light, dark) => {
+  it.each([["gavia", "legato"], ["gavia-dark", "legato-dark"], ["newspaper", "white"]])(
+    "maps legacy links from %s to %s", (legacy, active) => {
+      expect(isPlaygroundTheme(legacy)).toBe(false);
+      expect(parsePlaygroundTheme("?theme=" + legacy)).toBe(active);
+    }
+  );
+  it.each([["legato", "legato-dark"], ["white", "graphite"]] as const)("switches between %s and %s", (light, dark) => {
     expect(getPlaygroundThemeToggleTarget(light)).toBe(dark);
     expect(getPlaygroundThemeToggleTarget(dark)).toBe(light);
   });
   it("changes theme without losing the Pages route, anchor or unrelated parameters", () => {
     const current = new URL("https://example.test/legato-ui/?view=docs&component=WlButton&theme=white&example=focus#docs-button-source-title");
-    const target = createPlaygroundThemeUrl(current, "gavia");
-    expect(target.href).toBe("https://example.test/legato-ui/?view=docs&component=WlButton&theme=gavia&example=focus#docs-button-source-title");
+    const target = createPlaygroundThemeUrl(current, "legato");
+    expect(target.href).toBe("https://example.test/legato-ui/?view=docs&component=WlButton&theme=legato&example=focus#docs-button-source-title");
     expect(current.searchParams.get("theme")).toBe("white");
-    expect(parsePlaygroundTheme(target.search)).toBe("gavia");
+    expect(parsePlaygroundTheme(target.search)).toBe("legato");
   });
   it("lists each light and dark family together", () => {
     expect(playgroundThemeOptions).toEqual([
       { value: "legato", label: "Legato" }, { value: "legato-dark", label: "Legato Dark" },
-      { value: "gavia", label: "Gavia" }, { value: "gavia-dark", label: "Gavia Dark" },
       { value: "white", label: "Classic" },
-      { value: "graphite", label: "Classic Dark" }, { value: "newspaper", label: "Newspaper" }
+      { value: "graphite", label: "Classic Dark" }
     ]);
   });
   it.each(["en", "ru"] as const)("keeps the chosen theme and %s language in native query links with routes and anchors", (language) => {
@@ -124,8 +129,8 @@ describe("playground theme routes", () => {
     expect(parsePlaygroundTheme(url.search)).toBe("graphite");
     expect(url.searchParams.get("lang")).toBe(language);
     expect(url.hash).toBe("#docs-colors-themes");
-    expect(withPlaygroundTheme("?", "newspaper")).toBe(`?theme=newspaper&lang=${language}`);
-    expect(withPlaygroundTheme("/legato-ui/?view=docs&component=WlButton#api", "gavia")).toBe(`/legato-ui/?view=docs&component=WlButton&theme=gavia&lang=${language}#api`);
+    expect(withPlaygroundTheme("?", "white")).toBe(`?theme=white&lang=${language}`);
+    expect(withPlaygroundTheme("/legato-ui/?view=docs&component=WlButton#api", "legato")).toBe(`/legato-ui/?view=docs&component=WlButton&theme=legato&lang=${language}#api`);
     expect(href).toBe("?view=docs&section=colors&theme=white#docs-colors-themes");
   });
 });

@@ -14,7 +14,7 @@ const report = JSON.parse(readFileSync(fileURLToPath(new URL("../src/project/qua
 const percent = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 
 test("quality summary, footer and documentation preserve the theme and show the measured unit report", async ({ page }) => {
-  const theme = "gavia";
+  const theme = "legato";
   await page.goto(russianPlaygroundUrl("/?theme=" + theme));
   const summary = page.getByTestId("home-quality");
   await expect(summary).toContainText(percent.format(report.coverage.lines) + "%");

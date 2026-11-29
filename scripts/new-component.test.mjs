@@ -30,7 +30,7 @@ function fixture(t) {
   write("packages/ui-kit/src/pt-types.ts", "export interface WlPtMap<TOpen extends boolean = true> {\n  existing: Root<TOpen>;\n}\n");
   write("packages/ui-kit/src/manifest/types.ts", 'export const WL_COMPONENT_INTRODUCED_IN: Readonly<Record<string, string>> = {\n  WlExisting: "0.1.0"\n};\n');
   for (const category of componentCategories) write(`packages/ui-kit/src/manifest/${category}.ts`, `export const ${category}Manifest = defineComponentManifest([\n  { name: "WlExisting", description: "Preserve strings such as ]); and braces {}" }\n]);\n`);
-  write("packages/ui-kit/styles/base.css", "@layer wl.components { .wl-existing { color: red; } }\n");
+  write("packages/ui-kit/styles/base.css", '@import "./components/existing.css";\n');
   for (const group of ["inputs", "showcase"]) {
     const prefix = group === "inputs" ? "input" : "showcase";
     write(`apps/playground/src/documentation/components/${group}.ts`, `export const ${prefix}DocumentationExamples = localizeDocumentation({\n  WlExisting: { title: "Keep me" }\n});\nexport const ${prefix}DocumentationAccessibility = localizeDocumentation({\n  WlExisting: ["Keep semantics"]\n});\n`);
@@ -53,7 +53,7 @@ test("dry-run reports every output while leaving the fixture byte-for-byte uncha
   const plan = createComponentPlan({ root: env.root, name: "Scratch", category: "misc" });
   const files = applyComponentPlan(plan, { dryRun: true });
   assert.equal(plan.name, "WlScratch");
-  assert.equal(files.length, 15);
+  assert.equal(files.length, 16);
   assert.equal(new Set(files).size, files.length);
   assert.deepEqual(snapshot(env.root), before);
 });
@@ -66,7 +66,7 @@ test("explicit reuse-pt preserves an existing directive's sections and rejects m
   const plan = createComponentPlan({ root: env.root, name: "Scratch", category: "misc", reusePt: true });
   applyComponentPlan(plan);
   assert.equal(env.read("packages/ui-kit/src/pt-types.ts"), existing);
-  assert.equal(plan.files.length, 14);
+  assert.equal(plan.files.length, 15);
   assert.equal(parseComponentArgs(["Scratch", "--category", "misc", "--reuse-pt"]).reusePt, true);
 });
 
@@ -78,8 +78,9 @@ test("scaffold extends typed registries and preserves existing entries", (t) => 
   assert.match(env.read("packages/ui-kit/src/components/native-contracts.ts"), /WithNativeAttributes<typeof RawScratch, WlElementAttributes>/);
   assert.match(env.read("packages/ui-kit/src/pt-types.ts"), /scratch: Root<TOpen>/);
   assert.match(env.read("packages/ui-kit/src/manifest/misc.ts"), /Preserve strings such as/);
-  assert.match(env.read("packages/ui-kit/styles/base.css"), /\.wl-existing/);
-  assert.match(env.read("packages/ui-kit/styles/base.css"), /\.wl-scratch/);
+  assert.match(env.read("packages/ui-kit/styles/base.css"), /components\/existing\.css/);
+  assert.match(env.read("packages/ui-kit/styles/base.css"), /components\/scratch\.css/);
+  assert.match(env.read("packages/ui-kit/styles/components/scratch.css"), /\.wl-scratch/);
   for (const language of ["en", "ru"]) {
     const messages = JSON.parse(env.read(`apps/playground/src/i18n/messages/documentation.${language}.json`));
     assert.equal(messages.strings.preserved, "Existing text");

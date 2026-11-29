@@ -1,0 +1,134 @@
+@layer wl.components {
+  /* ---------- Checkbox / Radio shared ---------- */
+  .wl-checkline {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(10 * var(--wl-space-unit));
+    cursor: pointer;
+    max-width: var(--wl-checkline-max-width);
+  }
+  .wl-checkline.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .wl-checkline__label {
+    font-size: var(--wl-component-label-font-size, 13.5px);
+    color: var(--wl-text);
+    line-height: 1.4;
+    padding-block-start: calc(1.5 * var(--wl-space-unit));
+  }
+  .wl-checkbox,
+  .wl-radio,
+  .wl-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    margin-top: var(--wl-space-unit);
+  }
+  .wl-check-input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+    border: none;
+    background: none;
+  }
+  .wl-check-input:disabled {
+    cursor: not-allowed;
+  }
+  .wl-checkbox__box {
+    width: var(--wl-check-size);
+    height: var(--wl-check-size);
+    flex: none;
+    border: 1.5px solid var(--wl-border-2);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wl-on-accent);
+    background: var(--wl-bg);
+    transition: background var(--wl-dur-2), border-color var(--wl-dur-2);
+  }
+  .wl-checkbox__icon {
+    display: block;
+    flex: none;
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.5;
+  }
+  .wl-checkbox__box.is-checked,
+  .wl-checkbox__box.is-indeterminate {
+    background: var(--wl-accent);
+    border-color: var(--wl-accent);
+  }
+  .wl-check-input:where(:not(:disabled)):hover + .wl-checkbox__box {
+    border-color: var(--wl-text-3);
+  }
+  .wl-check-input:where(:not(:disabled)):hover + .wl-checkbox__box.is-checked,
+  .wl-check-input:where(:not(:disabled)):hover + .wl-checkbox__box.is-indeterminate {
+    border-color: var(--wl-accent-hover);
+    background: var(--wl-accent-hover);
+  }
+  .wl-check-input:focus-visible + .wl-checkbox__box {
+    outline: 2px solid var(--wl-accent);
+    outline-offset: 2px;
+  }
+  .wl-checkbox.is-disabled .wl-checkbox__box,
+  .wl-radio.is-disabled .wl-radio__box {
+    background: var(--wl-bg-soft);
+    border-color: var(--wl-border);
+    color: var(--wl-text-3);
+  }
+  .wl-checkbox.is-invalid .wl-checkbox__box,
+  .wl-radio.is-invalid .wl-radio__box {
+    border-color: var(--wl-danger);
+  }
+  .wl-radio__box {
+    width: var(--wl-check-size);
+    height: var(--wl-check-size);
+    flex: none;
+    border: 1.5px solid var(--wl-border-2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--wl-bg);
+    transition: background var(--wl-dur-2), border-color var(--wl-dur-2);
+  }
+  .wl-radio__box::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--wl-on-accent);
+    display: none;
+  }
+  .wl-radio__box.is-checked {
+    background: var(--wl-accent);
+    border-color: var(--wl-accent);
+  }
+  .wl-radio__box.is-checked::after {
+    display: block;
+  }
+  .wl-radio__icon {
+    display: none;
+  }
+  .wl-check-input:where(:not(:disabled)):hover + .wl-radio__box {
+    border-color: var(--wl-text-3);
+  }
+  .wl-check-input:where(:not(:disabled)):hover + .wl-radio__box.is-checked {
+    border-color: var(--wl-accent-hover);
+    background: var(--wl-accent-hover);
+  }
+  .wl-check-input:focus-visible + .wl-radio__box {
+    outline: 2px solid var(--wl-accent);
+    outline-offset: 2px;
+  }
+}

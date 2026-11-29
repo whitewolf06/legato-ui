@@ -1,4 +1,8 @@
-import { type WlButton, type WlCheckbox, type WlDatePicker, type WlField, type WlFieldSlotProps, type WlFilePicker, type WlFilePickerExpose, type WlIconButton, type WlInput, type WlNavItem, type WlNumberInput, type WlSelect, type WlTextarea } from "../../src";
+import {
+  type WlButton, type WlCheckbox, type WlDatePicker, type WlField, type WlFieldSlotProps, type WlFilePicker,
+  type WlFilePickerExpose, type WlIconButton, type WlInput, type WlInputOtp, type WlNavItem,
+  type WlNumberInput, type WlSelect, type WlStepper, type WlTextarea, type WlTree, type WlTreeNode, type WlTreeSelect
+} from "../../src";
 
 type InputProps = InstanceType<typeof WlInput>["$props"];
 type TextareaProps = InstanceType<typeof WlTextarea>["$props"];
@@ -83,4 +87,29 @@ export function nativeConsumerContracts(): void {
   void [namedIcon, nativeNamedIcon, labelledIcon, ptNamedIcon, callbackNamedIcon,
     textSlotIcon, unnamedIcon, badgeOnlyIcon, describedIcon, styledOnlyIcon];
   void [input, textarea, number, button, checkbox, badCheckboxListener, select, date, badInput, badNumber, badSize, badSelect, controlled];
+}
+
+export function release14NativeContracts(): void {
+  const otp: InstanceType<typeof WlInputOtp>["$props"] = {
+    name: "code", form: "verification", required: true, modelValue: "000104",
+    autocomplete: "one-time-code", "aria-label": "Verification code",
+    onComplete: (code) => code.substring(0, 2)
+  };
+  const nodes = [
+    { key: "materials", label: "Materials", children: [{ key: 0, label: "Draft" }] }
+  ] as const satisfies readonly WlTreeNode[];
+  const tree: InstanceType<typeof WlTree>["$props"] = { nodes, expandedKeys: ["materials"], modelValue: 0 };
+  const picker: InstanceType<typeof WlTreeSelect>["$props"] = {
+    nodes, name: "folder", form: "move-project", modelValue: null, clearable: true
+  };
+  const stepper: InstanceType<typeof WlStepper>["$props"] = {
+    items: [{ label: "Review" }], current: 0, "onUpdate:current": (index) => index.toFixed()
+  };
+  // @ts-expect-error A numeric OTP would discard meaningful leading zeros.
+  const invalidOtp: InstanceType<typeof WlInputOtp>["$props"] = { modelValue: 104 };
+  // @ts-expect-error Expansion keys use the same string or number IDs as the tree.
+  const invalidKeys: InstanceType<typeof WlTree>["$props"] = { nodes, expandedKeys: [true] };
+  // @ts-expect-error TreeSelect accepts one key or null.
+  const invalidPicker: InstanceType<typeof WlTreeSelect>["$props"] = { nodes, modelValue: ["materials"] };
+  void [otp, tree, picker, stepper, invalidOtp, invalidKeys, invalidPicker];
 }

@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath, URL as NodeURL } from "node:url";
-import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system/tokens.generated";
 import { playgroundRouteParams, russianPlaygroundUrl } from "./playground-url";
 import { publishedName, publishedVersion } from "./project-version";
-import { chooseShowcaseTheme, expectMainViewCurrent, navigateMainView } from "./select-helpers";
+import { activeShowcaseThemes, chooseShowcaseTheme, expectMainViewCurrent, navigateMainView } from "./select-helpers";
 
 const packageMetadata = JSON.parse(readFileSync(fileURLToPath(new NodeURL("../../../packages/ui-kit/package.json", import.meta.url)), "utf8")) as {
   name: string;
@@ -142,8 +141,8 @@ test("navigates from the design system, opens release anchors and restores the p
   await expectMainViewCurrent(page, "Changelog");
 });
 
-test("keeps Home information and Changelog readable with visible keyboard focus in all shipped themes", async ({ page }) => {
-  for (const theme of wlDesignThemes) {
+test("keeps Home information and Changelog readable with visible keyboard focus in all active themes", async ({ page }) => {
+  for (const theme of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, theme.label);
     const sourceLink = page.getByTestId("changelog-page").getByRole("link", { name: "Открыть исходный changelog", exact: true });
     await page.locator(".pg-top").getByRole("button", { name: /^Поиск/ }).focus();

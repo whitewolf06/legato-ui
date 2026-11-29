@@ -19,7 +19,7 @@ test("home uses only Core within its transfer budget", async ({ page, baseURL })
   const observeFont = (response: Response) => recordFontResponse(response, pending);
   page.on("response", observeFont);
   const url = new URL(baseURL!);
-  url.search = "?lang=en&theme=gavia";
+  url.search = "?lang=en&theme=legato";
   await page.goto(url.href);
   await expect(page.getByTestId("home-page")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -40,7 +40,7 @@ test("complete grapheme shaping @cross-browser", async ({ page, baseURL, browser
   const initialFonts: Promise<{ url: string; bytes: number }>[] = [];
   const observeFont = (response: Response) => recordFontResponse(response, initialFonts);
   page.on("response", observeFont);
-  await page.goto(new URL("?lang=en&theme=gavia", baseURL!).href);
+  await page.goto(new URL("?lang=en&theme=legato", baseURL!).href);
   await expect(page.getByTestId("home-page")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   page.off("response", observeFont);
@@ -75,16 +75,16 @@ test("complete grapheme shaping @cross-browser", async ({ page, baseURL, browser
       };
     }
     for (const style of ["normal", "italic"]) {
-      const full = declarations.find((rule) => rule.style.getPropertyValue("font-family").replace(/["']/gu, "") === "Gavia Sans"
+      const full = declarations.find((rule) => rule.style.getPropertyValue("font-family").replace(/["']/gu, "") === "Legato Sans"
         && rule.style.getPropertyValue("font-weight") === "100 700" && rule.style.getPropertyValue("font-style") === style
         && !rule.style.getPropertyValue("src").includes("-Core"));
-      if (!full) throw new Error("Missing complete Gavia face: " + style);
-      const family = "Gavia complete reference " + style;
+      if (!full) throw new Error("Missing complete Legato face: " + style);
+      const family = "Legato complete reference " + style;
       const reference = new FontFace(family, full.style.getPropertyValue("src"), {
         style, weight: "100 700", unicodeRange: full.style.getPropertyValue("unicode-range")
       });
       document.fonts.add(await reference.load());
-      await document.fonts.load(`${style} 450 42px "Gavia Sans"`, cases.join(" "));
+      await document.fonts.load(`${style} 450 42px "Legato Sans"`, cases.join(" "));
       const stack = getComputedStyle(document.body).fontFamily;
       for (const text of cases) {
         await document.fonts.load(`${style} 450 42px ${stack}`, text);
@@ -92,7 +92,7 @@ test("complete grapheme shaping @cross-browser", async ({ page, baseURL, browser
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
         const actual = draw(text, style, stack);
         const expected = draw(text, style, JSON.stringify(family) + ", " + stack);
-        const canonical = draw(text, style, '"Gavia Sans", ' + stack);
+        const canonical = draw(text, style, '"Legato Sans", ' + stack);
         let differentBytes = 0;
         let canonicalDifferentBytes = 0;
         for (let index = 0; index < actual.pixels.length; index++) {

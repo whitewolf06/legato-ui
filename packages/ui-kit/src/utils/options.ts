@@ -51,6 +51,8 @@ export function useWlListbox(options: {
   onSelect: (index: number) => void;
   onClose: (event?: KeyboardEvent) => void;
   list: Ref<HTMLElement | null>;
+  scrollToOption?: (index: number) => boolean;
+  isRendered?: (index: number) => boolean;
 }): {
   active: Ref<number>;
   optionId: (index: number) => string;
@@ -63,7 +65,8 @@ export function useWlListbox(options: {
     isDisabled: options.isDisabled, onMatch: (index) => { active.value = index; }
   });
   const optionId = (index: number): string => `${options.listId()}-option-${index}`;
-  const activeDescendant = computed(() => active.value >= 0 && active.value < options.count() && !options.isDisabled?.(active.value)
+  const hasEnabledActive = computed(() => active.value >= 0 && active.value < options.count() && !options.isDisabled?.(active.value));
+  const activeDescendant = computed(() => hasEnabledActive.value && (options.isRendered?.(active.value) ?? true)
     ? optionId(active.value)
     : undefined);
 
@@ -86,6 +89,7 @@ export function useWlListbox(options: {
 
   watch([active, options.count, options.list, options.listId], async () => {
     if (!options.list.value) typeahead.reset();
+    if (options.list.value && hasEnabledActive.value && options.scrollToOption?.(active.value)) return;
     await nextTick();
     const list = options.list.value;
     const id = activeDescendant.value;
@@ -118,7 +122,7 @@ export function useWlListbox(options: {
             : findEnabled(active.value < 0 ? count - 1 : active.value - 1, -1);
     } else if (event.key === "Enter") {
       event.preventDefault();
-      if (activeDescendant.value) options.onSelect(active.value);
+      if (hasEnabledActive.value) options.onSelect(active.value);
     } else if (event.key === "PageDown" || event.key === "PageUp") {
       event.preventDefault();
       const direction = event.key === "PageDown" ? 1 : -1;

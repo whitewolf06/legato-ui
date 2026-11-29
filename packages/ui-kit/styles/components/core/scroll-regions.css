@@ -1,0 +1,50 @@
+@layer wl.components {
+  .wl-tabs {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .wl-tabs__content {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .wl-tabs__content::-webkit-scrollbar {
+    display: none;
+  }
+  .wl-tabs__list {
+    width: max-content;
+    min-width: 100%;
+  }
+  .wl-steps {
+    width: 100%;
+    max-width: var(--wl-steps-max-width);
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .wl-steps::-webkit-scrollbar {
+    display: none;
+  }
+  .wl-pagination {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .wl-pagination::-webkit-scrollbar {
+    display: none;
+  }
+  .wl-segmented {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  .wl-segmented::-webkit-scrollbar {
+    display: none;
+  }
+}

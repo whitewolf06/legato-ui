@@ -9,7 +9,7 @@ const tabs = [{ key: "overview", label: "Overview" }, { key: "details", label: "
 
 <template>
   <main class="brand-page">
-    <h1>A brand layer over Gavia</h1>
+    <h1>A brand layer over Legato</h1>
     <WlCard :pt="{ content: { class: 'brand-content' } }">
       <template #title>Shared components, application-owned colors</template>
       <p>The same palette colors actions, links, focus and selected states.</p>

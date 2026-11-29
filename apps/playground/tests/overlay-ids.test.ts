@@ -37,11 +37,12 @@ describe("overlay title IDs alongside native Vue IDs", () => {
     const warn = vi.spyOn(console, "warn");
     const error = vi.spyOn(console, "error");
     try {
-      const serverIds = [...document.querySelectorAll("[id]")].map((element) => element.id);
+      const serverIds = [...document.querySelectorAll("[id]")].map((element) => element.id).sort();
       expect(new Set(serverIds).size).toBe(serverIds.length);
       const surfaces = [...document.querySelectorAll('[role="dialog"]')];
       expect(surfaces).toHaveLength(2);
       for (const surface of surfaces) {
+        expect(container.contains(surface)).toBe(true);
         const title = surface.querySelector("header [id]");
         expect(title).not.toBeNull();
         expect(document.getElementById(surface.getAttribute("aria-labelledby")!)).toBe(title);
@@ -50,7 +51,11 @@ describe("overlay title IDs alongside native Vue IDs", () => {
       mounted = true;
       await nextTick();
       expect([...document.querySelectorAll('[role="dialog"]')]).toEqual(surfaces);
-      expect([...document.querySelectorAll("[id]")].map((element) => element.id)).toEqual(serverIds);
+      expect([...document.querySelectorAll("[id]")].map((element) => element.id).sort()).toEqual(serverIds);
+      for (const surface of surfaces) {
+        expect(container.contains(surface)).toBe(false);
+        expect(document.getElementById(surface.getAttribute("aria-labelledby")!)).toBe(surface.querySelector("header [id]"));
+      }
       expect(warn).not.toHaveBeenCalled();
       expect(error).not.toHaveBeenCalled();
     } finally {

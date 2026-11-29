@@ -20,7 +20,7 @@ import type { WlPt } from "../pt-types";
 import type { WlDensity } from "../types";
 import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { useOverlayLifecycle } from "../utils/overlayLifecycle";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlButton from "./WlButton.vue";
 import WlIcon from "./WlIcon.vue";
 import WlIconButton from "./WlIconButton.vue";
@@ -125,7 +125,8 @@ const closeLabel = computed(() => props.closeLabel ?? locale.value.closeFilters)
 const attrs = useAttrs();
 const section = useWlPt("filterbar", computed(() => props.pt));
 
-const panelId = `wl-filter-bar-panel-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const panelId = `wl-filter-bar-panel-${hydrationId}`;
 const panelRef = ref<HTMLElement | null>(null);
 const isMobile = ref(false);
 let mediaQuery: MediaQueryList | null = null;
@@ -198,6 +199,7 @@ defineExpose({ open: requestOpen, close: requestClose, toggle, clear, apply } sa
     ]"
     :aria-label="ariaLabel"
     data-wl="filter-bar"
+    :data-wl-uid="hydrationId"
     :data-density="density"
     :data-open="open"
   >

@@ -14,3 +14,15 @@ export function useWlId(): string {
   const config = context.config as typeof context.config & { idPrefix?: string };
   return `${config.idPrefix || useWlIdPrefix() || "v"}-${index}`;
 }
+
+/** Restore a component's own server ID when Suspense branches hydrate out of order. */
+export function useWlHydrationId(marker = "data-wl-uid"): string {
+  const generatedId = useWlId();
+  const instance = getCurrentInstance()!;
+  const root = instance.vnode.el as Node | null;
+  // Teleported components put their marker first in the source fragment.
+  const element = root?.nodeType === 8 && root.nodeValue === "[" ? root.nextSibling : root;
+  const serverId = element?.nodeType === 1 ? (element as Element).getAttribute(marker) : null;
+  // A new instance can mount before another branch reaches its server markup.
+  return serverId ?? (instance.root.vnode.el ? `${generatedId}-client` : generatedId);
+}

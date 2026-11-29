@@ -92,6 +92,16 @@ type Chip<TOpen extends boolean> = Sections<{
 
 /** Names and nesting mirror the DOM sections actually resolved by the kit. */
 export interface WlPtMap<TOpen extends boolean = true> {
+  descriptions?: Sections<{ root: WlPtSection; item: WlPtSection; term: WlPtSection; value: WlPtSection }, TOpen>;
+  copyButton?: Sections<{ root: WlPtSection; button: WlPtSection; status: WlPtSection }, TOpen>;
+  avatarGroup?: Sections<{ root: WlPtSection; item: WlPtSection; overflow: WlPtSection }, TOpen>;
+  fieldGroup?: Sections<{ root: WlPtSection; prefix: WlPtSection; suffix: WlPtSection }, TOpen>;
+  timeline?: Sections<{ root: WlPtSection; item: WlPtSection; marker: WlPtSection; content: WlPtSection; date: WlPtSection }, TOpen>;
+  inputOtp?: Sections<{ root: WlPtSection; input: WlPtSection; cell: WlPtSection }, TOpen>;
+  stepper?: Sections<{ root: WlPtSection; steps: WlPtSection; panel: WlPtSection; actions: WlPtSection }, TOpen>;
+  navigationMenu?: Sections<{ root: WlPtSection; list: WlPtSection; item: WlPtSection; link: WlPtSection; disclosure: WlPtSection; group: WlPtSection }, TOpen>;
+  tree?: Sections<{ root: WlPtSection; item: WlPtSection; indent: WlPtSection; expander: WlPtSection; label: WlPtSection; empty: WlPtSection }, TOpen>;
+  treeSelect?: Sections<{ root: WlPtSection; trigger: WlPtSection; label: WlPtSection; indicator: WlPtSection; clear: WlPtSection; panel: WlPtSection; tree: WlPtSection }, TOpen>;
   commandpalette?: Sections<{
     root: WlPtSection;
     panel: WlPtSection;
@@ -445,6 +455,12 @@ export interface WlPtMap<TOpen extends boolean = true> {
     closeButton: WlPtSection;
     closeIcon: WlPtSection;
   }, TOpen>;
+  virtualList?: Sections<{
+    root: WlPtSection;
+    content: WlPtSection;
+    item: WlPtSection;
+    emptyMessage: WlPtSection;
+  }, TOpen>;
   table: Sections<{
     caption: WlPtSection;
     headerCell: WlPtSection;
@@ -461,6 +477,21 @@ export interface WlPtMap<TOpen extends boolean = true> {
     emptyMessageCell: WlPtSection;
     mask: WlPtSection;
     loadingIcon: WlPtSection;
+    expansionHeader: WlPtSection;
+    expansionToggleCell: WlPtSection;
+    expansionToggle: WlPtSection;
+    expansionRow: WlPtSection;
+    expansionCell: WlPtSection;
+    footer: WlPtSection;
+  }, TOpen>;
+  dataTable?: WlPtMap<TOpen>["table"] & Sections<{
+    toolbar: WlPtSection;
+    selectionBar: WlPtSection;
+    viewport: WlPtSection;
+    resizeHandle: WlPtSection;
+    bodyCell: WlPtSection;
+    cellContent: WlPtSection;
+    expansionContent: WlPtSection;
   }, TOpen>;
   datepicker: Sections<{
     presets: WlPtSection;

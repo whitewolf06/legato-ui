@@ -1,7 +1,6 @@
 /** Storage is optional: private browsing and embedded pages can deny access. */
 export const playgroundPreferenceKeys = {
   theme: "legato-ui.theme",
-  lightTheme: "legato-ui.light-theme",
   locale: "legato-ui.locale"
 } as const;
 

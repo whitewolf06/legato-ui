@@ -17,7 +17,7 @@ async function recipe(page: Page, id: string) {
 }
 
 test.beforeEach(async ({ page }) => {
-  await page.goto(russianPlaygroundUrl("/?view=system&theme=gavia"), { waitUntil: "domcontentloaded" });
+  await page.goto(russianPlaygroundUrl("/?view=system&theme=legato"), { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "Дизайн-система" }).waitFor({ state: "visible" });
   // Workflow assertions target settled controls; overlay motion has its own suite.
   await page.addStyleTag({ content: "html { scroll-behavior: auto; }" });
