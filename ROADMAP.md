@@ -51,6 +51,9 @@ proposals, not remaining prerequisites for the already published 1.0.0.
   in TypeScript and Node.
 - The [1.3.0 API/consumer snapshot](packages/ui-kit/tests/fixtures/compatibility-1.3.0/README.md)
   covers the 581 published tokens and preserves both frozen consumer examples.
+- The [1.4.0 API/consumer snapshot](packages/ui-kit/tests/fixtures/compatibility-1.4.0/README.md)
+  records 72 components and seven theme files from the verified npm archive.
+  Both the 1.3.0 and 1.4.0 compatibility checks pass against that archive.
 - Complete the [manual accessibility protocol](docs/maintainers/manual-accessibility.md)
   when the required devices and screen readers are available. The accepted gap
   remains visible until there is dated evidence.
