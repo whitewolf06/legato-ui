@@ -11,7 +11,15 @@ import { gaviaProjectInfo as project } from "./project/project-info";
 import { hostedSite } from "./site/target";
 import { usePageAnchor } from "./usePageAnchor";
 
-const changelog = computed(() => parseChangelog(localizeChangelogMarkdown(changelogSource), project.documentationBaseUrl));
+const changelog = computed(() => {
+  const document = parseChangelog(localizeChangelogMarkdown(changelogSource), project.documentationBaseUrl);
+  const current = document.sections.find((section) => section.version === project.publishedVersion);
+  if (current?.prepared) {
+    current.prepared = false;
+    current.title = project.publishedVersion;
+  }
+  return document;
+});
 const projectElement = ref<HTMLElement | null>(null);
 
 usePageAnchor(projectElement);
