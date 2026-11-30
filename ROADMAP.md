@@ -1,11 +1,11 @@
 # Legato UI roadmap
 
-The latest published release is [Legato UI 1.3.0](docs/maintainers/releases.md).
+The latest published release is [Legato UI 1.4.0](docs/maintainers/releases.md).
 For the package rename and upgrade steps, see the [1.2.0 migration guide](docs/migration-1.2.0.md).
 
-## 1.4.0 — prepared
+## 1.4.0 — released
 
-The candidate is implemented and verified locally.
+The stable release was published to npm `latest` on 2026-11-30.
 
 - The component catalog now has 72 components. The ten GAVIAUI-27 additions span compact
   components, step and menu navigation, and shared tree selection.
@@ -14,13 +14,6 @@ The candidate is implemented and verified locally.
 - Expose selective CSS imports and preserve the full stylesheet entry point.
 - Maintain four active themes. Keep three frozen themes in the package through
   1.x. [Upgrade and theme migration](docs/migration-1.4.0.md)
-
-### Pending release steps
-
-- Complete GitHub CI and manual screen-reader acceptance.
-- Refresh the Playground quality snapshot with `pnpm test:coverage && pnpm quality:update`
-  after separate approval for the coverage run.
-- Publish to npm and deploy the site.
 
 ## Release history
 
@@ -58,6 +51,9 @@ proposals, not remaining prerequisites for the already published 1.0.0.
   in TypeScript and Node.
 - The [1.3.0 API/consumer snapshot](packages/ui-kit/tests/fixtures/compatibility-1.3.0/README.md)
   covers the 581 published tokens and preserves both frozen consumer examples.
+- The [1.4.0 API/consumer snapshot](packages/ui-kit/tests/fixtures/compatibility-1.4.0/README.md)
+  records 72 components and seven theme files from the verified npm archive.
+  Both the 1.3.0 and 1.4.0 compatibility checks pass against that archive.
 - Complete the [manual accessibility protocol](docs/maintainers/manual-accessibility.md)
   when the required devices and screen readers are available. The accepted gap
   remains visible until there is dated evidence.
