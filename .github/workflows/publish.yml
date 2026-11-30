@@ -97,13 +97,13 @@ jobs:
             echo "::error::Release tag or checked archive integrity is missing or invalid"
             exit 1
           fi
-          for attempt in {1..6}; do
+          for attempt in {1..24}; do
             if integrity="$(npm view "$name@$version" dist.integrity --registry=https://registry.npmjs.org \
                 --prefer-online --fetch-retries=0 --fetch-timeout=10000)" && [[ "$integrity" == "$CHECKED_INTEGRITY" ]]; then
               printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            if [[ "$attempt" -lt 6 ]]; then sleep 5; fi
+            if [[ "$attempt" -lt 24 ]]; then sleep 5; fi
           done
           echo "::error::Could not verify the published archive integrity for $name@$version"
           exit 1
