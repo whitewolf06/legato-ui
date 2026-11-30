@@ -1,0 +1,27 @@
+@layer wl.components {
+
+  /* ---------- Spinner ---------- */
+  .wl-spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--wl-accent-soft);
+    border-top-color: var(--wl-accent);
+    animation: wl-spin 0.7s linear infinite;
+    flex: none;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .wl-spinner--sm {
+    width: 14px;
+    height: 14px;
+  }
+  .wl-spinner--lg {
+    width: 24px;
+    height: 24px;
+  }
+  .wl-spinner--light {
+    border-color: var(--wl-ink-a35);
+    border-top-color: var(--wl-on-accent);
+  }
+}

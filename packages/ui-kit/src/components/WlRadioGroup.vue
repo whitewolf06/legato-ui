@@ -11,7 +11,7 @@ import type { WlDensity, WlSizeSm } from "../types";
 import { useWlPt } from "../config";
 import { optionDisabled as resolveDisabled, optionKey as resolveKey, optionLabel as resolveLabel, optionValue as resolveValue } from "../utils/options";
 import { useWlRovingFocus } from "../utils/rovingFocus";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 
 const props = withDefaults(defineProps<{
   /** Modifier flags accepted by the component's typed model contract. */
@@ -87,7 +87,8 @@ defineSlots<{
 }>();
 const root = ref<HTMLFieldSetElement | null>(null);
 const section = useWlPt("radiogroup", computed(() => props.pt));
-const prefix = `wl-radio-group-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const prefix = `wl-radio-group-${hydrationId}`;
 const name = computed(() => props.name ?? prefix);
 function valueOf(option: TOption): WlOptionValue<TOption, TResolver> {
   return resolveValue(option, props.optionValue as TResolver);
@@ -129,6 +130,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
     class="wl-choice-group wl-radio-group"
     role="radiogroup"
     data-wl="radio-group"
+    :data-wl-uid="hydrationId"
     :data-variant="variant"
     :data-size="size"
     :data-density="density"

@@ -9,6 +9,7 @@ import { playgroundExample } from "../design-system/example-component";
 import ComponentExampleCard from "./ComponentExampleCard.vue";
 import { documentationPtSections } from "./components/pt-sections";
 import { componentDocumentationAccessibility, documentationExample } from "./components/registry";
+import { releaseComponentDescriptions } from "./components/release-14";
 import { componentExampleTopics } from "./components/topics";
 import DocumentationContract from "./DocumentationContract.vue";
 import DocumentationTabs, { type DocumentationTab } from "./DocumentationTabs.vue";
@@ -81,6 +82,7 @@ defineExpose({ showHeading });
         :prefix="prefix"
         :entry="entry"
         :title="t(topic.title)"
+        :description="index === 0 ? releaseComponentDescriptions[entry.name] : undefined"
         :component="primary.component"
         :load-source="primary.loadSource"
         :topic="topic"
@@ -98,7 +100,7 @@ defineExpose({ showHeading });
         :load-source="extra.loadSource"
         additional
       />
-      <p v-else class="docs-notice" role="alert">{{ t('documentation.strings.s0210') }}</p>
+      <p v-else-if="!primary.component" class="docs-notice" role="alert">{{ t('documentation.strings.s0210') }}</p>
       <section v-if="service" class="wl-stack" data-space="lg">
         <h2 :id="prefix + '-service'" class="wl-text-heading">{{ t('documentation.strings.s0211') }}</h2>
         <p class="wl-text-body">

@@ -1,8 +1,9 @@
 # Legato UI design system
 
-Legato UI includes Vue components, SVG icons, design tokens and seven themes.
-This guide describes shared interface rules. The current version appears
-in the playground header. [Docs](https://whitewolf06.github.io/legato-ui/docs/) covers typography, layout and grid,
+Legato UI includes Vue components, SVG icons, design tokens and four active themes.
+Three frozen themes remain in the package through 1.x. The Playground identifies
+its source version and the published npm version separately.
+[Docs](https://legato-ui.ru/docs/) covers typography, layout and grid,
 responsiveness, content and states, component catalog, icons, colors and API.
 Design-system examples are available at `/system/`. Previous `?view=docs`,
 `?view=system` and `?view=components` links remain compatible.
@@ -31,7 +32,7 @@ pnpm tokens:check  # check references, layers, contrast and generated output
 
 The generator creates:
 
-- The token block in `styles/base.css`, preserving component styles;
+- `styles/tokens.css`, loaded by the full `styles/base.css` entry point and available separately;
 - `themes/legato.css`, `themes/legato-dark.css`, `styles/fonts/legato.css`, `themes/gavia.css`, `themes/gavia-dark.css`, `themes/white.css`,
   `themes/graphite.css`, `themes/newspaper.css`;
 - Optional `styles/primitives.css` for typography and layout;
@@ -66,19 +67,20 @@ role already communicates the intended meaning.
 | --- | --- | --- |
 | Legato | `legato` / `themes/legato.css` | Playground default light theme, Legato Sans |
 | Legato Dark | `legato-dark` / `themes/legato-dark.css` | Playground default dark theme, Legato Sans |
-| Gavia | `gavia` / `themes/gavia.css` | Light lake palette, Gavia Sans |
-| Gavia Dark | `gavia-dark` / `themes/gavia-dark.css` | Dark Gavia, Gavia Sans |
 | Classic | `white` / `themes/white.css` | Neutral light UI with blue accent; formerly White |
 | Classic Dark | `graphite` / `themes/graphite.css` | Classic dark UI; formerly Graphite |
-| Newspaper | `newspaper` / `themes/newspaper.css` | Paper palette, print-style headings, restrained radii |
+| Gavia | `gavia` / `themes/gavia.css` | Frozen light lake palette, Gavia Sans |
+| Gavia Dark | `gavia-dark` / `themes/gavia-dark.css` | Frozen dark Gavia, Gavia Sans |
+| Newspaper | `newspaper` / `themes/newspaper.css` | Frozen paper palette and print-style headings |
 
 The Playground uses Legato for system light mode and Legato Dark for system dark mode. Base `styles/base.css` tokens
 and default `resolveWlToken` / `getWlThemeTokens` values retain Classic
 with identifier `white` so existing apps continue using previous
 values. Classic / Classic Dark change catalog labels only;
 identifiers, CSS paths and previous theme positions are preserved.
-Gavia Dark is available on npm since 0.10.0.
-[Name and catalog migration](../migration.md#migration-themes) · [both Gavia themes](../guide/theming.md).
+The three frozen themes are deprecated in 1.4.0. The Playground maps their old URLs and
+saved settings to active themes. Applications retain their existing CSS imports and theme IDs.
+[Theme migration](../migration-1.4.0.md#themes-deprecated-until-20) · [Theme guide](../guide/theming.md).
 
 Themes are imported explicitly. To switch among all seven, import the seven theme CSS files
 and set `data-wl-theme` on `html`. Import `styles/fonts/legato.css` for Legato Sans
@@ -145,11 +147,19 @@ the placeholder and the selected text, including comma-separated values.
 | Component token | Default | With `wl-type-scale` |
 | --- | --- | --- |
 | `--wl-select-font-size` | Local `--wl-input-font-size` (13.5 px by default) | `--wl-type-control-size` |
-| `--wl-select-sm-font-size` | 12.5 px | Same token |
-| `--wl-select-lg-font-size` | 14.5 px | Same token |
+| `--wl-select-sm-font-size` | 12.5 px | Small, capped at 99% of control |
+| `--wl-select-lg-font-size` | 14.5 px | Control × 14.5 / 13.5 |
 | `--wl-select-option-font-size` | 13.5 px | `--wl-type-control-size` |
 | `--wl-select-message-font-size` (empty or loading) | 13 px | `--wl-type-small-size` |
 | `--wl-multiselect-chip-font-size` | 12 px | `--wl-type-small-size` |
+
+Button and Input use the same scale for sm, md and lg. Button xs stays at or
+below sm. Without the opt-in scale, Button uses 12, 13, 13.5 and 14.5 px.
+Input, Select and MultiSelect use 12.5, 13.5 and 14.5 px.
+
+`--wl-font-component-inherit` uses `inherit` at the root. This gives the custom
+property its guaranteed-invalid value, so `var()` uses the component's CSS
+fallback. The opt-in scale assigns the corresponding typography roles.
 
 With the scale enabled, selected chips wrap when they run out of space. A long
 chip label leaves room for its remove button and the open list shows the full text.
@@ -235,8 +245,10 @@ slider travel and one-pixel alignment offsets keep their geometric dimensions.
 | px | 0 | 2 | 4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 |
 
 Use sm within small groups, lg between fields, xl for card padding
-and 3xl/4xl between sections. Existing component dimensions are preserved rather than
-forced onto the new scale. `size` sets control dimensions;
+and 3xl/4xl between sections. Components inherit `--wl-space-*` for internal
+insets and gaps. Set `data-space` on layout primitives to adjust their gaps
+independently. When converting spacing to rem, set `--wl-space-unit` in rem
+too, for example `.0625rem`. `size` sets control dimensions;
 `density="compact"` sets density for busy work screens.
 
 Import optional primitives as CSS:
@@ -465,7 +477,7 @@ Success is shown only after a successful write.
 
 Source: `apps/playground/src/design-system/recipes/*.vue`. Copy each recipe
 in full, including local styles. A separate nearby example shows CSS,
-seven themes and service setup. Utility classes require an explicit
+the four active themes and service setup. Utility classes require an explicit
 `styles/primitives.css` import. Forms and uploads simulate responses locally;
 replace simulations with app requests when adopting them. No preview
 files or data are sent to external services.
@@ -507,8 +519,8 @@ It covers comparison, diff review, intentional updates and separate Linux checks
 5. Retain a working SFC example, applicable state matrix and copyable
    code for every public component. For new recipes, check errors,
    cancellation and retry, and update the recipe catalog and test.
-6. Check all seven themes, keyboard, touch, types, archive and consumer; run
-   `test:visual` and review baseline changes.
+6. Check the four active themes, keyboard, touch, types, archive and consumer. Run
+   `test:visual`, review baseline changes and check tokens and contrast for all seven themes.
 7. Public-name or behavior changes require migration notes.
 
 Commits, versions and publication are agreed separately. This repository’s code is

@@ -11,7 +11,7 @@ import type { MenuDismissReason, MenuPanelExpose } from "../utils/menu";
 import { mergeWlAttrs, useWlMotion, useWlPt } from "../config";
 import { useAnchoredOverlay } from "../utils/anchoredOverlay";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import MenuPanel from "./internal/MenuPanel.vue";
 
 defineOptions({ inheritAttrs: false });
@@ -58,7 +58,8 @@ defineSlots<{
 const attrs = useAttrs();
 const section = useWlPt("menu", computed(() => props.pt));
 const motion = useWlMotion(computed(() => props.motion));
-const generatedId = `wl-menu-list-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const generatedId = `wl-menu-list-${hydrationId}`;
 const listId = computed(() => String(section("list").id ?? generatedId));
 const content = ref<MenuPanelExpose | null>(null);
 let last = false;
@@ -106,6 +107,7 @@ defineExpose({ toggle, show, hide } satisfies WlMenuExpose);
 </script>
 
 <template>
+  <span hidden :data-wl-uid="hydrationId"></span>
   <slot
     name="trigger"
     :attrs="triggerAttrs"

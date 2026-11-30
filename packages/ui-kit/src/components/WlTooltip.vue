@@ -11,7 +11,7 @@ import type { WlPt } from "../pt-types";
 import { mergeWlAttrs, useWlMotion, useWlPt } from "../config";
 import { useAnchoredOverlay } from "../utils/anchoredOverlay";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
   /** Tooltip text when the content slot is not supplied. */
@@ -57,7 +57,8 @@ const attrs = useAttrs();
 const motion = useWlMotion(computed(() => props.motion));
 const wrapper = ref<HTMLElement | null>(null);
 const wrapperTabindex = ref<0 | undefined>();
-const id = `wl-tooltip-component-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const id = `wl-tooltip-component-${hydrationId}`;
 const { visible, anchor, panel, style, placement, arrowStyle, show: openOverlay, hide: closeOverlay } = useAnchoredOverlay({
   placement: () => props.placement, align: "center", offset: 7
 });
@@ -190,6 +191,7 @@ defineExpose({ show, hide });
 <template>
   <span
     ref="wrapper"
+    :data-wl-uid="hydrationId"
     v-bind="mergeWlAttrs(attrs, section('trigger'))"
     class="wl-tooltip-component__trigger"
     :tabindex="wrapperTabindex"

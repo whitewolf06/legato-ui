@@ -88,11 +88,11 @@ describe("home-page asset loading", () => {
     await wrapper.setProps({ theme: "legato-dark" });
     expect(wrapper.get(".home-hero-art").attributes("src")).toContain("duetto-arch.webp");
     expect(wrapper.find(".home-hero-layer--night").exists()).toBe(false);
-    await wrapper.setProps({ theme: "gavia-dark" });
+    await wrapper.setProps({ theme: "graphite" });
     expect(wrapper.findAll(".home-hero-layer")).toHaveLength(1);
     await wrapper.get(".home-hero-layer--night").trigger("load");
     expect(wrapper.get(".home-hero-layer--night").classes()).toContain("home-hero-layer--visible");
-    await wrapper.setProps({ theme: "gavia" });
+    await wrapper.setProps({ theme: "white" });
     expect(wrapper.get(".home-hero-layer--night").classes()).not.toContain("home-hero-layer--visible");
     const landscape = wrapper.get(".home-hero-art");
     expect(landscape.attributes("srcset")).toMatch(/640w, .*1024w, .*1600w, .*1920w, .*2172w$/);
@@ -100,7 +100,7 @@ describe("home-page asset loading", () => {
     const cards = wrapper.findAll(".home-project-art");
     expect(cards.map((image) => image.attributes("loading"))).toEqual(["lazy", "lazy"]);
     expect(cards.every((image) => image.attributes("srcset")?.includes("640w"))).toBe(true);
-    await wrapper.setProps({ theme: "gavia-dark" });
+    await wrapper.setProps({ theme: "graphite" });
     expect(wrapper.findAll(".home-hero-layer")).toHaveLength(2);
     await wrapper.setProps({ theme: "legato-dark" });
     expect(wrapper.find(".home-hero-layer--night").exists()).toBe(false);

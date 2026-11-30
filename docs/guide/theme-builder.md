@@ -5,7 +5,7 @@ Its direct URL is `?view=theme-builder`. GitHub Pages keeps the `/legato-ui/` su
 
 ## Editing the palette
 
-1. Choose Legato, Legato Dark, Gavia, Gavia Dark, Classic, Classic Dark or Newspaper as a base.
+1. Choose Legato, Legato Dark, Classic or Classic Dark as a base.
    Changing the base resets colors; Reset colors restores the current base palette and keeps the name.
 2. Enter a new name: 1–32 characters, beginning with a lowercase Latin letter,
    followed by lowercase letters, digits or hyphens. The shipped identifiers
@@ -52,6 +52,10 @@ palette is opt-in: ordinary visits and prerendered pages keep the standard theme
 A draft with valid values is saved only in this browser:
 name, base and colors are stored in `localStorage` under `legato-ui.theme-builder.v1`.
 Restoration validates the schema version, name, base and each HEX value.
+On restoration, drafts based on Gavia, Gavia Dark or Newspaper use Legato,
+Legato Dark or Classic respectively. The saved palette remains available.
+Existing exported configs with the legacy identifiers still work with the
+package's generator and CLI.
 Invalid data is skipped. If browser storage is unavailable,
 settings remain in memory until the page is closed.
 
@@ -72,8 +76,8 @@ as `<name>.theme.json`. If clipboard access is unavailable, a field appears for
 manual copying. Generate or check the downloaded config directly:
 
 ```sh
-pnpm exec legato-theme --config my-gavia.theme.json --output my-gavia.css
-pnpm exec legato-theme --config my-gavia.theme.json --output my-gavia.css --check
+pnpm exec legato-theme --config my-legato.theme.json --output my-legato.css
+pnpm exec legato-theme --config my-legato.theme.json --output my-legato.css --check
 ```
 
 The CLI and preview use the same generation logic. For the full/delta contract,
@@ -88,8 +92,8 @@ and set the new theme name on `html`:
 
 ```ts
 import 'legato-ui/styles/base.css';
-import './my-gavia.css';
-document.documentElement.dataset.wlTheme = 'my-gavia';
+import './my-legato.css';
+document.documentElement.dataset.wlTheme = 'my-legato';
 ```
 
 For a new built-in repository theme, follow the separate

@@ -1,0 +1,21 @@
+@layer wl.components {
+  :is([data-wl], [class^="wl-"], [class*=" wl-"]):focus-visible {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: 2px;
+  }
+  :is([data-wl], [class^="wl-"], [class*=" wl-"]):where(.is-invalid, [aria-invalid="true"]):focus-visible {
+    outline-color: var(--wl-focus-invalid-color);
+  }
+  .wl-tab:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--wl-corner-control);
+  }
+  .wl-check-input:focus-visible + :where(.wl-checkbox__box, .wl-radio__box, .wl-switch__slider) {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: 2px;
+  }
+  /* The search row owns the focus indicator for the borderless command input. */
+  .wl-command-palette__input:focus-visible {
+    outline: none;
+  }
+}

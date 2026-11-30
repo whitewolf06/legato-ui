@@ -1,0 +1,50 @@
+@layer wl.components {
+
+  /* ---------- Chip ---------- */
+  .wl-chip {
+    height: var(--wl-chip-height);
+    min-height: calc(1lh + 2px);
+    padding: 0 var(--wl-space-md);
+    border-radius: var(--wl-radius-full);
+    border: 1px solid var(--wl-border);
+    font-size: var(--wl-component-control-font-size, 12.5px);
+    font-weight: 500;
+    color: var(--wl-text-2);
+    background: var(--wl-bg);
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6 * var(--wl-space-unit));
+    transition: background var(--wl-dur-1), border-color var(--wl-dur-1), color var(--wl-dur-1);
+  }
+  .wl-chip:hover {
+    background: var(--wl-bg-soft);
+  }
+  .wl-chip.is-active {
+    background: var(--wl-text);
+    border-color: var(--wl-text);
+    color: var(--wl-bg);
+  }
+  .wl-chip__count {
+    font-size: var(--wl-component-small-font-size, 10.5px);
+    background: var(--wl-bg-soft);
+    border-radius: 8px;
+    padding: var(--wl-space-unit) calc(5 * var(--wl-space-unit));
+    color: var(--wl-text-3);
+  }
+  .wl-chip__count:where(:has(> .wl-chip__count-value)) {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: calc(1lh + 2 * var(--wl-space-unit));
+  }
+  .wl-chip.is-active .wl-chip__count {
+    background: var(--wl-ink-a22);
+    color: inherit;
+  }
+  .wl-chip.is-disabled,
+  .wl-chip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}

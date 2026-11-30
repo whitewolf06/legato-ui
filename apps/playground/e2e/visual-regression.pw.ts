@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
 import { russianPlaygroundUrl } from "./playground-url";
 import { chooseDropdownOption, chooseShowcaseTheme } from "./select-helpers";
-const themes = [{ name: "white", label: "Classic" }, { name: "graphite", label: "Classic Dark" }, { name: "newspaper", label: "Newspaper" }];
+const themes = [{ name: "white", label: "Classic" }, { name: "graphite", label: "Classic Dark" }];
 // Keep a configured production subpath when comparing the same built showcase.
 const showcaseUrl = new URL("?view=system", process.env.GAVIA_E2E_BASE_URL ?? "http://127.0.0.1:4173/").href;
 async function review(target: Locator, name: string): Promise<void> {

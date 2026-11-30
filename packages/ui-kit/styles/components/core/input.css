@@ -1,0 +1,88 @@
+@layer wl.components {
+
+  /* ---------- Input ---------- */
+  .wl-input-wrap {
+    --wl-input-addon-center: 50%;
+    position: relative;
+    width: 100%;
+    max-width: var(--wl-input-max-width);
+    display: flex;
+    align-items: center;
+  }
+  .wl-input-wrap__prefix,
+  .wl-input-wrap__suffix {
+    position: absolute;
+    top: var(--wl-input-addon-center);
+    transform: translateY(-50%);
+    color: var(--wl-text-3);
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .wl-input-wrap__prefix {
+    left: 11px;
+  }
+  .wl-input-wrap__suffix {
+    right: 11px;
+  }
+  .wl-input-wrap--has-prefix .wl-input {
+    padding-left: 34px;
+  }
+  .wl-input-wrap--has-suffix .wl-input {
+    padding-right: 34px;
+  }
+  .wl-input {
+    height: var(--wl-input-height);
+    min-height: calc(1lh + 2px);
+    width: 100%;
+    padding: 0 var(--wl-space-md);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-input-radius);
+    font-size: var(--wl-input-font-size);
+    color: var(--wl-text);
+    background: var(--wl-bg);
+    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+  }
+  .wl-input::placeholder {
+    color: var(--wl-text-3);
+  }
+  .wl-input:hover {
+    border-color: var(--wl-border-2);
+  }
+  .wl-input:focus {
+    border-color: var(--wl-accent);
+    box-shadow: var(--wl-focus-ring);
+    outline: none;
+  }
+  .wl-input.is-invalid {
+    border-color: var(--wl-danger);
+  }
+  .wl-input.is-invalid:focus {
+    box-shadow: var(--wl-focus-ring-danger);
+  }
+  .wl-input:disabled,
+  .wl-input.is-disabled {
+    background: light-dark(var(--wl-gray-100), var(--wl-gray-800));
+    color: var(--wl-text-3);
+    cursor: not-allowed;
+  }
+  .wl-input--sm {
+    height: var(--wl-input-height-sm);
+    min-height: calc(1lh + 2px);
+    padding: 0 calc(10 * var(--wl-space-unit));
+    font-size: var(--wl-scale-control-sm, var(--wl-component-small-font-size, 12.5px));
+    border-radius: var(--wl-radius-sm);
+  }
+  .wl-input--lg {
+    height: var(--wl-input-height-lg);
+    min-height: calc(1lh + 2px);
+    padding: 0 calc(14 * var(--wl-space-unit));
+    font-size: var(--wl-scale-control-lg, var(--wl-component-control-font-size, 14.5px));
+  }
+  .wl-input.is-compact {
+    --wl-input-height: 34px;
+    --wl-input-height-sm: 28px;
+    --wl-input-height-lg: 42px;
+  }
+}

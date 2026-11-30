@@ -575,7 +575,7 @@ test("home and interactive WlButton documentation remain usable at 320px", async
 });
 
 test("foundations navigation keeps representative examples, copy and 320px layout usable", async ({ page, baseURL }) => {
-  await page.goto(russianPlaygroundUrl(pageUrl(baseURL, "?view=docs&theme=gavia")), { waitUntil: "domcontentloaded" });
+  await page.goto(russianPlaygroundUrl(pageUrl(baseURL, "?view=docs&theme=legato")), { waitUntil: "domcontentloaded" });
   const docs = page.getByTestId("docs-page");
   const navigation = docs.getByRole("navigation", { name: "Основы", exact: true });
   const foundation = docs.getByTestId("docs-foundation-page");

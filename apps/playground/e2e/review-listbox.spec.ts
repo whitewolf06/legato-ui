@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 test.describe("review listbox", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/e2e.html?review-listbox&motion=off&theme=gavia");
+    await page.goto("/e2e.html?review-listbox&motion=off");
     // The standalone fixture has no application theme resolver.
-    await page.locator("html").evaluate((element) => element.setAttribute("data-wl-theme", "gavia"));
+    await page.locator("html").evaluate((element) => element.setAttribute("data-wl-theme", "legato"));
   });
 
   test("End keeps the last of 30 options visible and linked to the focused combobox", { tag: "@cross-browser" }, async ({ page }) => {

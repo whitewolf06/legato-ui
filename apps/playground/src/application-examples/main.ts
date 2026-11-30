@@ -4,7 +4,7 @@ import { WlConfig, wlLocaleEn, wlLocaleRu, type WlThemeName } from "legato-ui";
 import catalogSummary from "virtual:gavia-catalog-summary";
 import { createApp, defineAsyncComponent } from "vue";
 import { parsePlaygroundLocale } from "../i18n/locale";
-import { isPlaygroundTheme, parsePlaygroundTheme } from "../themes";
+import { normalizePlaygroundTheme, parsePlaygroundTheme } from "../themes";
 import { applicationEscapeEvent, applicationExample, applicationExamples, applicationThemeEvent } from "./catalog";
 
 const modules = {
@@ -41,7 +41,8 @@ if (embedded) {
   window.addEventListener("message", (event: MessageEvent<unknown>) => {
     if (event.origin !== origin || event.source !== window.parent || !event.data || typeof event.data !== "object") return;
     const message = event.data as { type?: unknown; theme?: unknown };
-    if (message.type === applicationThemeEvent && isPlaygroundTheme(message.theme)) applyTheme(message.theme);
+    const theme = normalizePlaygroundTheme(message.theme);
+    if (message.type === applicationThemeEvent && theme) applyTheme(theme);
   });
   window.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || event.defaultPrevented) return;

@@ -12,6 +12,28 @@ const components = [
 afterEach(() => vi.restoreAllMocks());
 
 describe.each(components)("$name active option contract", ({ component, props }) => {
+  it("windows 5000 results and connects the active descendant after jumping to the end", async () => {
+    const items = Array.from({ length: 5000 }, (_, index) => `Option ${index + 1}`);
+    const wrapper = mount(component, {
+      attachTo: document.body,
+      props: { ...("suggestions" in props ? { suggestions: items } : { options: items }), virtual: true, motion: false }
+    });
+    try {
+      const control = wrapper.get('[role="combobox"]');
+      await control.trigger("keydown", { key: "ArrowDown" });
+      const list = document.getElementById(control.attributes("aria-controls")!)!;
+      expect(list.querySelectorAll('[role="option"]').length).toBeLessThan(30);
+      const query = vi.spyOn(list, "querySelectorAll");
+      await control.trigger("keydown", { key: "End" });
+      expect(query).not.toHaveBeenCalled();
+      const active = document.getElementById(control.attributes("aria-activedescendant")!)!;
+      expect(active.textContent).toContain("Option 5000");
+      expect(active.getAttribute("aria-posinset")).toBe("5000");
+      expect(active.getAttribute("aria-setsize")).toBe("5000");
+      await control.trigger("keydown", { key: "Enter" });
+      expect(wrapper.emitted("update:modelValue")).toBeDefined();
+    } finally { wrapper.unmount(); }
+  });
   it("links the focused option, wraps navigation, and removes the reference on close", async () => {
     const wrapper = mount(component, { attachTo: document.body, props: { ...props, motion: false } });
     try {
@@ -86,6 +108,41 @@ it("Select prevents pointer focus changes and selects only on click", async () =
     option.click();
     await nextTick();
     expect(wrapper.emitted("update:modelValue")).toEqual([["One"]]);
+  } finally { wrapper.unmount(); }
+});
+
+it("counts virtual group headings in scroll offsets and rebinds active options after filtering", async () => {
+  interface Group { label: string; items: string[] }
+  const groups: Group[] = [
+    { label: "First", items: Array.from({ length: 30 }, (_, index) => `A ${index}`) },
+    { label: "Second", items: Array.from({ length: 30 }, (_, index) => `B ${index}`) }
+  ];
+  const wrapper = mount(WlSelect<Group, undefined, "items">, {
+    attachTo: document.body,
+    props: { options: groups, optionGroupChildren: "items", virtual: { itemHeight: 40, overscan: 0 }, motion: false, filter: true }
+  });
+  try {
+    const control = wrapper.get('[role="combobox"]');
+    await control.trigger("keydown", { key: "ArrowDown" });
+    const list = document.getElementById(control.attributes("aria-controls")!)!;
+    const filter = document.querySelector<HTMLInputElement>('input[role="combobox"]')!;
+    filter.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    await nextTick();
+    expect(list.scrollTop).toBe((62 - 6) * 40);
+    const active = document.getElementById(control.attributes("aria-activedescendant")!)!;
+    expect(active.textContent).toContain("B 29");
+    expect(active.closest('[role="group"]')?.getAttribute("aria-label")).toBe("Second");
+    filter.value = "A 22";
+    filter.dispatchEvent(new Event("input", { bubbles: true }));
+    await nextTick();
+    expect(list.scrollTop).toBe(0);
+    const remaining = document.getElementById(filter.getAttribute("aria-activedescendant")!)!;
+    expect(remaining.textContent).toContain("A 22");
+    expect(remaining.getAttribute("aria-setsize")).toBe("1");
+    expect(remaining.closest('[role="group"]')?.getAttribute("aria-label")).toBe("First");
+    filter.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await nextTick();
+    expect(wrapper.emitted("update:modelValue")).toEqual([["A 22"]]);
   } finally { wrapper.unmount(); }
 });
 

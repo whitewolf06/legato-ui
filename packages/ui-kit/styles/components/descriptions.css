@@ -1,0 +1,21 @@
+@layer wl.components {
+  .wl-descriptions {
+    display: grid;
+    gap: var(--wl-space-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(12rem, calc((100% - var(--wl-space-md) * (var(--wl-descriptions-columns, 2) - 1)) / var(--wl-descriptions-columns, 2)))), 1fr));
+    margin: 0;
+  }
+  .wl-descriptions__item {
+    min-width: 0;
+    padding-block: var(--wl-space-sm);
+    border-block-end: 1px solid var(--wl-border);
+  }
+  .wl-descriptions__term {
+    font-size: var(--wl-type-small-size);
+    color: var(--wl-text-2);
+  }
+  .wl-descriptions__value {
+    margin: var(--wl-space-xs) 0 0;
+    overflow-wrap: anywhere;
+  }
+}

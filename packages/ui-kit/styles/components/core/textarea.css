@@ -1,0 +1,40 @@
+@layer wl.components {
+
+  /* ---------- Textarea ---------- */
+  .wl-textarea {
+    min-height: 88px;
+    width: 100%;
+    max-width: var(--wl-textarea-max-width);
+    padding: calc(10 * var(--wl-space-unit)) var(--wl-space-md);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-input-radius);
+    font-size: var(--wl-input-font-size);
+    color: var(--wl-text);
+    background: var(--wl-bg);
+    resize: vertical;
+    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+  }
+  .wl-textarea::placeholder {
+    color: var(--wl-text-3);
+  }
+  .wl-textarea:hover {
+    border-color: var(--wl-border-2);
+  }
+  .wl-textarea:focus {
+    border-color: var(--wl-accent);
+    box-shadow: var(--wl-focus-ring);
+    outline: none;
+  }
+  .wl-textarea.is-invalid {
+    border-color: var(--wl-danger);
+  }
+  .wl-textarea.is-invalid:focus {
+    box-shadow: var(--wl-focus-ring-danger);
+  }
+  .wl-textarea:disabled,
+  .wl-textarea.is-disabled {
+    background: light-dark(var(--wl-gray-100), var(--wl-gray-800));
+    color: var(--wl-text-3);
+    cursor: not-allowed;
+  }
+}

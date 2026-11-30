@@ -1,0 +1,18 @@
+@layer wl.components {
+
+  /* ---------- Popover ---------- */
+  .wl-popover {
+    z-index: var(--wl-overlay-z);
+    width: var(--wl-popover-width);
+    background: var(--wl-bg);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-radius-lg);
+    box-shadow: var(--wl-shadow-pop);
+  }
+  .wl-popover__content {
+    padding: calc(14 * var(--wl-space-unit));
+    font-size: var(--wl-component-body-font-size, 13px);
+    line-height: 1.55;
+    color: var(--wl-text-2);
+  }
+}

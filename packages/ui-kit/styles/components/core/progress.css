@@ -1,0 +1,31 @@
+@layer wl.components {
+
+  /* ---------- Progress ---------- */
+  .wl-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--wl-bg-hover);
+    overflow: hidden;
+    width: 100%;
+    max-width: var(--wl-progress-max-width);
+    position: relative;
+  }
+  .wl-progress__value {
+    display: block;
+    height: 100%;
+    background: var(--wl-progress-fill, var(--wl-accent));
+    border-radius: 3px;
+    transition: width var(--wl-dur-3) var(--wl-ease);
+  }
+  .wl-progress--thin {
+    height: 3px;
+  }
+  .wl-progress:where([data-tone="neutral"]) { --wl-progress-fill: var(--wl-text-2); }
+  .wl-progress:where([data-tone="info"]) { --wl-progress-fill: var(--wl-info-text); }
+  .wl-progress--ok { --wl-progress-fill: var(--wl-ok-text); }
+  .wl-progress:where([data-tone="warning"]) { --wl-progress-fill: var(--wl-warn-text); }
+  .wl-progress:where([data-tone="danger"]) { --wl-progress-fill: var(--wl-text-danger); }
+  .wl-progress__label {
+    display: none;
+  }
+}

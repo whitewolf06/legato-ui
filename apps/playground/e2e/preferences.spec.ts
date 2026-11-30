@@ -85,7 +85,7 @@ test("manual theme and language persist, explicit links override them, and Syste
   await expectPreferences(page, "en", "graphite", "graphite");
   await page.goto("/?theme=gavia&lang=ru");
   await expect(page.getByTestId("home-page")).toBeVisible();
-  await expectPreferences(page, "ru", "gavia", "gavia");
+  await expectPreferences(page, "ru", "legato", "legato");
   await page.goto("/");
   await expect(page.getByTestId("home-page")).toBeVisible();
   await expectPreferences(page, "en", "graphite", "graphite");
@@ -229,12 +229,12 @@ test("blocked local storage still permits automatic detection and manual prefere
 });
 
 test("applied palette follows navigation and reload, and Undo or a built-in selection removes it", async ({ page }) => {
-  await page.goto("/?view=theme-builder&theme=gavia&lang=ru");
+  await page.goto("/?view=theme-builder&theme=legato&lang=ru");
   const builder = page.getByTestId("theme-builder-page");
   await builder.locator("#tb-hex-background").fill("#eef5ff");
   await builder.locator("#tb-hex-primary").fill("#0b6a53");
   await builder.getByTestId("theme-builder-apply").click();
-  await expect(page.locator("html")).toHaveAttribute("data-wl-playground-draft", "my-gavia");
+  await expect(page.locator("html")).toHaveAttribute("data-wl-playground-draft", "my-legato");
   await expect(page.locator(".pg-top")).toHaveCSS("background-color", "rgb(238, 245, 255)");
   await navigateMainView(page, "Документация");
   await expect(page).toHaveURL((url) => playgroundRouteParams(url).get("view") === "docs");
@@ -244,11 +244,11 @@ test("applied palette follows navigation and reload, and Undo or a built-in sele
   await expect(page.locator(".pg-top")).toHaveCSS("background-color", "rgb(238, 245, 255)");
   await page.getByTestId("playground-theme-undo").click();
   await expect(page.locator("html")).not.toHaveAttribute("data-wl-playground-draft");
-  await expect(page.locator(".pg-top")).toHaveCSS("background-color", "rgb(250, 249, 246)");
+  await expect(page.locator(".pg-top")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue("--wl-palette-bg"))).toBe("");
   await navigateMainView(page, "Подбор темы");
   await builder.getByTestId("theme-builder-apply").click();
-  await chooseTheme(page, "Gavia");
+  await chooseTheme(page, "Legato");
   await expect(page.getByTestId("playground-theme-draft")).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => localStorage.getItem("legato-ui.applied-theme.v1"))).toBeNull();
 });

@@ -11,7 +11,7 @@ import { useNativeFilePicker } from "../composables/useNativeFilePicker";
 import { useWlLocale, useWlPt } from "../config";
 import { formatWlLocaleText } from "../locale";
 import { formatWlBytes } from "../utils/format";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 const props = withDefaults(
   defineProps<{
@@ -73,7 +73,7 @@ defineSlots<{
 
 const locale = useWlLocale();
 const section = useWlPt("fileupload", computed(() => props.pt));
-const uid = useWlId();
+const uid = useWlHydrationId();
 const keys = new WeakMap<File, string>();
 let nextKey = 0;
 function fileKey(file: File): string {
@@ -265,6 +265,7 @@ function iconFor(file: File): WlIconName {
     v-bind="section('root')"
     class="wl-upload"
     data-wl="file-upload"
+    :data-wl-uid="uid"
     :data-disabled="disabled || undefined"
   >
     <!-- The accessibility rule cannot resolve bound tabindex; the keyboard contract tests both states. -->

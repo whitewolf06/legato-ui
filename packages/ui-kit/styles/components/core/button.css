@@ -1,0 +1,175 @@
+@layer wl.components {
+  /* ---------- Button ---------- */
+  .wl-btn {
+    /* Tones supply the palette. Variants below choose how much of it to paint. */
+    --wl-btn-tone-ink: var(--wl-text);
+    --wl-btn-tone-hover-ink: var(--wl-btn-tone-ink);
+    --wl-btn-tone-fill: var(--wl-btn-tone-ink);
+    --wl-btn-tone-on-fill: var(--wl-bg);
+    --wl-btn-tone-fill-hover: color-mix(in srgb, var(--wl-btn-tone-fill) 88%, var(--wl-text));
+    --wl-btn-tone-fill-active: color-mix(in srgb, var(--wl-btn-tone-fill) 76%, var(--wl-text));
+    --wl-btn-tone-tint: color-mix(in srgb, var(--wl-btn-tone-ink) 8%, var(--wl-bg));
+    --wl-btn-tone-tint-hover: color-mix(in srgb, var(--wl-btn-tone-ink) 7%, var(--wl-btn-tone-tint));
+    --wl-btn-tone-tint-active: color-mix(in srgb, var(--wl-btn-tone-ink) 7%, var(--wl-btn-tone-tint-hover));
+    --wl-btn-tone-border: color-mix(in srgb, var(--wl-btn-tone-ink) 58%, var(--wl-bg));
+    --wl-btn-tone-hover-border: var(--wl-btn-tone-ink);
+    height: var(--wl-btn-height);
+    min-height: calc(1lh + 2px);
+    padding: 0 var(--wl-btn-pad-x);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wl-space-sm);
+    border: 1px solid var(--wl-btn-tone-border);
+    border-radius: var(--wl-btn-radius);
+    font-size: var(--wl-btn-font-size);
+    font-weight: 500;
+    color: var(--wl-btn-tone-ink);
+    background: var(--wl-bg);
+    transition: background var(--wl-motion-fast), border-color var(--wl-motion-fast), color var(--wl-motion-fast);
+    white-space: nowrap;
+    user-select: none;
+    vertical-align: middle;
+  }
+  .wl-btn:where(:not([data-tone]), [data-tone="neutral"]) {
+    --wl-btn-tone-fill: var(--wl-text-2);
+    --wl-btn-tone-border: var(--wl-border);
+    --wl-btn-tone-hover-border: var(--wl-border-2);
+  }
+  .wl-btn--primary:where(:not([data-tone])),
+  .wl-btn--soft:where(:not([data-tone])),
+  .wl-btn--link:where(:not([data-tone])),
+  .wl-btn:where([data-tone="accent"]) {
+    --wl-btn-tone-ink: var(--wl-text-accent);
+    --wl-btn-tone-hover-ink: var(--wl-text-accent-hover);
+    --wl-btn-tone-fill: var(--wl-action-primary-bg);
+    --wl-btn-tone-on-fill: var(--wl-action-primary-text);
+    --wl-btn-tone-fill-hover: var(--wl-action-primary-hover);
+    --wl-btn-tone-fill-active: var(--wl-action-primary-active);
+    --wl-btn-tone-tint: var(--wl-accent-soft);
+    --wl-btn-tone-tint-hover: var(--wl-accent-soft-hover);
+    --wl-btn-tone-border: var(--wl-accent-border);
+    --wl-btn-tone-hover-border: var(--wl-accent-border-hover);
+  }
+  .wl-btn:where([data-tone="info"]) { --wl-btn-tone-ink: var(--wl-info-text); }
+  .wl-btn:where([data-tone="success"]) {
+    --wl-btn-tone-ink: var(--wl-ok-text);
+    --wl-btn-tone-tint: var(--wl-success-soft);
+  }
+  .wl-btn:where([data-tone="warning"]) {
+    --wl-btn-tone-ink: var(--wl-warn-text);
+    --wl-btn-tone-fill: var(--wl-action-warning-bg);
+    --wl-btn-tone-on-fill: var(--wl-action-warning-text);
+    --wl-btn-tone-tint: var(--wl-warn-soft);
+  }
+  .wl-btn--danger, .wl-btn--danger-quiet, .wl-btn--soft-danger, .wl-btn:where([data-tone="danger"]) {
+    --wl-btn-tone-ink: var(--wl-text-danger);
+    --wl-btn-tone-fill: var(--wl-action-danger-bg);
+    --wl-btn-tone-on-fill: var(--wl-action-danger-text);
+    --wl-btn-tone-fill-hover: var(--wl-action-danger-hover);
+    --wl-btn-tone-fill-active: color-mix(in srgb, var(--wl-action-danger-hover) 88%, var(--wl-text));
+    --wl-btn-tone-tint: var(--wl-danger-soft);
+    --wl-btn-tone-tint-hover: var(--wl-danger-soft-hover);
+    --wl-btn-tone-border: var(--wl-danger-border);
+    --wl-btn-tone-hover-border: var(--wl-danger);
+  }
+
+  .wl-btn:hover {
+    color: var(--wl-btn-tone-hover-ink);
+    background: var(--wl-btn-tone-tint);
+    border-color: var(--wl-btn-tone-hover-border);
+  }
+  .wl-btn:active {
+    color: color-mix(in srgb, var(--wl-btn-tone-hover-ink) 80%, var(--wl-text));
+    background: var(--wl-btn-tone-tint-active);
+  }
+  .wl-btn--primary, .wl-btn--danger {
+    color: var(--wl-btn-tone-on-fill);
+    background: var(--wl-btn-tone-fill);
+    border-color: var(--wl-btn-tone-fill);
+  }
+  .wl-btn--primary:hover, .wl-btn--danger:hover {
+    color: var(--wl-btn-tone-on-fill);
+    background: var(--wl-btn-tone-fill-hover);
+    border-color: var(--wl-btn-tone-fill-hover);
+  }
+  .wl-btn--primary:where(:not(:disabled, .is-disabled, .is-loading)):active,
+  .wl-btn--danger:where(:not(:disabled, .is-disabled, .is-loading)):active {
+    color: var(--wl-btn-tone-on-fill);
+    background: var(--wl-btn-tone-fill-active);
+    border-color: var(--wl-btn-tone-fill-active);
+  }
+  .wl-btn--soft, .wl-btn--soft-danger { background: var(--wl-btn-tone-tint); }
+  .wl-btn--soft:hover, .wl-btn--soft-danger:hover { background: var(--wl-btn-tone-tint-hover); }
+  .wl-btn--soft:active, .wl-btn--soft-danger:active { background: var(--wl-btn-tone-tint-active); }
+  .wl-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+  }
+  .wl-btn--ghost:where(:not([data-tone]), [data-tone="neutral"]) { color: var(--wl-text-2); }
+  .wl-btn--ghost:hover, .wl-btn--ghost:active { border-color: transparent; }
+  .wl-btn--link {
+    padding: 0 calc(6 * var(--wl-space-unit));
+    height: auto;
+    min-height: 24px;
+  }
+  .wl-btn--link, .wl-btn--link:hover, .wl-btn--link:active {
+    background: transparent;
+    border-color: transparent;
+  }
+  .wl-btn--link:hover { text-decoration: underline; }
+  .wl-btn:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: 2px; }
+  .wl-btn--xs {
+    height: var(--wl-btn-height-xs);
+    padding: 0 var(--wl-space-sm);
+    font-size: var(--wl-scale-control-sm, var(--wl-component-small-font-size, 12px));
+    border-radius: var(--wl-btn-radius-sm);
+    gap: calc(6 * var(--wl-space-unit));
+  }
+  .wl-btn--sm {
+    height: var(--wl-btn-height-sm);
+    padding: 0 calc(10 * var(--wl-space-unit));
+    font-size: var(--wl-scale-control-sm, var(--wl-component-control-font-size, 13px));
+    border-radius: var(--wl-btn-radius-sm);
+  }
+  .wl-btn--lg {
+    height: var(--wl-btn-height-lg);
+    padding: 0 calc(18 * var(--wl-space-unit));
+    font-size: var(--wl-scale-control-lg, var(--wl-component-control-font-size, 14.5px));
+    border-radius: var(--wl-btn-radius-lg);
+  }
+  .wl-btn--block {
+    width: 100%;
+  }
+  .wl-btn.is-compact {
+    --wl-btn-height: 34px;
+    --wl-btn-height-sm: 28px;
+    --wl-btn-height-lg: 42px;
+    --wl-btn-height-xs: 24px;
+    --wl-btn-pad-x: 10px;
+  }
+  .wl-btn.is-disabled,
+  .wl-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .wl-btn.is-loading {
+    cursor: progress;
+  }
+  .wl-btn__spinner {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    opacity: 0.85;
+    animation: wl-spin 0.7s linear infinite;
+  }
+  .wl-btn__label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+}

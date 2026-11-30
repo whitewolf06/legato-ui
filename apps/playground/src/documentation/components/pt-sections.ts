@@ -3,6 +3,106 @@ import { localizeDocumentation } from "../localize";
 
 /** Canonical public DOM sections for the 1.0 pass-through contract. */
 export const documentationPtSections: Readonly<Record<string, readonly DocumentationPtSection[]>> = localizeDocumentation({
+  WlVirtualList: [
+    { name: "root", element: "div.wl-virtual-list", description: "documentation.strings.ptReviewRoot" },
+    { name: "content", element: "div.wl-virtual-list__content", description: "documentation.strings.ptReviewContent" },
+    { name: "item", element: "div.wl-virtual-list__item", description: "documentation.strings.ptReviewItem" },
+    { name: "emptyMessage", element: "div.wl-virtual-list__empty", description: "documentation.strings.s0476" }
+  ],
+  WlDataTable: [
+    { name: "root", element: "div.wl-data-table", description: "documentation.strings.ptReviewRoot" },
+    { name: "toolbar", element: "div.wl-data-table__toolbar", description: "documentation.strings.virtualPtToolbar" },
+    { name: "selectionBar", element: "div.wl-data-table__selection-bar", description: "documentation.strings.virtualPtSelectionBar" },
+    { name: "viewport", element: "div.wl-data-table__viewport", description: "documentation.strings.virtualPtViewport" },
+    { name: "table", element: "table.wl-data-table__table", description: "documentation.strings.s0472" },
+    { name: "caption", element: "caption.wl-table__caption", description: "documentation.strings.ptReviewCaption" },
+    { name: "thead", element: "thead.wl-table__head", description: "documentation.strings.s0473" },
+    { name: "tbody", element: "tbody.wl-table__body", description: "documentation.strings.s0474" },
+    { name: "bodyRow", element: "tr.wl-table__row", description: "documentation.strings.s0475" },
+    { name: "bodyCell", element: "td.wl-data-table__td", description: "documentation.strings.virtualPtCell" },
+    { name: "cellContent", element: "div.wl-data-table__cell-content", description: "documentation.strings.ptReviewContent" },
+    { name: "selectionHeader", element: "th.wl-table__selection", description: "documentation.strings.ptReviewSelectionHeader" },
+    { name: "selectionCell", element: "td.wl-table__selection", description: "documentation.strings.ptReviewSelectionCell" },
+    { name: "selectionInput", element: "input", description: "documentation.strings.ptReviewSelectionInput" },
+    { name: "headerCell", element: "th.wl-data-table__th", description: "documentation.strings.ptReviewHeaderCell" },
+    { name: "sortButton", element: "button.wl-table__sort", description: "documentation.strings.ptReviewSortButton" },
+    { name: "resizeHandle", element: "button.wl-data-table__resize", description: "documentation.strings.virtualPtResize" },
+    { name: "expansionHeader", element: "th.wl-table__disclosure", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionToggleCell", element: "td.wl-table__disclosure", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionToggle", element: "button.wl-table__expand", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionRow", element: "tr.wl-table__expansion", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionCell", element: "td.wl-data-table__detail", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionContent", element: "div.wl-data-table__expansion-content", description: "documentation.strings.virtualPtViewport" },
+    { name: "emptyMessage", element: "tr", description: "documentation.strings.s0476" },
+    { name: "emptyMessageCell", element: "td.wl-table__empty-cell", description: "documentation.strings.s0477" },
+    { name: "mask", element: "div.wl-table__mask", description: "documentation.strings.s0478" },
+    { name: "loadingIcon", element: "span.wl-table__loading", description: "documentation.strings.s0479" },
+    { name: "footer", element: "tfoot", description: "documentation.strings.virtualPtFooter" }
+  ],
+  WlDescriptions: [
+    { name: "root", element: "dl.wl-descriptions", description: "documentation.strings.ptReviewRoot" },
+    { name: "item", element: "div.wl-descriptions__item", description: "documentation.strings.ptReviewItem" },
+    { name: "term", element: "dt.wl-descriptions__term", description: "documentation.strings.release14PtTerm" },
+    { name: "value", element: "dd.wl-descriptions__value", description: "documentation.strings.release14PtValue" }
+  ],
+  WlCopyButton: [
+    { name: "root", element: "span.wl-copy-button", description: "documentation.strings.ptReviewRoot" },
+    { name: "button", element: "button", description: "documentation.strings.release14PtAction" },
+    { name: "status", element: "span[role=status]", description: "documentation.strings.release14PtStatus" }
+  ],
+  WlAvatarGroup: [
+    { name: "root", element: "ul.wl-avatar-group", description: "documentation.strings.ptReviewRoot" },
+    { name: "item", element: "li.wl-avatar-group__item", description: "documentation.strings.ptReviewItem" },
+    { name: "overflow", element: "li.wl-avatar-group__item", description: "documentation.strings.release14PtOverflow" }
+  ],
+  WlFieldGroup: [
+    { name: "root", element: "div.wl-field-group", description: "documentation.strings.ptReviewRoot" },
+    { name: "prefix", element: "span.wl-field-group__addon", description: "documentation.strings.release14PtPrefix" },
+    { name: "suffix", element: "span.wl-field-group__addon", description: "documentation.strings.release14PtSuffix" }
+  ],
+  WlTimeline: [
+    { name: "root", element: "ol.wl-timeline", description: "documentation.strings.ptReviewRoot" },
+    { name: "item", element: "li.wl-timeline__item", description: "documentation.strings.ptReviewItem" },
+    { name: "marker", element: "span.wl-timeline__marker", description: "documentation.strings.release14PtMarker" },
+    { name: "content", element: "div.wl-timeline__content", description: "documentation.strings.ptReviewContent" },
+    { name: "date", element: "time.wl-timeline__date", description: "documentation.strings.release14PtDate" }
+  ],
+  WlInputOtp: [
+    { name: "root", element: "div.wl-input-otp", description: "documentation.strings.ptReviewRoot" },
+    { name: "input", element: "input.wl-input-otp__input", description: "documentation.strings.release14PtInput" },
+    { name: "cell", element: "span.wl-input-otp__cell", description: "documentation.strings.release14PtCell" }
+  ],
+  WlStepper: [
+    { name: "root", element: "div.wl-step-flow", description: "documentation.strings.ptReviewRoot" },
+    { name: "steps", element: "ol.wl-steps", description: "documentation.strings.release14PtSteps" },
+    { name: "panel", element: "div.wl-step-flow__panel", description: "documentation.strings.release14PtPanel" },
+    { name: "actions", element: "div.wl-step-flow__actions", description: "documentation.strings.release14PtActions" }
+  ],
+  WlNavigationMenu: [
+    { name: "root", element: "nav.wl-navigation-menu", description: "documentation.strings.ptReviewRoot" },
+    { name: "list", element: "ul.wl-navigation-menu__list", description: "documentation.strings.release14PtList" },
+    { name: "item", element: "li.wl-navigation-menu__item", description: "documentation.strings.ptReviewItem" },
+    { name: "link", element: "a.wl-navigation-menu__link", description: "documentation.strings.ptReviewItemLink" },
+    { name: "disclosure", element: "details.wl-navigation-menu__disclosure", description: "documentation.strings.release14PtDisclosure" },
+    { name: "group", element: "ul.wl-navigation-menu__group", description: "documentation.strings.release14PtGroup" }
+  ],
+  WlTree: [
+    { name: "root", element: "div.wl-tree", description: "documentation.strings.ptReviewRoot" },
+    { name: "item", element: "div.wl-tree__item", description: "documentation.strings.ptReviewItem" },
+    { name: "indent", element: "span.wl-tree__indent", description: "documentation.strings.release14PtIndent" },
+    { name: "expander", element: "span.wl-tree__expander", description: "documentation.strings.release14PtExpander" },
+    { name: "label", element: "span.wl-tree__label", description: "documentation.strings.release14PtLabel" },
+    { name: "empty", element: "div.wl-tree__empty", description: "documentation.strings.release14PtEmpty" }
+  ],
+  WlTreeSelect: [
+    { name: "root", element: "div.wl-tree-select", description: "documentation.strings.ptReviewRoot" },
+    { name: "trigger", element: "button.wl-tree-select__trigger", description: "documentation.strings.release14PtTrigger" },
+    { name: "label", element: "span.wl-tree-select__label", description: "documentation.strings.release14PtLabel" },
+    { name: "indicator", element: "svg", description: "documentation.strings.release14PtIndicator" },
+    { name: "clear", element: "button.wl-tree-select__clear", description: "documentation.strings.release14PtClear" },
+    { name: "panel", element: "div.wl-tree-select__panel", description: "documentation.strings.release14PtPanel" },
+    { name: "tree", element: "div.wl-tree", description: "documentation.strings.release14PtTree" }
+  ],
   WlAccordion: [
     {
       name: "root",
@@ -1669,6 +1769,12 @@ export const documentationPtSections: Readonly<Record<string, readonly Documenta
     }
   ],
   WlTable: [
+    { name: "expansionHeader", element: "th.wl-table__disclosure", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionToggleCell", element: "td.wl-table__disclosure", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionToggle", element: "button.wl-table__expand", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionRow", element: "tr.wl-table__expansion", description: "documentation.strings.virtualPtExpansion" },
+    { name: "expansionCell", element: "td.wl-table__td", description: "documentation.strings.virtualPtExpansion" },
+    { name: "footer", element: "tfoot", description: "documentation.strings.virtualPtFooter" },
     {
       name: "root",
       element: "div.wl-table",

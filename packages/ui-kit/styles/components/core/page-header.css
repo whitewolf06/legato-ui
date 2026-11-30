@@ -1,0 +1,85 @@
+@layer wl.components {
+  /* ---------- PageHeader ---------- */
+  .wl-page-header {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--wl-page-header-gap);
+    padding-block: var(--wl-space-sm) calc(20 * var(--wl-space-unit));
+    color: var(--wl-text);
+  }
+  .wl-page-header--compact {
+    --wl-page-header-gap: 10px;
+    padding-block: var(--wl-space-xs) calc(14 * var(--wl-space-unit));
+  }
+  .wl-page-header__breadcrumbs {
+    min-width: 0;
+  }
+  .wl-page-header__main {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--wl-space-2xl);
+  }
+  .wl-page-header__content {
+    min-width: 0;
+    max-width: var(--wl-page-header-content-max-width);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--wl-space-sm);
+  }
+  .wl-page-header__eyebrow {
+    color: var(--wl-text-3);
+    font-size: var(--wl-component-label-font-size, 11.5px);
+    font-weight: 550;
+    letter-spacing: 0.015em;
+  }
+  .wl-page-header__title {
+    margin: 0;
+    color: var(--wl-text);
+    font-family: var(--wl-font-heading);
+    font-size: var(--wl-component-title-font-size, 32px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .wl-page-header__title--md {
+    font-size: var(--wl-component-heading-font-size, 27px);
+  }
+  .wl-page-header__title--sm {
+    font-size: var(--wl-component-subheading-font-size, 22px);
+  }
+  .wl-page-header__description {
+    max-width: var(--wl-page-header-description-max-width);
+    color: var(--wl-text-2);
+    font-size: var(--wl-component-body-font-size, 13.5px);
+    line-height: 1.55;
+  }
+  .wl-page-header__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--wl-space-unit)) var(--wl-space-md);
+    color: var(--wl-text-3);
+    font-size: var(--wl-component-small-font-size, 12px);
+  }
+  .wl-page-header__actions {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--wl-space-sm);
+  }
+  .wl-page-header__navigation {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wl-page-header__navigation::-webkit-scrollbar {
+    display: none;
+  }
+}

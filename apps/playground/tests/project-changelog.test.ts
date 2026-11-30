@@ -14,6 +14,12 @@ describe("public changelog rendering", () => {
     const source = readFileSync(fileURLToPath(new NodeURL("../../../CHANGELOG.md", import.meta.url)), "utf8");
     const document = parseChangelog(source, docsBase);
     expect(document.sections[0]).toMatchObject({ title: "Unreleased", id: "project-unreleased", unreleased: true });
+    const release14 = document.sections.find((section) => section.version === "1.4.0");
+    const release14Notes = release14?.blocks.flatMap((block) => block.kind === "list" ? block.items.map(text) : []);
+    expect(release14Notes).toEqual(expect.arrayContaining([
+      "Preserve expanded DataTable content when rows update or are sorted.",
+      "Keep the OTP focus ring on the active cell and preserve trailing digits when editing a full code."
+    ]));
     const versions = document.sections.filter((section) => section.version).map((section) => section.version);
     // New releases precede the immutable historical tail; publishing must not drop it.
     expect(versions.slice(versions.indexOf("0.9.1"))).toEqual(["0.9.1", "0.8.1", "0.7.1", "0.7.0", "0.6.0", "0.3.0", "0.2.1", "0.2.0", "0.1.0"]);
@@ -68,12 +74,15 @@ describe("public changelog rendering", () => {
     const source = "# Changelog\n\n## Unreleased\n\n## 1.0.0-rc.1 — prepared\n\n### Changed\n\n- Candidate notes.\n\n## 0.12.1 — 2026-10-12\n\n- Published stable notes.";
     const document = parseChangelog(source, docsBase);
     expect(document.sections[1]).toMatchObject({
-      title: "1.0.0-rc.1 — prepared", unreleased: false
+      title: "1.0.0-rc.1 — prepared", version: "1.0.0-rc.1", prepared: true, unreleased: false
     });
-    expect(document.sections[1]!.version).toBeUndefined();
     expect(document.sections[1]!.date).toBeUndefined();
     expect(document.sections[1]!.blocks).not.toHaveLength(0);
     expect(document.sections[2]).toMatchObject({ version: "0.12.1", date: "2026-10-12" });
+    const prepared = parseChangelog("## 1.4.0 — подготовлено", docsBase).sections[0];
+    const released = parseChangelog("## 1.4.0 — 2026-11-30", docsBase).sections[0];
+    expect(prepared).toMatchObject({ version: "1.4.0", prepared: true, id: released!.id });
+    expect(released?.prepared).toBeUndefined();
   });
 
   it.each(["1.0.0-alpha.1", "1.0.0-beta.1", "1.0.0-rc.1"])("renders a dated %s independently of the stable npm version", (version) => {

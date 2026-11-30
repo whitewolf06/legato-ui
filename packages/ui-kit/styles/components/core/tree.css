@@ -1,0 +1,49 @@
+@layer wl.components {
+  .wl-tree {
+    display: grid;
+    gap: var(--wl-space-xs);
+    min-inline-size: 0;
+    text-align: start;
+  }
+  .wl-tree__item {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--wl-input-height);
+    padding: 0 var(--wl-space-xs);
+    border-radius: var(--wl-corner-control-sm);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  .wl-tree__item:focus-visible {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .wl-tree__item:where(:hover) { background: color-mix(in srgb, var(--wl-text) 6%, transparent); }
+  }
+  .wl-tree__item[aria-selected="true"] {
+    color: var(--wl-text-accent);
+    background: var(--wl-accent-soft);
+  }
+  .wl-tree__item[aria-disabled="true"] {
+    color: var(--wl-text-3);
+    background: transparent;
+    cursor: default;
+  }
+  .wl-tree__indent { flex: 0 0 min(calc(var(--wl-tree-depth) * var(--wl-space-md)), 35%); }
+  .wl-tree__expander {
+    display: grid;
+    flex: 0 0 1.75rem;
+    align-self: stretch;
+    place-items: center;
+  }
+  .wl-tree__label { min-inline-size: 0; }
+  .wl-tree__check {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .wl-tree__empty {
+    padding: var(--wl-space-md);
+    color: var(--wl-text-2);
+  }
+}

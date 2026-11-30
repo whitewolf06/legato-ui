@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { playgroundThemes } from "../src/active-themes";
 
-for (const { name: theme } of wlDesignThemes) {
+for (const theme of playgroundThemes) {
   test(`${theme}: component text, spacing and width respond to local theme settings @cross-browser`, async ({ page }) => {
     await page.goto("/e2e.html?review-control-width&review-tabs-order&motion=off", { waitUntil: "domcontentloaded" });
     const root = page.locator("html");

@@ -1,0 +1,7 @@
+@layer wl.components {
+  .wl-copy-button {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+}

@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: gavia-release-${{ github.ref }}
+  group: legato-release-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   checks:
@@ -16,6 +16,8 @@ jobs:
     needs:
       - checks
     if: github.ref_type == 'tag' && github.repository_owner == 'whitewolf06' && github.repository_id == '1305645644' && github.ref_name != 'v0.7.0'
+    outputs:
+      integrity: ${{ steps.package.outputs.integrity }}
     permissions:
       contents: read
       id-token: write
@@ -83,6 +85,28 @@ jobs:
         with:
           node-version: "24"
           build: "true"
+      - name: Confirm the published package for the portable playground
+        id: published
+        shell: bash
+        env:
+          CHECKED_INTEGRITY: ${{ needs.publish.outputs.integrity }}
+        run: |
+          name="$(node -p 'require("./packages/ui-kit/package.json").name')"
+          version="$(node -p 'require("./packages/ui-kit/package.json").version')"
+          if [[ "$GITHUB_REF_NAME" != "v$version" || -z "$CHECKED_INTEGRITY" ]]; then
+            echo "::error::Release tag or checked archive integrity is missing or invalid"
+            exit 1
+          fi
+          for attempt in {1..6}; do
+            if integrity="$(npm view "$name@$version" dist.integrity --registry=https://registry.npmjs.org \
+                --prefer-online --fetch-retries=0 --fetch-timeout=10000)" && [[ "$integrity" == "$CHECKED_INTEGRITY" ]]; then
+              printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$attempt" -lt 6 ]]; then sleep 5; fi
+          done
+          echo "::error::Could not verify the published archive integrity for $name@$version"
+          exit 1
       - name: Download quality metrics measured in this workflow
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
@@ -91,6 +115,8 @@ jobs:
       - name: Restore validated quality metrics for this revision
         run: pnpm quality:restore .tmp/quality-report
       - name: Build portable release playground
+        env:
+          VITE_LEGATO_RELEASE_PUBLISHED_VERSION: ${{ steps.published.outputs.version }}
         run: pnpm --filter legato-ui-playground build --base=./
       - run: pnpm release:preview
       - name: Prepare verified desktop font attachment

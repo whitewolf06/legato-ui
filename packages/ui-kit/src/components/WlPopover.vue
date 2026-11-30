@@ -10,7 +10,7 @@ import type { WlPt } from "../pt-types";
 import { mergeWlAttrs, useWlMotion, useWlPt } from "../config";
 import { useAnchoredOverlay } from "../utils/anchoredOverlay";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
@@ -79,7 +79,8 @@ const { visible, anchor, panel, style, arrowStyle, placement: resolvedPlacement,
   onOpen: () => emit("open"),
   onClose: () => emit("close")
 });
-const generatedId = `wl-popover-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const generatedId = `wl-popover-${hydrationId}`;
 const rootAttrs = computed(() => mergeWlAttrs({ id: generatedId }, section("root"), attrs));
 let closeTimer: ReturnType<typeof setTimeout> | undefined;
 function cancelClose(): void {
@@ -113,6 +114,7 @@ defineExpose({ toggle, show, hide } satisfies WlPopoverExpose);
 </script>
 
 <template>
+  <span hidden :data-wl-uid="hydrationId"></span>
   <slot
     name="trigger"
     :attrs="triggerAttrs"

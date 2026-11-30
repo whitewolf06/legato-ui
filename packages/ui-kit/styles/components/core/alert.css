@@ -1,0 +1,89 @@
+@layer wl.components {
+  /* ---------- Alert ---------- */
+  .wl-alert {
+    display: flex;
+    gap: calc(11 * var(--wl-space-unit));
+    padding: var(--wl-alert-padding-block) var(--wl-alert-padding-inline);
+    border-radius: var(--wl-radius);
+    border: 1px solid var(--wl-border);
+    font-family: var(--wl-alert-font-family, revert-layer);
+    font-size: var(--wl-alert-font-size);
+    font-weight: var(--wl-alert-font-weight, revert-layer);
+    line-height: var(--wl-alert-line-height);
+  }
+  .wl-alert__icon {
+    flex: none;
+    align-self: flex-start;
+    margin-top: var(--wl-space-unit);
+  }
+  .wl-alert__content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: inherit;
+    min-width: 0;
+  }
+  .wl-alert__body {
+    flex: 1 1 min(20ch, 100%);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .wl-alert__title {
+    font-family: var(--wl-alert-title-font-family, revert-layer);
+    font-size: var(--wl-alert-title-font-size, revert-layer);
+    font-weight: var(--wl-alert-title-font-weight);
+    line-height: var(--wl-alert-title-line-height, revert-layer);
+  }
+  .wl-alert--info {
+    background: var(--wl-info-soft);
+    border-color: color-mix(in srgb, var(--wl-info-text) 35%, var(--wl-info-soft));
+    color: var(--wl-info-text);
+  }
+  .wl-alert:where([data-tone="neutral"]) {
+    background: var(--wl-bg-soft);
+    border-color: var(--wl-border);
+    color: var(--wl-text);
+  }
+  .wl-alert:where([data-tone="accent"]) {
+    background: var(--wl-accent-soft);
+    border-color: var(--wl-accent-border);
+    color: var(--wl-text-accent);
+  }
+  .wl-alert--ok {
+    background: var(--wl-success-soft);
+    border-color: var(--wl-success-border);
+    color: var(--wl-ok-text);
+  }
+  .wl-alert--warn {
+    background: var(--wl-warn-soft);
+    border-color: var(--wl-warn-border);
+    color: var(--wl-warn-text);
+  }
+  .wl-alert--err {
+    background: var(--wl-danger-soft);
+    border-color: var(--wl-danger-border);
+    color: var(--wl-err-text);
+  }
+  .wl-alert__action {
+    flex: 0 1 auto;
+    min-width: 0;
+    align-self: center;
+  }
+  .wl-alert__close {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    opacity: 0.55;
+    transition: opacity var(--wl-dur-1), background var(--wl-dur-1);
+    align-self: flex-start;
+  }
+  .wl-alert__close:hover {
+    opacity: 1;
+    background: var(--wl-ink-a08);
+  }
+}

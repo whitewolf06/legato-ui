@@ -1,0 +1,11 @@
+@layer wl.components {
+  .wl-virtual-list { overflow: auto; overflow-anchor: none; }
+  .wl-virtual-list__content { position: relative; }
+  .wl-virtual-list__item {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .wl-virtual-list__empty { color: var(--wl-text-muted); }
+}

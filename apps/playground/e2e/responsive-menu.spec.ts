@@ -254,8 +254,8 @@ test("responsive header preserves ordered desktop overflow, aligned mobile contr
   await expect(search).toBeFocused();
 
   const themeLabels: Record<string, string> = {
-    system: "Системная", legato: "Legato", "legato-dark": "Legato Dark", gavia: "Gavia", "gavia-dark": "Gavia Dark",
-    white: "Classic", graphite: "Classic Dark", newspaper: "Newspaper"
+    system: "Системная", legato: "Legato", "legato-dark": "Legato Dark",
+    white: "Classic", graphite: "Classic Dark"
   };
   const initialTheme = await page.locator("html").getAttribute("data-wl-theme");
   const initialPreference = new URL(page.url()).searchParams.get("theme") ?? "system";
@@ -321,20 +321,20 @@ test("System is the initial theme mode and explicit theme links survive refresh 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "white");
   await selector.click();
-  await page.getByRole("listbox").getByRole("option", { name: "Gavia", exact: true }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia");
-  await expect.poll(() => new URL(page.url()).searchParams.get("theme")).toBe("gavia");
+  await page.getByRole("listbox").getByRole("option", { name: "Legato", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato");
+  await expect.poll(() => new URL(page.url()).searchParams.get("theme")).toBe("legato");
   const selected = new URL(page.url());
   expect(playgroundBasePath(selected)).toBe(url.pathname);
-  expect(selected.searchParams.get("theme")).toBe("gavia");
+  expect(selected.searchParams.get("theme")).toBe("legato");
   expect(playgroundRouteParams(selected).get("section")).toBe("colors");
   expect(selected.searchParams.get("example")).toBe("palette");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia");
+  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato");
   await navigateMainView(page, "Главная");
   await expect(page.getByTestId("home-page")).toBeVisible();
-  expect(new URL(page.url()).searchParams.get("theme")).toBe("gavia");
+  expect(new URL(page.url()).searchParams.get("theme")).toBe("legato");
   await page.goBack();
   await expect(page.getByTestId("docs-assets-page")).toHaveAttribute("data-docs-section", "colors");
-  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia");
+  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato");
 });

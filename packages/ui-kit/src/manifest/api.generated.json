@@ -91,6 +91,7 @@
       "debounce": "number",
       "loading": "boolean",
       "motion": "boolean",
+      "virtual": "WlVirtualOptions",
       "pt": "WlPt<\"autocomplete\">"
     },
     "slots": {
@@ -136,6 +137,7 @@
       "debounce": "Delay in milliseconds before requesting completion for changed text.",
       "loading": "Indicate pending work supplied by the application.",
       "motion": "Suggestion animation; defaults to WlConfig.motion (true).",
+      "virtual": "Render a window of fixed-height option rows. Disabled by default.",
       "pt": "Attributes of internal Legato UI elements."
     },
     "slotDescriptions": {
@@ -178,6 +180,37 @@
       "pt": "Attributes for the avatar root, image and fallback label sections."
     },
     "slotDescriptions": {},
+    "eventDescriptions": {}
+  },
+  "WlAvatarGroup": {
+    "props": {
+      "items": "readonly WlAvatarGroupItem[]",
+      "max": "number",
+      "size": "WlAvatarSize",
+      "label": "string",
+      "pt": "WlPt<\"avatarGroup\">"
+    },
+    "slots": {
+      "overflow": "overflow?(props: { count: number; items: readonly WlAvatarGroupItem[] }): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "size": 32
+    },
+    "required": [
+      "items"
+    ],
+    "descriptions": {
+      "items": "People in display order.",
+      "max": "Number of avatars shown before the remaining count.",
+      "size": "Avatar size in pixels.",
+      "label": "Accessible name of the group.",
+      "pt": "Attributes for the list, individual items and overflow item."
+    },
+    "slotDescriptions": {
+      "overflow": "Replace the overflow counter's visible content."
+    },
     "eventDescriptions": {}
   },
   "WlBadge": {
@@ -752,6 +785,144 @@
       "check": "Emitted when a menu checkbox or radio item changes its checked state."
     }
   },
+  "WlCopyButton": {
+    "props": {
+      "text": "string",
+      "label": "string",
+      "ariaLabel": "string",
+      "iconOnly": "boolean",
+      "variant": "WlButtonVariant",
+      "size": "WlSize",
+      "disabled": "boolean",
+      "pt": "WlPt<\"copyButton\">"
+    },
+    "slots": {
+      "default": "default?(props: { copied: boolean }): unknown;"
+    },
+    "emits": {
+      "copied": "[text: string]",
+      "error": "[text: string]"
+    },
+    "models": {},
+    "defaults": {
+      "variant": "secondary",
+      "size": "md"
+    },
+    "required": [
+      "text"
+    ],
+    "descriptions": {
+      "text": "Plain text sent to the browser clipboard after user activation.",
+      "label": "Visible button label and fallback accessible name.",
+      "ariaLabel": "Accessible action name, particularly for icon-only use.",
+      "iconOnly": "Show only the icon.",
+      "variant": "Visual treatment of the button.",
+      "size": "Size of the button.",
+      "disabled": "Prevent activation.",
+      "pt": "Attributes for the wrapper, native button and live status."
+    },
+    "slotDescriptions": {
+      "default": "Replace button text. Receives the current copy feedback state."
+    },
+    "eventDescriptions": {
+      "copied": "The actual text successfully copied.",
+      "error": "The attempted text when copying fails or is unavailable."
+    }
+  },
+  "WlDataTable": {
+    "props": {
+      "value": "readonly Row[]",
+      "columns": "readonly WlDataTableColumn<NoInfer<Row>>[]",
+      "rowKey": "WlTableRowKey<NoInfer<Row>>",
+      "ariaLabel": "string",
+      "caption": "string",
+      "loading": "boolean",
+      "emptyMessage": "string",
+      "selectionMode": "WlTableSelectionMode",
+      "multiSort": "boolean",
+      "sortFn": "WlDataTableSortFn<NoInfer<Row>>",
+      "resizableColumns": "boolean",
+      "virtual": "boolean | { rowHeight?: number; overscan?: number }",
+      "height": "string | number",
+      "stickyHeader": "boolean",
+      "density": "WlDensity",
+      "striped": "boolean",
+      "pt": "WlPt<\"dataTable\">",
+      "sortModifiers": "WlNoModelModifiers",
+      "selectionModifiers": "WlNoModelModifiers",
+      "expandedModifiers": "WlNoModelModifiers",
+      "hiddenColumnsModifiers": "WlNoModelModifiers",
+      "columnWidthsModifiers": "WlNoModelModifiers"
+    },
+    "slots": {
+      "empty": "empty?: WlTableSlots<Row>[\"empty\"];",
+      "loading": "loading?: WlTableSlots<Row>[\"loading\"];",
+      "expansion": "expansion?: WlTableSlots<Row>[\"expansion\"];",
+      "footer": "footer?: WlTableSlots<Row>[\"footer\"];",
+      "caption": "caption?: WlTableSlots<Row>[\"caption\"];",
+      "toolbar": "toolbar?: (props: {}) => unknown;",
+      "selection-bar": "\"selection-bar\"?: (props: { selectedKeys: readonly PropertyKey[]; clear: () => void }) => unknown;",
+      "cell-${string}": "[name: `cell-${string}`]: ((props: WlTableCellSlotProps<Row, string>) => unknown) | undefined;",
+      "header-${string}": "[name: `header-${string}`]: ((props: WlDataTableHeaderSlotProps<Row>) => unknown) | undefined;",
+      "cell-${Key}": "{ /** Cells for known row fields preserve the corresponding field value type. */ [Key in WlTableFieldKey<Row> as `cell-${Key}`]?: (props: WlTableCellSlotProps<Row, Key>) => unknown; }",
+      "header-${Key}": "{ /** Column headings for known row fields preserve their key domain. */ [Key in WlTableFieldKey<Row> as `header-${Key}`]?: (props: WlDataTableHeaderSlotProps<Row, Key>) => unknown; }"
+    },
+    "emits": {
+      "rowClick": "[detail: WlTableRowClick<Row>]"
+    },
+    "models": {
+      "sort": "WlDataTableSort",
+      "selection": "PropertyKey[]",
+      "expanded": "PropertyKey[]",
+      "hiddenColumns": "string[]",
+      "columnWidths": "Record<string, number>"
+    },
+    "defaults": {
+      "sort": null,
+      "selection": [],
+      "expanded": [],
+      "hiddenColumns": []
+    },
+    "required": [
+      "value",
+      "columns"
+    ],
+    "descriptions": {
+      "value": "All rows available to this table. Fetching and paging belong to the application.",
+      "columns": "Typed field and virtual columns.",
+      "rowKey": "Field or callback returning the stable key of each row.",
+      "ariaLabel": "Accessible name of the table.",
+      "caption": "Caption associated with the table.",
+      "loading": "Loading state supplied by the application.",
+      "emptyMessage": "Text shown when there are no rows.",
+      "selectionMode": "Selection behavior. The model stores row keys in both modes.",
+      "multiSort": "Keep multiple sort entries in priority order.",
+      "sortFn": "Optional local sorting callback. Otherwise rows render in supplied order.",
+      "resizableColumns": "Let users resize columns using a pointer or keyboard.",
+      "virtual": "Render fixed-height data rows and separate fixed-height detail rows.",
+      "height": "Scroll viewport height in pixels or as a CSS length. Virtual tables default to 360px.",
+      "stickyHeader": "Keep column headers at the top of the scroll area. Always on for virtual tables.",
+      "density": "Cell padding density.",
+      "striped": "Alternate the background of data rows.",
+      "pt": "Attributes of internal Legato UI elements."
+    },
+    "slotDescriptions": {
+      "empty": "Replacement content for a table with no rows.",
+      "loading": "Replacement content while loading is active.",
+      "expansion": "Content of an expanded row.",
+      "footer": "Footer content spanning all columns.",
+      "caption": "Custom accessible table caption.",
+      "toolbar": "Filters and actions above the table.",
+      "selection-bar": "Bulk actions for the selected rows.",
+      "cell-${string}": "Content of a virtual column cell. Narrow unknown values for keys without a row field.",
+      "header-${string}": "Custom column heading with the column and current sort state.",
+      "cell-${Key}": "Cells for known row fields preserve the corresponding field value type.",
+      "header-${Key}": "Column headings for known row fields preserve their key domain."
+    },
+    "eventDescriptions": {
+      "rowClick": "Pointer click on a row outside its interactive controls."
+    }
+  },
   "WlDatePicker": {
     "props": {
       "modelModifiers": "WlNoModelModifiers",
@@ -809,6 +980,35 @@
       "pt": "Attributes of internal Legato UI elements."
     },
     "slotDescriptions": {},
+    "eventDescriptions": {}
+  },
+  "WlDescriptions": {
+    "props": {
+      "items": "readonly WlDescriptionItem[]",
+      "columns": "1 | 2 | 3 | 4",
+      "pt": "WlPt<\"descriptions\">"
+    },
+    "slots": {
+      "value": "value?(props: { item: WlDescriptionItem }): unknown;",
+      "empty": "empty?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "columns": 2
+    },
+    "required": [
+      "items"
+    ],
+    "descriptions": {
+      "items": "Ordered label and value pairs.",
+      "columns": "Maximum number of columns when the container has enough room.",
+      "pt": "Attributes for the description list, items, terms and values."
+    },
+    "slotDescriptions": {
+      "value": "Customize the value for a specific item.",
+      "empty": "Content to show when there are no items."
+    },
     "eventDescriptions": {}
   },
   "WlDialog": {
@@ -1020,6 +1220,29 @@
     "slotDescriptions": {
       "default": "Control content; bind the supplied IDs, descriptions and validation state to the actual control.",
       "label": "Custom field label; receives the label text and required state."
+    },
+    "eventDescriptions": {}
+  },
+  "WlFieldGroup": {
+    "props": {
+      "pt": "WlPt<\"fieldGroup\">"
+    },
+    "slots": {
+      "default": "default?(): unknown;",
+      "prefix": "prefix?(): unknown;",
+      "suffix": "suffix?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {},
+    "required": [],
+    "descriptions": {
+      "pt": "Attributes of the group, prefix and suffix."
+    },
+    "slotDescriptions": {
+      "default": "Native and Legato controls adjacent to one another.",
+      "prefix": "Text or icon supplemental to the field, such as a URL scheme.",
+      "suffix": "Text or icon supplemental to the field, such as a unit of measure."
     },
     "eventDescriptions": {}
   },
@@ -1300,6 +1523,36 @@
     "slotDescriptions": {},
     "eventDescriptions": {}
   },
+  "WlInputOtp": {
+    "props": {
+      "length": "number",
+      "disabled": "boolean",
+      "invalid": "boolean",
+      "pt": "WlPt<\"inputOtp\">"
+    },
+    "slots": {},
+    "emits": {
+      "complete": "[code: string]"
+    },
+    "models": {
+      "modelValue": "string"
+    },
+    "defaults": {
+      "length": 6,
+      "modelValue": ""
+    },
+    "required": [],
+    "descriptions": {
+      "length": "Number of digits in the code.",
+      "disabled": "Prevent entry and exclude the value from form submission.",
+      "invalid": "Expose an invalid state on the native input.",
+      "pt": "Attributes for the wrapper, native input and visual cells."
+    },
+    "slotDescriptions": {},
+    "eventDescriptions": {
+      "complete": "Emitted after user input completes the required number of digits."
+    }
+  },
   "WlLink": {
     "props": {
       "to": "unknown",
@@ -1406,6 +1659,7 @@
       "display": "WlMultiSelectDisplay",
       "maxSelectedLabels": "number",
       "motion": "boolean",
+      "virtual": "WlVirtualOptions",
       "pt": "WlPt<\"multiselect\">"
     },
     "slots": {
@@ -1456,6 +1710,7 @@
       "display": "comma — comma-separated labels; chip — individual chips.",
       "maxSelectedLabels": "Number of labels shown before a count replaces them. Only for display=\"comma\".",
       "motion": "List animation; defaults to WlConfig.motion (true).",
+      "virtual": "Render a window of fixed-height option rows. Disabled by default.",
       "pt": "Attributes of internal Legato UI elements."
     },
     "slotDescriptions": {
@@ -1525,6 +1780,35 @@
     "eventDescriptions": {
       "click": "Click (not emitted when disabled)."
     }
+  },
+  "WlNavigationMenu": {
+    "props": {
+      "items": "readonly WlNavigationMenuItem[]",
+      "label": "string",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "pt": "WlPt<\"navigationMenu\">"
+    },
+    "slots": {
+      "link": "link?(props: { item: WlNavigationMenuLink }): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "orientation": "horizontal"
+    },
+    "required": [
+      "items"
+    ],
+    "descriptions": {
+      "items": "Links and one level of disclosure groups.",
+      "label": "Accessible name of the navigation landmark.",
+      "orientation": "Layout of the top-level links and groups.",
+      "pt": "Attributes of the landmark, lists, items, links and disclosures."
+    },
+    "slotDescriptions": {
+      "link": "Customize the content of a navigation link."
+    },
+    "eventDescriptions": {}
   },
   "WlNumberInput": {
     "props": {
@@ -1983,6 +2267,7 @@
       "size": "WlSizeSm",
       "density": "WlDensity",
       "motion": "boolean",
+      "virtual": "WlVirtualOptions",
       "pt": "WlPt<\"select\">"
     },
     "slots": {
@@ -2026,6 +2311,7 @@
       "size": "Field size.",
       "density": "Density.",
       "motion": "List animation; defaults to WlConfig.motion (true).",
+      "virtual": "Render a window of fixed-height option rows. Disabled by default.",
       "pt": "Attributes of internal Legato UI elements."
     },
     "slotDescriptions": {
@@ -2262,6 +2548,46 @@
     },
     "eventDescriptions": {}
   },
+  "WlStepper": {
+    "props": {
+      "items": "readonly WlStepItem[]",
+      "clickable": "boolean",
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "canGoBack": "boolean",
+      "canGoNext": "boolean",
+      "pt": "WlPt<\"stepper\">"
+    },
+    "slots": {
+      "default": "default?(props: WlStepperPanelSlotProps): unknown;",
+      "actions": "actions?(props: WlStepperActionsSlotProps): unknown;"
+    },
+    "emits": {},
+    "models": {
+      "current": "number"
+    },
+    "defaults": {
+      "orientation": "horizontal",
+      "canGoBack": true,
+      "canGoNext": true,
+      "current": 0
+    },
+    "required": [
+      "items"
+    ],
+    "descriptions": {
+      "items": "Ordered step descriptors.",
+      "clickable": "Allow activating a step directly through the step list.",
+      "orientation": "Direction of the step list and its arrow-key navigation.",
+      "canGoBack": "Allow the default Back action.",
+      "canGoNext": "Allow the default Next action. Applications own validation.",
+      "pt": "Attributes for the wrapper, steps, panel and actions."
+    },
+    "slotDescriptions": {
+      "default": "Current panel content.",
+      "actions": "Replace the built-in transitions with application actions."
+    },
+    "eventDescriptions": {}
+  },
   "WlSteps": {
     "props": {
       "items": "readonly WlStepItem[]",
@@ -2346,6 +2672,10 @@
       "selectionModifiers": "WlNoModelModifiers",
       "sortFn": "WlTableSortFn<NoInfer<Row>>",
       "selectionMode": "WlTableSelectionMode",
+      "density": "WlDensity",
+      "striped": "boolean",
+      "expandable": "boolean",
+      "expandedModifiers": "WlNoModelModifiers",
       "loading": "boolean",
       "emptyMessage": "string",
       "pt": "WlPt<\"table\">"
@@ -2355,22 +2685,28 @@
       "empty": "empty?: (props: {}) => unknown;",
       "loading": "loading?: (props: {}) => unknown;",
       "caption": "caption?: (props: {}) => unknown;",
+      "expansion": "expansion?: (props: WlTableExpansionSlotProps<Row>) => unknown;",
+      "footer": "footer?: (props: {}) => unknown;",
       "cell-${string}": "[name: `cell-${string}`]: ((props: WlTableCellSlotProps<Row, string>) => unknown) | undefined;",
       "header-${string}": "[name: `header-${string}`]: ((props: WlTableHeaderSlotProps<Row>) => unknown) | undefined;",
       "cell-${Key}": "{ /** Cells for known row fields preserve the corresponding field value type. */ [Key in WlTableFieldKey<Row> as `cell-${Key}`]?: (props: WlTableCellSlotProps<Row, Key>) => unknown; }",
       "header-${Key}": "{ /** Column headings for known row fields preserve their key domain. */ [Key in WlTableFieldKey<Row> as `header-${Key}`]?: (props: WlTableHeaderSlotProps<Row, Key>) => unknown; }"
     },
-    "emits": {},
+    "emits": {
+      "rowClick": "[detail: WlTableRowClick<Row>]"
+    },
     "models": {
       "sort": "WlTableSort | null",
-      "selection": "PropertyKey[]"
+      "selection": "PropertyKey[]",
+      "expanded": "PropertyKey[]"
     },
     "defaults": {
       "value": [],
       "stickyHeader": false,
       "loading": false,
       "sort": null,
-      "selection": []
+      "selection": [],
+      "expanded": []
     },
     "required": [],
     "descriptions": {
@@ -2385,6 +2721,10 @@
       "selectionModifiers": "Modifier contract for selected keys; built-in modifiers are unsupported.",
       "sortFn": "Application sorting callback receiving readonly rows and returning their desired order.",
       "selectionMode": "Enable single or multiple row selection; the selection model stores row keys.",
+      "density": "Vertical padding used by header and body cells.",
+      "striped": "Alternate the background of data rows.",
+      "expandable": "Show a disclosure control and render the expansion slot for expanded keys.",
+      "expandedModifiers": "Modifier contract for expanded row keys.",
       "loading": "Loading state.",
       "emptyMessage": "Empty-state text.\nDefaults to WlConfig.locale.noData (English when unconfigured).",
       "pt": "Attributes of internal Legato UI elements."
@@ -2394,12 +2734,16 @@
       "empty": "Replacement content for a table with no rows.",
       "loading": "Replacement content while loading is active.",
       "caption": "Custom accessible table caption.",
+      "expansion": "Content of an expanded row.",
+      "footer": "Table footer rows and cells.",
       "cell-${string}": "Virtual cell content; narrow unknown values for non-field column keys.",
       "header-${string}": "Custom column heading with the column and current sort state.",
       "cell-${Key}": "Cells for known row fields preserve the corresponding field value type.",
       "header-${Key}": "Column headings for known row fields preserve their key domain."
     },
-    "eventDescriptions": {}
+    "eventDescriptions": {
+      "rowClick": "Pointer click on the row outside its interactive controls."
+    }
   },
   "WlTabs": {
     "props": {
@@ -2647,6 +2991,33 @@
     "slotDescriptions": {},
     "eventDescriptions": {}
   },
+  "WlTimeline": {
+    "props": {
+      "items": "readonly WlTimelineItem[]",
+      "pt": "WlPt<\"timeline\">"
+    },
+    "slots": {
+      "marker": "marker?(props: { item: WlTimelineItem }): unknown;",
+      "content": "content?(props: { item: WlTimelineItem }): unknown;",
+      "empty": "empty?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {},
+    "required": [
+      "items"
+    ],
+    "descriptions": {
+      "items": "Events in the display order chosen by the application.",
+      "pt": "Attributes for the list, item, marker, date and content."
+    },
+    "slotDescriptions": {
+      "marker": "Customize the decorative event marker.",
+      "content": "Replace the title and description.",
+      "empty": "Content for an empty timeline."
+    },
+    "eventDescriptions": {}
+  },
   "WlToast": {
     "props": {
       "group": "string",
@@ -2755,6 +3126,133 @@
     "slotDescriptions": {
       "default": "Tooltip trigger content with visibility and explicit show/hide actions.",
       "content": "Formatted descriptive tooltip content; interactive controls belong in a popover."
+    },
+    "eventDescriptions": {}
+  },
+  "WlTree": {
+    "props": {
+      "nodes": "readonly WlTreeNode[]",
+      "label": "string",
+      "disabled": "boolean",
+      "pt": "WlPt<\"tree\">"
+    },
+    "slots": {
+      "node": "node?(props: WlTreeNodeSlotProps): unknown;",
+      "empty": "empty?(): unknown;"
+    },
+    "emits": {
+      "select": "[node: WlTreeNode]"
+    },
+    "models": {
+      "modelValue": "WlTreeKey | null",
+      "expandedKeys": "readonly WlTreeKey[]"
+    },
+    "defaults": {
+      "modelValue": null,
+      "expandedKeys": []
+    },
+    "required": [
+      "nodes"
+    ],
+    "descriptions": {
+      "nodes": "Nested nodes with unique keys.",
+      "label": "Accessible label for the tree.",
+      "disabled": "Prevent focus and selection of all nodes.",
+      "pt": "Attributes of the tree and its rendered rows."
+    },
+    "slotDescriptions": {
+      "node": "Row label or other non-interactive content.",
+      "empty": "Content when the tree has no nodes."
+    },
+    "eventDescriptions": {
+      "select": "An enabled node was activated, even when already selected."
+    }
+  },
+  "WlTreeSelect": {
+    "props": {
+      "nodes": "readonly WlTreeNode[]",
+      "placeholder": "string",
+      "clearable": "boolean",
+      "disabled": "boolean",
+      "invalid": "boolean",
+      "name": "string",
+      "form": "string",
+      "motion": "boolean",
+      "pt": "WlPt<\"treeSelect\">"
+    },
+    "slots": {
+      "node": "node?(props: WlTreeNodeSlotProps): unknown;",
+      "empty": "empty?(): unknown;"
+    },
+    "emits": {},
+    "models": {
+      "modelValue": "WlTreeKey | null",
+      "expandedKeys": "readonly WlTreeKey[]"
+    },
+    "defaults": {
+      "modelValue": null,
+      "expandedKeys": []
+    },
+    "required": [
+      "nodes"
+    ],
+    "descriptions": {
+      "nodes": "Nested choices with unique keys.",
+      "placeholder": "Text shown before a choice is made.",
+      "clearable": "Offer a separate clear action.",
+      "disabled": "Prevent interaction and exclude the value from form submission.",
+      "invalid": "Expose a validation error on the trigger.",
+      "name": "Name of the submitted form value.",
+      "form": "ID of the associated native form when mounted outside it.",
+      "motion": "Animate the panel. Defaults to WlConfig.motion.",
+      "pt": "Attributes of the trigger, display and overlay."
+    },
+    "slotDescriptions": {
+      "node": "Customize the non-interactive content of a tree row.",
+      "empty": "Content when there are no choices."
+    },
+    "eventDescriptions": {}
+  },
+  "WlVirtualList": {
+    "props": {
+      "items": "readonly Item[]",
+      "itemKey": "keyof NoInfer<Item> | ((item: NoInfer<Item>, index: number) => PropertyKey)",
+      "itemHeight": "number",
+      "height": "string | number",
+      "overscan": "number",
+      "role": "string",
+      "ariaLabel": "string",
+      "emptyMessage": "string",
+      "pt": "WlPt<\"virtualList\">"
+    },
+    "slots": {
+      "default": "default?(props: { item: Item; index: number; start: number; size: number }): unknown;",
+      "empty": "empty?(props: Record<never, never>): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "height": 320,
+      "role": "list"
+    },
+    "required": [
+      "items",
+      "itemHeight"
+    ],
+    "descriptions": {
+      "items": "Items available in the list.",
+      "itemKey": "Field or function resolving the stable key of an item.",
+      "itemHeight": "Height of every item in pixels.",
+      "height": "Scrolling viewport height in pixels or as a CSS length.",
+      "overscan": "Additional items rendered on either side of the viewport.",
+      "role": "ARIA role of the scroll container. Interactive roles require application keyboard handling.",
+      "ariaLabel": "Accessible name for the scroll container.",
+      "emptyMessage": "Empty state text.",
+      "pt": "Attributes of internal Legato UI elements."
+    },
+    "slotDescriptions": {
+      "default": "Visible record and its position within the full list.",
+      "empty": "Custom empty state."
     },
     "eventDescriptions": {}
   }

@@ -3,6 +3,16 @@ import { WL_DRAWER_POSITIONS } from "./values";
 
 export const containersManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlFieldGroup",
+    category: "containers",
+    description: "Joins a field, an action or an add-on with a shared edge.",
+    props: [
+      { name: "pt", type: "object", description: "Attributes of the group, prefix and suffix." }
+    ],
+    slots: [{ name: "default" }, { name: "prefix" }, { name: "suffix" }],
+    emits: []
+  },
+  {
     name: "WlCard",
     category: "containers",
     description: "Карточка со слотами header, title, subtitle, default и footer.",

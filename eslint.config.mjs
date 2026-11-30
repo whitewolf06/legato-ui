@@ -34,7 +34,7 @@ export default tseslint.config(
       "**/node_modules/**",
       ".tools/**",
       ".pnpm-store/**",
-      ".tmp/**",
+      "**/.tmp/**",
       "**/*.generated.*",
       "**/test-results*/**",
       "**/playwright-report/**",

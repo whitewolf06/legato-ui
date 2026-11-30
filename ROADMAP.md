@@ -3,6 +3,25 @@
 The latest published release is [Legato UI 1.3.0](docs/maintainers/releases.md).
 For the package rename and upgrade steps, see the [1.2.0 migration guide](docs/migration-1.2.0.md).
 
+## 1.4.0 — prepared
+
+The candidate is implemented and verified locally.
+
+- The component catalog now has 72 components. The ten GAVIAUI-27 additions span compact
+  components, step and menu navigation, and shared tree selection.
+- Add VirtualList, DataTable, opt-in virtualization for selection controls and
+  new Table options.
+- Expose selective CSS imports and preserve the full stylesheet entry point.
+- Maintain four active themes. Keep three frozen themes in the package through
+  1.x. [Upgrade and theme migration](docs/migration-1.4.0.md)
+
+### Pending release steps
+
+- Complete GitHub CI and manual screen-reader acceptance.
+- Refresh the Playground quality snapshot with `pnpm test:coverage && pnpm quality:update`
+  after separate approval for the coverage run.
+- Publish to npm and deploy the site.
+
 ## Release history
 
 Gavia UI **1.0.0** was published to npm `latest` on **2026-10-25**.
@@ -59,13 +78,10 @@ separate records; archived pending cells describe their preparation date.
 
 ## After 1.0
 
-- DataTable, VirtualList, Tree, Descriptions and List.
-- WlKbd, WlCopyButton, WlInputOtp/WlPinInput and WlStepper.
-- WlAvatarGroup, WlSplitter, WlSkipLink and WlVisuallyHidden.
+- WlList, WlKbd, WlSplitter, WlSkipLink and WlVisuallyHidden.
 - WlRelativeTime/WlTime, WlBanner, WlRating, WlDateTimePicker and WlThemeSwitcher.
-- Each addition needs its own public contract, working example and EN/RU guide;
-  WlTreeSelect follows the shared Tree contract as a separate dependent feature.
-- Selective icon imports and CSS by component.
+- Each addition needs its own public contract, working example and EN/RU guide.
+- Selective icon imports.
 - A CSS-only distribution for projects without Vue: shared tokens, primitives,
   themes and component styles with HTML examples. This is a proposal, not a
   published package; interactive behavior and any optional JavaScript need a

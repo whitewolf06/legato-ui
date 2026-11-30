@@ -46,3 +46,22 @@ Configure locale, pass-through defaults and motion with optional `WlConfig`.
 Application requests and domain state remain in the application. Continue with
 [localization](localization.md), [TypeScript](typescript.md),
 [accessibility](accessibility.md) and [SSR](ssr.md).
+
+## Selective CSS imports
+
+Starting with 1.4, an entry that uses only a few components can import their
+styles directly. Load the reset, tokens, theme and fonts explicitly.
+
+```ts
+import "legato-ui/styles/reset.css";
+import "legato-ui/styles/tokens.css";
+import "legato-ui/themes/legato.css";
+import "legato-ui/styles/fonts/legato.css";
+import "legato-ui/styles/components/button.css";
+import "legato-ui/styles/components/select.css";
+```
+
+Each component entry includes the shared component rules it needs. Import
+`styles/primitives.css` if you use layout or typography classes. Keep
+`styles/base.css` as the single component stylesheet in applications that use
+the complete library.

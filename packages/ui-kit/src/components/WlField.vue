@@ -4,11 +4,11 @@
  * @slot label - Custom visible label.
  * @slot default - Default component content.
  */
-import { computed, getCurrentInstance } from "vue";
+import { computed } from "vue";
 import type { WlFieldSlotProps } from "../field-types";
 import type { WlPt } from "../pt-types";
 import { useWlLocale, useWlPt } from "../config";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 
 const props = withDefaults(
@@ -51,14 +51,7 @@ const slots = defineSlots<{
   /** Custom field label; receives the label text and required state. */
   label?(props: { label: string | undefined; required: boolean }): unknown; }>();
 
-const generatedId = useWlId();
-const instance = getCurrentInstance()!;
-// During hydration Vue attaches the server element to the vnode before setup.
-const element = instance.vnode.el;
-const serverId = element?.nodeType === 1 ? (element as Element).getAttribute("data-wl-field-uid") : null;
-// A new field in an existing root can draw a counter value already present in
-// a sibling's server HTML, even before that sibling starts hydrating.
-const uid = serverId ?? (instance.root.vnode.el ? `${generatedId}-client` : generatedId);
+const uid = useWlHydrationId("data-wl-field-uid");
 const locale = useWlLocale();
 const section = useWlPt("field", computed(() => props.pt));
 const controlId = computed(() => props.id ?? `wl-field-${uid}`);

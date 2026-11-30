@@ -34,7 +34,6 @@ const setupCode = computed(() => [
   'import "legato-ui/styles/base.css";',
   'import "legato-ui/styles/primitives.css";',
   ...((props.theme === "legato" || props.theme === "legato-dark") ? ['import "legato-ui/styles/fonts/legato.css";'] : []),
-  ...((props.theme === "gavia" || props.theme === "gavia-dark") ? ['import "legato-ui/styles/fonts/gavia.css";'] : []),
   'import "legato-ui/themes/' + props.theme + '.css";',
   'import App from "./App.vue";',
   "",

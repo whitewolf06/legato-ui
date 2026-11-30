@@ -57,7 +57,7 @@ beforeEach(async () => {
   previousTheme = playgroundThemePreference.value;
   previousHead = document.head.innerHTML;
   await setPlaygroundLocale("en");
-  playgroundThemePreference.value = "gavia";
+  playgroundThemePreference.value = "legato";
   frameNumber = 0;
   frames.clear();
   scroll.mockClear();
@@ -120,13 +120,13 @@ function holdPreferenceReplace(router: Router) {
   });
   let held = false;
   const stopBefore = router.beforeEach(async (to) => {
-    if (held || to.query.theme !== "gavia") return;
+    if (held || to.query.theme !== "legato") return;
     held = true;
     await gate;
   });
   const finished = new Promise<void>((resolve) => {
     const stopAfter = router.afterEach((to, _from, failure) => {
-      if (failure || to.query.theme !== "gavia") return;
+      if (failure || to.query.theme !== "legato") return;
       stopAfter();
       resolve();
     });
@@ -180,20 +180,20 @@ const initialPages = [
 ];
 
 describe("App-owned page anchor restoration", () => {
-  it("keeps an applied palette through navigation and preserves the Newspaper quick-toggle pair", async () => {
+  it("keeps an applied palette through navigation and preserves the Classic quick-toggle pair", async () => {
     const stored = ["legato-ui.theme", appliedThemeStorageKey].map((key) => [key, localStorage.getItem(key)] as const);
     const previousStyle = document.documentElement.getAttribute("style");
     try {
       clearAppliedTheme();
-      const app = await mountedApp("/theme-builder/?theme=gavia&lang=en");
+      const app = await mountedApp("/theme-builder/?theme=legato&lang=en");
       await paint();
-      const palette = { ...createThemePalette("newspaper"), background: "#eef5ff" };
-      const draft = { name: "blue-paper", baseTheme: "newspaper" as const, overrides: createThemeOverrides(palette, "newspaper") };
+      const palette = { ...createThemePalette("white"), background: "#eef5ff" };
+      const draft = { name: "blue-paper", baseTheme: "white" as const, overrides: createThemeOverrides(palette, "white") };
       app.wrapper.getComponent(ThemeBuilderPage).vm.$emit("apply-theme", draft);
       await paint();
-      expect(document.documentElement.dataset.wlTheme).toBe("newspaper");
+      expect(document.documentElement.dataset.wlTheme).toBe("white");
       expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("#eef5ff");
-      await app.router.push("/?theme=newspaper&lang=en");
+      await app.router.push("/?theme=white&lang=en");
       await paint();
       expect(app.wrapper.get('[data-testid="playground-theme-undo"]').text()).toBe("Undo");
       app.wrapper.getComponent(HomePage).vm.$emit("toggle-theme");
@@ -202,20 +202,20 @@ describe("App-owned page anchor restoration", () => {
       expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("");
       app.wrapper.getComponent(HomePage).vm.$emit("toggle-theme");
       await paint();
-      expect(document.documentElement.dataset.wlTheme).toBe("newspaper");
-      await app.router.push("/theme-builder/?theme=newspaper&lang=en");
+      expect(document.documentElement.dataset.wlTheme).toBe("white");
+      await app.router.push("/theme-builder/?theme=white&lang=en");
       await paint();
       app.wrapper.getComponent(ThemeBuilderPage).vm.$emit("apply-theme", draft);
       await paint();
       // Explicitly choosing the same base is still a request to leave the palette.
-      app.wrapper.getComponent({ name: "PlaygroundHeader" }).vm.$emit("theme", "newspaper");
+      app.wrapper.getComponent({ name: "PlaygroundHeader" }).vm.$emit("theme", "white");
       await paint();
       expect(app.wrapper.find('[data-testid="playground-theme-draft"]').exists()).toBe(false);
       expect(localStorage.getItem(appliedThemeStorageKey)).toBeNull();
       expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("");
     } finally {
       clearAppliedTheme();
-      applyThemeToRoot("gavia");
+      applyThemeToRoot("legato");
       if (previousStyle === null) document.documentElement.removeAttribute("style");
       else document.documentElement.setAttribute("style", previousStyle);
       for (const [key, value] of stored) {
@@ -229,32 +229,32 @@ describe("App-owned page anchor restoration", () => {
     const stored = ["legato-ui.theme", appliedThemeStorageKey].map((key) => [key, localStorage.getItem(key)] as const);
     try {
       clearAppliedTheme();
-      const app = await mountedApp("/docs/?theme=gavia");
+      const app = await mountedApp("/docs/?theme=legato");
       await app.router.push("/docs/");
       await paint();
-      await app.router.push("/theme-builder/?theme=gavia");
+      await app.router.push("/theme-builder/?theme=legato");
       await paint();
-      const palette = { ...createThemePalette("newspaper"), background: "#eef5ff" };
+      const palette = { ...createThemePalette("white"), background: "#eef5ff" };
       app.wrapper.getComponent(ThemeBuilderPage).vm.$emit("apply-theme", {
-        name: "blue-paper", baseTheme: "newspaper", overrides: createThemeOverrides(palette, "newspaper")
+        name: "blue-paper", baseTheme: "white", overrides: createThemeOverrides(palette, "white")
       });
       await paint();
       // Another tab can save a different built-in preference while this palette is active.
-      localStorage.setItem("legato-ui.theme", "white");
+      localStorage.setItem("legato-ui.theme", "graphite");
       await historyMove(app.router, () => app.router.back());
       await paint();
       expect(new URL(window.location.href).searchParams.has("theme")).toBe(false);
-      expect(document.documentElement.dataset.wlTheme).toBe("newspaper");
+      expect(document.documentElement.dataset.wlTheme).toBe("white");
       expect(document.documentElement.dataset.wlPlaygroundDraft).toBe("blue-paper");
       expect(app.wrapper.find('[data-testid="playground-theme-undo"]').exists()).toBe(true);
-      await app.router.push("/docs/?theme=white");
+      await app.router.push("/docs/?theme=graphite");
       await paint();
-      expect(document.documentElement.dataset.wlTheme).toBe("white");
+      expect(document.documentElement.dataset.wlTheme).toBe("graphite");
       expect(document.documentElement.dataset.wlPlaygroundDraft).toBeUndefined();
       expect(document.documentElement.style.getPropertyValue("--wl-palette-bg")).toBe("");
     } finally {
       clearAppliedTheme();
-      applyThemeToRoot("gavia");
+      applyThemeToRoot("legato");
       for (const [key, value] of stored) {
         if (value === null) localStorage.removeItem(key);
         else localStorage.setItem(key, value);
@@ -275,7 +275,7 @@ describe("App-owned page anchor restoration", () => {
     const target = app.wrapper.get("#" + page.id).element;
     expect(scroll.mock.instances).toEqual([target]);
     expect(window.location.hash).toBe("#" + page.id);
-    expect(new URL(window.location.href).searchParams.get("theme")).toBe("gavia");
+    expect(new URL(window.location.href).searchParams.get("theme")).toBe("legato");
     expect(history.length).toBe(app.historyLengthBeforeMount); // preference replace
     target.append(document.createTextNode(" rerender"));
     await paint();
@@ -311,13 +311,13 @@ describe("App-owned page anchor restoration", () => {
 
   it("restores a deep link whose target appears after the first request frame", async () => {
     releases.push(assets.release); // also release a held import if an assertion fails
-    const app = await mountedApp("/docs/?theme=gavia");
+    const app = await mountedApp("/docs/?theme=legato");
     await paint();
     expect(app.wrapper.find('[data-testid="docs-page"]').exists()).toBe(true);
     expect(window.location.hash).toBe("");
     scroll.mockClear();
     scrollTop.mockClear();
-    await app.router.push("/docs/icons/?theme=gavia#docs-icons-catalog");
+    await app.router.push("/docs/icons/?theme=legato#docs-icons-catalog");
     await paint(); // request's first frame definitely runs before child resolves
     expect(document.getElementById("docs-icons-catalog")).toBeNull();
     expect(window.location.hash).toBe("#docs-icons-catalog");

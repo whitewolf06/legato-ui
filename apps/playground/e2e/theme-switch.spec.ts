@@ -36,7 +36,7 @@ test.afterEach(async ({ page }) => {
   expect(runtimeErrors.get(page), "Theme switches do not produce runtime errors").toEqual([]);
 });
 
-async function openHome(page: Page, baseURL: string | undefined, theme = "gavia"): Promise<URL> {
+async function openHome(page: Page, baseURL: string | undefined, theme = "white"): Promise<URL> {
   const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
   url.search = "?view=home&theme=" + theme + "&example=theme-switch";
   url.hash = "home-title";
@@ -117,7 +117,7 @@ async function nativeEvidence(page: Page): Promise<NativeTransitionEvidence> {
   return page.evaluate(() => (window as typeof window & { themeNativeEvidence: NativeTransitionEvidence }).themeNativeEvidence);
 }
 
-test("hero switch is a 32px themed ghost icon and keeps real theme pairs and header selection in sync", async ({ page, baseURL }) => {
+test("hero switch keeps both theme pairs, artwork and keyboard focus in sync", async ({ page, baseURL }) => {
   const url = await openHome(page, baseURL);
   const toggle = heroToggle(page);
   await expect(toggle).toHaveAttribute("type", "button");
@@ -140,7 +140,7 @@ test("hero switch is a 32px themed ghost icon and keeps real theme pairs and hea
 
   await toggle.focus();
   await toggle.press("Enter");
-  await expectTheme(page, "gavia-dark", url);
+  await expectTheme(page, "graphite", url);
   await expectTransitionCleared(page);
   await expect(toggle).toBeFocused();
   await page.mouse.move(0, 0);
@@ -152,43 +152,28 @@ test("hero switch is a 32px themed ghost icon and keeps real theme pairs and hea
     probe.remove();
     return matches;
   }), { message: "The unhovered dark icon uses the selected theme accent" }).toBe(true);
-  await expect(page.getByTestId("pg-theme-selector")).toContainText("Gavia Dark");
+  await expect(page.getByTestId("pg-theme-selector")).toContainText("Classic Dark");
   await expect(page.locator(".home-hero-layer--night")).toHaveCSS("opacity", "1");
   await toggle.press("Space");
-  await expectTheme(page, "gavia", url);
-  await expectTransitionCleared(page);
-  await expect(page.getByTestId("pg-theme-selector")).toContainText("Gavia");
-
-  await chooseShowcaseTheme(page, "Classic");
-  await expectTransitionCleared(page);
-  await toggle.focus();
-  await toggle.press("Enter");
-  await expectTheme(page, "graphite", url);
-  await expectTransitionCleared(page);
-  await expect(page.getByTestId("pg-theme-selector")).toContainText("Classic Dark");
-  await toggle.press("Enter");
   await expectTheme(page, "white", url);
   await expectTransitionCleared(page);
+  await expect(page.getByTestId("pg-theme-selector")).toContainText("Classic");
 
-  await chooseShowcaseTheme(page, "Newspaper");
+  await chooseShowcaseTheme(page, "Legato");
   await expectTransitionCleared(page);
+  await expect(toggle.locator("svg")).toHaveCSS("width", "23px");
+  await expect(toggle.locator("svg")).toHaveCSS("height", "23px");
   await toggle.focus();
   await toggle.press("Enter");
-  await expectTheme(page, "graphite", url);
+  await expectTheme(page, "legato-dark", url);
   await expectTransitionCleared(page);
+  await expect(page.getByTestId("pg-theme-selector")).toContainText("Legato Dark");
+  await expect(page.locator(".home-hero-print")).toBeVisible();
+  await expect(page.locator(".home-hero-layer")).toHaveCount(1);
   await toggle.press("Enter");
-  await expectTheme(page, "newspaper", url);
+  await expectTheme(page, "legato", url);
   await expectTransitionCleared(page);
-  // An explicit header selection replaces the remembered Newspaper light variant.
-  await chooseShowcaseTheme(page, "Classic");
-  await expectTransitionCleared(page);
-  await toggle.focus();
-  await toggle.press("Enter");
-  await expectTheme(page, "graphite", url);
-  await expectTransitionCleared(page);
-  await toggle.press("Enter");
-  await expectTheme(page, "white", url);
-  await expectTransitionCleared(page);
+
   await expect(toggle).toBeFocused();
 });
 
@@ -238,7 +223,7 @@ test("native theme snapshots suppress inner transitions and restore physical inp
   const capture = (await nativeEvidence(page)).ready[0]!;
   expect({ theme: capture.theme, marker: capture.marker, buttonDuration: capture.buttonDuration,
     imageDuration: capture.imageDuration, symbolDuration: capture.symbolDuration })
-    .toEqual({ theme: "gavia-dark", marker: "native", buttonDuration: "0s", imageDuration: "0s", symbolDuration: "0s" });
+    .toEqual({ theme: "graphite", marker: "native", buttonDuration: "0s", imageDuration: "0s", symbolDuration: "0s" });
   // W3C §4.2 excludes captured subtrees from hit-testing during animation.
   // The ready microtask hit differs by engine; physical input is asserted after finished.
   // Safari's pointer policy may leave BODY focused; establish the keyboard case explicitly.
@@ -249,7 +234,7 @@ test("native theme snapshots suppress inner transitions and restore physical inp
   await page.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
   await expect(page.locator("html")).toHaveAttribute("data-wl-playground-theme-transition", "native");
   await page.keyboard.press("Enter");
-  await expectTheme(page, "gavia", url);
+  await expectTheme(page, "white", url);
   await expectTransitionCleared(page);
   await expect.poll(async () => {
     const evidence = await nativeEvidence(page);
@@ -274,13 +259,13 @@ test("native theme snapshots suppress inner transitions and restore physical inp
     return marker;
   });
   expect(markerAtActivation).toBe("native");
-  await expectTheme(page, "gavia", url);
+  await expectTheme(page, "white", url);
   await expectTransitionCleared(page);
   await expect.poll(async () => {
     const evidence = await nativeEvidence(page);
     return evidence.started === 6 && evidence.finished === evidence.started;
   }).toBe(true);
-  await expect(page.getByTestId("pg-theme-selector")).toContainText("Gavia");
+  await expect(page.getByTestId("pg-theme-selector")).toContainText("Classic");
   await expect(toggle).toBeFocused();
   await expectLivePointerTarget();
   await expect.poll(() => page.locator(".home-action").first().evaluate((element) =>
@@ -295,7 +280,7 @@ test("reduced motion updates theme, URL and focus without starting a native anim
   const toggle = heroToggle(page);
   await toggle.focus();
   await toggle.press("Enter");
-  await expectTheme(page, "gavia-dark", url);
+  await expectTheme(page, "graphite", url);
   await expectTransitionCleared(page);
   expect((await nativeEvidence(page)).started).toBe(0);
   await expect(page.locator(".home-hero-layer--night")).toHaveCSS("opacity", "1");
@@ -303,7 +288,7 @@ test("reduced motion updates theme, URL and focus without starting a native anim
   await expect(page.locator(".home-theme-moon")).toHaveCSS("transition-duration", "0s");
   await expect(toggle).toBeFocused();
   await toggle.press("Space");
-  await expectTheme(page, "gavia", url);
+  await expectTheme(page, "white", url);
   await expectTransitionCleared(page);
   await expect(toggle).toBeFocused();
 });
@@ -353,7 +338,7 @@ test("without View Transition API only the persistent hero artwork fades and the
   const toggle = heroToggle(page);
   await toggle.focus();
   await toggle.press("Enter");
-  await expectTheme(page, "gavia-dark", url);
+  await expectTheme(page, "graphite", url);
   await expectTransitionCleared(page);
   await expect.poll(() => page.evaluate(() =>
     (window as typeof window & { themeHeroFade: HeroFadeEvidence }).themeHeroFade.events
@@ -368,7 +353,7 @@ test("without View Transition API only the persistent hero artwork fades and the
   }), "Changing theme preserves both loaded image nodes").toBe(true);
   await expect(toggle).toBeFocused();
   await toggle.press("Space");
-  await expectTheme(page, "gavia", url);
+  await expectTheme(page, "white", url);
   await expectTransitionCleared(page);
   await expect(page.locator(".home-hero-layer--night")).toHaveCSS("opacity", "0");
   await expect(page.locator(".home-hero-layer")).toHaveCount(2);

@@ -1,8 +1,8 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { resolveWlToken, wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { resolveWlToken } from "../../../packages/ui-kit/src/design-system";
 import { WL_ICON_NAMES } from "../../../packages/ui-kit/src/icons.generated";
 import { playgroundBasePath, playgroundRouteParams, russianPlaygroundUrl } from "./playground-url";
-import { chooseDropdownOption, chooseShowcaseTheme, copyCodePanel } from "./select-helpers";
+import { activeShowcaseThemes, chooseDropdownOption, chooseShowcaseTheme, copyCodePanel } from "./select-helpers";
 
 const errors = new WeakMap<Page, string[]>();
 function docsUrl(baseURL: string | undefined, section: "icons" | "colors"): string {
@@ -98,11 +98,11 @@ test("colors resolve shipped themes, preserve alpha, copy exact CSS values and e
   await expect(assets).toHaveAttribute("data-docs-section", "colors");
   await expect(page.getByTestId("docs-page").getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByTestId("docs-page").getByRole("heading", { level: 1 })).toHaveText("Цвета и темы");
-  await expect(assets.locator("[data-asset-theme]")).toHaveCount(wlDesignThemes.length);
+  await expect(assets.locator("[data-asset-theme]")).toHaveCount(activeShowcaseThemes.length);
   await expect(assets.locator("[data-color-group]")).toHaveCount(5);
   const background = assets.locator('[data-color-token="--wl-bg"]');
   const mask = assets.locator('[data-color-token="--wl-mask-bg"]');
-  for (const theme of wlDesignThemes) {
+  for (const theme of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, theme.label);
     await expect(assets).toHaveAttribute("data-docs-theme", theme.name);
     await expect(assets.getByTestId("docs-color-theme")).toContainText("Текущая тема: " + theme.label);
@@ -119,7 +119,7 @@ test("colors resolve shipped themes, preserve alpha, copy exact CSS values and e
   await expect(background.getByRole("status")).toHaveText("Скопировано: var(--wl-bg)");
   await expect(page.locator("html")).toHaveAttribute("data-asset-copied", "var(--wl-bg)");
   const themeName = await assets.getAttribute("data-docs-theme");
-  const expectedMask = resolveWlToken("--wl-mask-bg", themeName as typeof wlDesignThemes[number]["name"]);
+  const expectedMask = resolveWlToken("--wl-mask-bg", themeName as typeof activeShowcaseThemes[number]["name"]);
   await mask.getByRole("button", { name: "Копировать значение --wl-mask-bg", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-asset-copied", expectedMask);
   await expect(mask.getByRole("status")).toHaveText("Скопировано: " + expectedMask);
@@ -155,7 +155,7 @@ test("asset routes and TOC remain usable at 320px with light and dark themes", a
   await docs.getByRole("navigation", { name: "Оформление", exact: true }).getByRole("button", { name: "Цвета и темы", exact: true }).click();
   await expect(assets).toHaveAttribute("data-docs-section", "colors");
   expect(playgroundRouteParams(new URL(page.url())).get("section")).toBe("colors");
-  for (const theme of wlDesignThemes.filter((theme) => theme.name === "gavia" || theme.name === "gavia-dark" || theme.name === "white" || theme.name === "graphite")) {
+  for (const theme of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, theme.label);
     await expect(assets).toHaveAttribute("data-docs-theme", theme.name);
     await noOverflow(page, docs);

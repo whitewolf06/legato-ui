@@ -107,7 +107,9 @@ export function createComponentPlan({ root = process.cwd(), name, category, sinc
   change(`packages/ui-kit/src/manifest/${category}.ts`, (source, file) =>
     insertAfter(source, "defineComponentManifest([", `\n${manifestText},`, file));
   change("packages/ui-kit/src/manifest/types.ts", (source, file) => insertDeclaration(source, "export const WL_COMPONENT_INTRODUCED_IN", "{", `\n  ${componentName}: ${JSON.stringify(version)},`, file));
-  change("packages/ui-kit/styles/base.css", (source) => source.trimEnd() + "\n" + template("component.css.tpl"));
+  add(`packages/ui-kit/styles/components/${slug}.css`, template("component.css.tpl"));
+  change("packages/ui-kit/styles/base.css", (source) =>
+    `${source.trimEnd()}\n@import "./components/${slug}.css";\n`);
 
   const registry = `apps/playground/src/documentation/components/${guideGroup}.ts`;
   const prefix = guideGroup === "inputs" ? "input" : "showcase";

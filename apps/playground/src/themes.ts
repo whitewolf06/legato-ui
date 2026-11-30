@@ -1,43 +1,56 @@
-import type { WlThemeName } from "legato-ui";
 import { resolveWlTheme, type WlThemePair } from "legato-ui/composables";
 import catalogSummary from "virtual:gavia-catalog-summary";
 import { ref } from "vue";
+import { type PlaygroundTheme, playgroundThemes } from "./active-themes";
 import { playgroundLocale } from "./i18n/locale";
 import { prefersPlaygroundDarkTheme, readPlaygroundPreference } from "./preferences";
 
 export const playgroundDefaultTheme = "legato";
-export type PlaygroundThemePreference = WlThemeName | "system";
-const themeOrder: readonly WlThemeName[] = ["legato", "legato-dark", "gavia", "gavia-dark", "white", "graphite", "newspaper"];
-export const playgroundThemeOptions = [...catalogSummary.themes]
-  .sort((a, b) => themeOrder.indexOf(a.name) - themeOrder.indexOf(b.name))
-  .map(({ name, label }) => ({ value: name, label }));
+export { type PlaygroundTheme, playgroundThemes };
+export type PlaygroundThemePreference = PlaygroundTheme | "system";
+export const playgroundThemeOptions = playgroundThemes.map((value) => ({
+  value,
+  label: catalogSummary.themes.find((theme) => theme.name === value)!.label
+}));
 
-export function isPlaygroundTheme(value: unknown): value is WlThemeName {
-  return typeof value === "string" && catalogSummary.themes.some((theme) => theme.name === value);
+export function isPlaygroundTheme(value: unknown): value is PlaygroundTheme {
+  return playgroundThemes.some((theme) => theme === value);
 }
 
 export function isPlaygroundThemePreference(value: unknown): value is PlaygroundThemePreference {
   return value === "system" || isPlaygroundTheme(value);
 }
 
-export function parsePlaygroundThemePreference(search: string): PlaygroundThemePreference {
-  const candidate = new URLSearchParams(search).get("theme");
-  if (isPlaygroundThemePreference(candidate)) return candidate;
-  const saved = readPlaygroundPreference("theme");
-  return isPlaygroundThemePreference(saved) ? saved : "system";
+export function normalizePlaygroundTheme(value: unknown): PlaygroundTheme | undefined {
+  switch (value) {
+    case "gavia": return "legato";
+    case "gavia-dark": return "legato-dark";
+    case "newspaper": return "white";
+    default: return isPlaygroundTheme(value) ? value : undefined;
+  }
 }
 
-export function playgroundThemePair(preference: PlaygroundThemePreference): WlThemePair<WlThemeName> {
+export function normalizePlaygroundThemePreference(value: unknown): PlaygroundThemePreference | undefined {
+  return value === "system" ? value : normalizePlaygroundTheme(value);
+}
+
+export function parsePlaygroundThemePreference(search: string): PlaygroundThemePreference {
+  return normalizePlaygroundThemePreference(new URLSearchParams(search).get("theme"))
+    ?? normalizePlaygroundThemePreference(readPlaygroundPreference("theme"))
+    ?? "system";
+}
+
+export function playgroundThemePair(preference: PlaygroundThemePreference): WlThemePair<PlaygroundTheme> {
   return preference === "system"
     ? { light: playgroundDefaultTheme, dark: "legato-dark" }
     : { light: preference, dark: preference };
 }
 
-export function resolvePlaygroundTheme(preference: PlaygroundThemePreference, dark = prefersPlaygroundDarkTheme()): WlThemeName {
+export function resolvePlaygroundTheme(preference: PlaygroundThemePreference, dark = prefersPlaygroundDarkTheme()): PlaygroundTheme {
   return resolveWlTheme("system", playgroundThemePair(preference), dark);
 }
 
-export function parsePlaygroundTheme(search: string): WlThemeName {
+export function parsePlaygroundTheme(search: string): PlaygroundTheme {
   return resolvePlaygroundTheme(parsePlaygroundThemePreference(search));
 }
 
@@ -65,30 +78,11 @@ export function withPlaygroundTheme(href: string, theme: PlaygroundThemePreferen
   return path + "?" + query.toString() + fragment;
 }
 
-export type PlaygroundLightTheme = Exclude<WlThemeName, "graphite" | "gavia-dark" | "legato-dark">;
-
-export function initialPlaygroundLightTheme(preference: PlaygroundThemePreference): PlaygroundLightTheme {
-  if (preference === "system") return playgroundDefaultTheme;
-  if (preference === "graphite" && readPlaygroundPreference("lightTheme") === "newspaper") return "newspaper";
-  return rememberPlaygroundLightTheme(preference, playgroundDefaultTheme);
-}
-
-/** Newspaper and Classic share the same dark companion. */
-export function getPlaygroundThemeToggleTarget(theme: WlThemeName, lastLight: PlaygroundLightTheme = playgroundDefaultTheme): WlThemeName {
+export function getPlaygroundThemeToggleTarget(theme: PlaygroundTheme): PlaygroundTheme {
   switch (theme) {
     case "legato": return "legato-dark";
-    case "gavia": return "gavia-dark";
-    case "legato-dark":
-    case "gavia-dark":
-    case "graphite": return rememberPlaygroundLightTheme(theme, lastLight);
-    case "white":
-    case "newspaper": return "graphite";
+    case "legato-dark": return "legato";
+    case "white": return "graphite";
+    case "graphite": return "white";
   }
-}
-
-export function rememberPlaygroundLightTheme(theme: WlThemeName, lastLight: PlaygroundLightTheme): PlaygroundLightTheme {
-  if (theme === "legato-dark") return "legato";
-  if (theme === "gavia-dark") return "gavia";
-  if (theme === "graphite") return lastLight === "newspaper" ? "newspaper" : "white";
-  return theme;
 }

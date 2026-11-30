@@ -7,6 +7,26 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
+## 1.4.0 — prepared
+
+The catalog now includes 72 components. See the [1.4.0 upgrade guide](docs/migration-1.4.0.md) for the theme transition and optional imports.
+
+### Added
+
+- Add `WlDescriptions`, `WlCopyButton`, `WlAvatarGroup`, `WlFieldGroup`, `WlTimeline` and `WlInputOtp` with typed pass-through sections, live examples, and keyboard and form coverage.
+- Add `WlStepper` for controlled step flows and `WlNavigationMenu` for native and router-aware navigation.
+- Add `WlTree` and `WlTreeSelect` with shared nodes and keys, independent selection and expansion, and keyboard navigation. `WlTreeSelect` supports native form submission.
+- Add `WlVirtualList` and `WlDataTable`, opt-in virtualization in Select, MultiSelect and Autocomplete, and optional row expansion, density and sticky columns in Table.
+- Expose selective CSS imports while preserving the existing full stylesheet and token cascade.
+- Expand optional `primitives.css` helpers with flex alignment and wrap attributes, surface variants and padding, text truncation, tabular numerals and semantic text colors.
+
+### Changed
+
+- Maintain Legato, Legato Dark, Classic and Classic Dark in the Playground. Deprecate Gavia, Gavia Dark and Newspaper through 1.x while keeping their package exports and theme generator support.
+- Keep the preview theme when opening a project on its own and restore focus when dismissing a gallery preview.
+- Keep the typography scale ordered across control sizes and fall back to a neutral disabled field background on older browsers.
+- Restore server-generated IDs during asynchronous hydration. Dialog and Drawer keep their rendered surfaces and heading associations when moved to the overlay target.
+
 - Align checkbox and radio labels, keep avatar presence indicators attached, and keep optional field labels together. Prevent step text from overlapping, join the autocomplete clear button to the field, and add space between multiselect chips.
 - Wrap long alert actions below the message in narrow containers and keep the close button beside the title.
 - Place permissions captions above their panels and use smaller headings inside extended Playground examples.
@@ -20,16 +40,25 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 - Use neutral disabled field backgrounds, center chip removal icons, and truncate status pills on one line. Align the Playground theme builder and Changelog with the shared navigation and give example controls room between labels.
 - Keep the catalog search focus ring visible and distinguish focused and selected options in WlSelect and WlMultiSelect. Center badge and chip text using font metrics.
 
-## 1.3.1 — prepared
-
 - Keep one Installation entry in the getting-started menu and add a bilingual guide with setup commands, theme imports and a first component example.
 - Use the same right-hand outline throughout documentation and the design system. Remove duplicate section links from the documentation sidebar and keep the layout stable when a modal opens.
 - Distinguish keyboard focus from selected options in WlMultiSelect and align the count with the label in small WlChip instances.
 - Apply distinct semantic tones to component variants and improve status contrast in built-in themes. The Legato palettes use blue for information, amber for warnings and cherry red for destructive actions.
 - Organize component documentation into focused examples with inline controls, live previews and copyable Vue code.
+- Describe the APIs of the twelve new components and add focused Playground examples and controls.
 - Add a searchable component catalog in English and Russian, with shared navigation between documentation, examples and the project landing page.
 - Open the first live example when entering Components. The catalog sidebar lists every component, and the documentation sidebar links to the catalog. Both sections share the landing page width and Font link.
 - Clarify the WlNumberInput manifest description so the catalog loads only the core font subset on first visit.
+
+### Fixed
+
+- Keep the OTP focus ring on the active cell and preserve trailing digits when editing a full code.
+- Distinguish selected tree nodes from pointer hover and keyboard focus in Tree and TreeSelect.
+- Preserve expanded DataTable content when rows update or are sorted.
+- Keep project previews open when a pointer is released on the dialog border or dragged out from inside.
+- Reuse the TreeSelect node index across selections and honor app and instance motion settings in its overlay.
+- Render the clear icon in TreeSelect and add spacing between vertical steps.
+- Show a temporary success label on CopyButton while retaining the live status announcement.
 
 ## 1.3.0 — 2026-11-24
 

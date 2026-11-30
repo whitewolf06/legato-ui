@@ -199,7 +199,25 @@ export function createWlPt(overrides: WlPtConfig = {}): WlPtConfig {
       emptyMessage: { class: "wl-table__empty" },
       emptyMessageCell: { class: "wl-table__empty-cell" },
       mask: { class: "wl-table__mask" },
-      loadingIcon: { class: "wl-table__loading" }
+      loadingIcon: { class: "wl-table__loading" },
+      expansionToggle: { class: "wl-table__expand" },
+      expansionRow: { class: "wl-table__expansion" }
+    },
+    virtualList: {
+      root: { class: "wl-virtual-list" },
+      content: { class: "wl-virtual-list__content" },
+      item: { class: "wl-virtual-list__item" },
+      emptyMessage: { class: "wl-virtual-list__empty" }
+    },
+    dataTable: {
+      root: { class: "wl-data-table" },
+      viewport: { class: "wl-data-table__viewport" },
+      table: { class: "wl-data-table__table" },
+      toolbar: { class: "wl-data-table__toolbar" },
+      selectionBar: { class: "wl-data-table__selection-bar" },
+      resizeHandle: { class: "wl-data-table__resize" },
+      cellContent: { class: "wl-data-table__cell-content" },
+      expansionContent: { class: "wl-data-table__expansion-content" }
     },
     datepicker: {
       startLabel: { class: "wl-dp__endpoint-label" },

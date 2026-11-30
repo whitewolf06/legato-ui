@@ -1,0 +1,17 @@
+@layer wl.components {
+  .wl-step-flow {
+    display: grid;
+    gap: var(--wl-space-lg);
+    min-inline-size: 0;
+  }
+  .wl-step-flow__panel { min-inline-size: 0; }
+  .wl-step-flow__panel:focus-visible {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: 3px;
+  }
+  .wl-step-flow__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wl-space-sm);
+  }
+}

@@ -1,0 +1,144 @@
+@layer wl.components {
+
+  /* ---------- Select ---------- */
+  .wl-select {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    max-width: var(--wl-select-max-width);
+    height: var(--wl-input-height);
+    min-height: calc(1lh + 2px);
+    padding: 0 32px 0 var(--wl-space-md);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-input-radius);
+    font-size: var(--wl-select-font-size, var(--wl-input-font-size));
+    color: var(--wl-text);
+    background: var(--wl-bg);
+    cursor: pointer;
+    user-select: none;
+    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+  }
+  .wl-select:hover {
+    border-color: var(--wl-border-2);
+  }
+  .wl-select:focus-within {
+    border-color: var(--wl-accent);
+    box-shadow: var(--wl-focus-ring);
+  }
+  .wl-select.is-invalid {
+    border-color: var(--wl-danger);
+  }
+  .wl-select.is-invalid:focus-within {
+    box-shadow: var(--wl-focus-ring-danger);
+  }
+  .wl-select.is-disabled {
+    background: light-dark(var(--wl-gray-100), var(--wl-gray-800));
+    color: var(--wl-text-3);
+    cursor: not-allowed;
+  }
+  .wl-select--sm {
+    height: var(--wl-input-height-sm);
+    font-size: var(--wl-select-sm-font-size);
+    border-radius: var(--wl-radius-sm);
+  }
+  .wl-select--lg {
+    height: var(--wl-input-height-lg);
+    font-size: var(--wl-select-lg-font-size);
+  }
+  .wl-select.is-compact {
+    --wl-input-height: 34px;
+    --wl-input-height-sm: 28px;
+    --wl-input-height-lg: 42px;
+  }
+  .wl-select__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    outline: none;
+  }
+  .wl-select__label[data-placeholder="true"] {
+    color: var(--wl-text-3);
+  }
+  .wl-select__dropdown {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--wl-text-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    pointer-events: none;
+  }
+  .wl-select__dropdown-icon {
+    display: block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .wl-select__clear {
+    color: var(--wl-text-3);
+    margin-right: var(--wl-space-xs);
+  }
+  .wl-overlay {
+    position: absolute;
+    z-index: var(--wl-overlay-z);
+    background: var(--wl-bg);
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-radius-lg);
+    box-shadow: var(--wl-shadow-pop);
+    padding: calc(6 * var(--wl-space-unit));
+  }
+  .wl-select-overlay {
+    margin-top: var(--wl-space-xs);
+    min-width: 180px;
+  }
+  .wl-select__list {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+  .wl-select__option {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-space-sm);
+    padding: var(--wl-space-sm) calc(10 * var(--wl-space-unit));
+    border-radius: var(--wl-radius-sm);
+    font-size: var(--wl-component-control-font-size, 13.5px);
+    color: var(--wl-text);
+    cursor: pointer;
+  }
+  .wl-select__option:hover,
+  :where(.wl-autocomplete-overlay) .wl-select__option[data-active="true"] {
+    background: var(--wl-bg-soft);
+  }
+  :where(.wl-select-overlay, .wl-multiselect-overlay) .wl-select__option:hover {
+    background: var(--wl-ink-a08);
+  }
+  .wl-select__option[aria-selected="true"] {
+    background: var(--wl-accent-soft);
+    color: var(--wl-text-accent);
+  }
+  .wl-select-overlay :where(.wl-select__option)[data-active="true"],
+  .wl-multiselect-overlay:where(:not(:has(.wl-multiselect__select-all input:focus))) :where(.wl-select__option)[data-active="true"] {
+    box-shadow: inset 0 0 0 1px var(--wl-focus-color);
+  }
+  .wl-multiselect__option-check { flex: none; margin-inline-start: auto; }
+  .wl-select__empty {
+    padding: calc(10 * var(--wl-space-unit));
+    font-size: var(--wl-component-small-font-size, 13px);
+    color: var(--wl-text-3);
+    text-align: center;
+  }
+
+  .wl-select-panel__option {
+    font-size: var(--wl-select-option-font-size);
+    overflow-wrap: anywhere;
+  }
+  .wl-select-panel__message {
+    font-size: var(--wl-select-message-font-size);
+  }
+}

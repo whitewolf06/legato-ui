@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { resolveWlToken, wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { resolveWlToken } from "../../../packages/ui-kit/src/design-system";
 import { expectLegatoFontDownload } from "./font-download-helpers";
 import { playgroundBasePath, playgroundRouteParams, russianPlaygroundUrl } from "./playground-url";
-import { chooseDropdownOption, chooseShowcaseTheme, navigateMainView } from "./select-helpers";
+import { activeShowcaseThemes, chooseDropdownOption, chooseShowcaseTheme, navigateMainView } from "./select-helpers";
 
 const weights = [100, 300, 400, 500, 600, 700] as const;
 
@@ -13,7 +13,7 @@ test("font page keeps theme-aware navigation, real Legato Sans faces and editabl
     if (response.request().resourceType() === "font" && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
   });
   const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
-  url.search = "?view=font&theme=gavia";
+  url.search = "?view=font&theme=legato";
   await page.goto(russianPlaygroundUrl(url.href));
   const fontPage = page.getByTestId("font-page");
   await expect(fontPage).toBeVisible();
@@ -21,7 +21,7 @@ test("font page keeps theme-aware navigation, real Legato Sans faces and editabl
   await expect(fontPage.locator("h1")).toHaveCount(1);
   await expect(fontPage.locator("#wl-type-hero-title")).toHaveJSProperty("tagName", "H2");
   await expect(page.locator(".pg-top")).toHaveCount(1);
-  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia");
+  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato");
   await expect(fontPage.locator(".wl-weights-row")).toHaveCount(6);
   await expect(fontPage.locator(".wl-type-footer-note")).toContainText("Legato Sans 0.6");
   await expect(fontPage.getByText('import "legato-ui/styles/fonts/legato.css";', { exact: true })).toHaveCount(1);
@@ -92,7 +92,7 @@ test("font page keeps theme-aware navigation, real Legato Sans faces and editabl
   await expect(proof).toHaveText("Гагара / Loon 0123456789");
   await expect(fontPage.locator('.wl-weights-row[data-font-style="italic"]')).toHaveCount(6);
 
-  for (const theme of wlDesignThemes) {
+  for (const theme of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, theme.label);
     expect(playgroundRouteParams(new URL(page.url())).get("view")).toBe("font");
     const headingFamily = await fontPage.locator(".wl-page-header__title").evaluate((element) => getComputedStyle(element).fontFamily);
@@ -110,20 +110,20 @@ test("font page keeps theme-aware navigation, real Legato Sans faces and editabl
     )).toBeLessThanOrEqual(1);
   }
 
-  await chooseShowcaseTheme(page, "Gavia");
+  await chooseShowcaseTheme(page, "Legato");
   await navigateMainView(page, "Документация");
   await expect(page.getByTestId("docs-page")).toBeVisible();
   await navigateMainView(page, "Шрифт");
   await expect(fontPage).toBeVisible();
   expect(playgroundBasePath(new URL(page.url()))).toBe(url.pathname);
-  expect(new URL(page.url()).searchParams.get("theme")).toBe("gavia");
+  expect(new URL(page.url()).searchParams.get("theme")).toBe("legato");
   await page.goBack();
   await expect(page.getByTestId("docs-page")).toBeVisible();
   await page.goForward();
   await expect(fontPage).toBeVisible();
   await page.reload();
   await expect(fontPage).toBeVisible();
-  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia");
+  await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato");
   await page.locator(".pg-top").getByRole("button", { name: "Поиск", exact: true }).click();
   const palette = page.getByRole("dialog", { name: "Командная палитра", exact: true });
   await palette.getByRole("combobox", { name: "Командная палитра", exact: true }).fill("шрифт");
@@ -220,19 +220,19 @@ test("tabular and proportional numbers use different spacing without changing th
 
   const nestedRendering = await page.evaluate(() => {
     const theme = document.createElement("div");
-    theme.dataset.wlTheme = "gavia";
+    theme.dataset.wlTheme = "legato";
     const inherited = document.createElement("span");
     const nestedWhite = document.createElement("span");
     nestedWhite.dataset.wlTheme = "white";
     theme.append(inherited, nestedWhite);
     document.body.append(theme);
     try {
-      return { gavia: getComputedStyle(inherited).textRendering, white: getComputedStyle(nestedWhite).textRendering };
+      return { legato: getComputedStyle(inherited).textRendering, white: getComputedStyle(nestedWhite).textRendering };
     } finally {
       theme.remove();
     }
   });
-  expect(nestedRendering).toEqual({ gavia: "geometricprecision", white: "optimizelegibility" });
+  expect(nestedRendering).toEqual({ legato: "geometricprecision", white: "optimizelegibility" });
   const docsLink = fontPage.getByRole("link", { name: "К документации UI Kit", exact: false });
   const docsHref = new URL((await docsLink.getAttribute("href"))!, page.url());
   expect(playgroundRouteParams(docsHref).get("view")).toBe("docs");
@@ -246,7 +246,7 @@ test("tabular and proportional numbers use different spacing without changing th
 
 test("font download contains the approved family, standalone CSS and OFL licenses", async ({ page, baseURL }) => {
   const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
-  url.search = "?view=font&theme=gavia";
+  url.search = "?view=font&theme=legato";
   await page.goto(russianPlaygroundUrl(url.href));
   const font = page.getByTestId("font-page");
   await expect(font).toBeVisible();

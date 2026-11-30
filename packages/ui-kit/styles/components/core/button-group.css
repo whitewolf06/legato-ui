@@ -1,0 +1,40 @@
+@layer wl.components {
+
+  /* ---------- ButtonGroup ---------- */
+  .wl-btn-group {
+    display: inline-flex;
+    align-items: center;
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-btn {
+    border-radius: 0;
+    margin-left: -1px;
+    position: relative;
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-btn:hover,
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-btn:focus-visible {
+    z-index: 1;
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-btn:first-child {
+    margin-left: 0;
+    border-radius: var(--wl-btn-radius) 0 0 var(--wl-btn-radius);
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-btn:last-child {
+    border-radius: 0 var(--wl-btn-radius) var(--wl-btn-radius) 0;
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-iconbtn {
+    border-radius: 0;
+    margin-left: -1px;
+    position: relative;
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-iconbtn:hover,
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-iconbtn:focus-visible {
+    z-index: 1;
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-iconbtn:first-child {
+    margin-left: 0;
+    border-radius: var(--wl-btn-radius) 0 0 var(--wl-btn-radius);
+  }
+  .wl-btn-group:where(:not([data-attached="false"])) .wl-iconbtn:last-child {
+    border-radius: 0 var(--wl-btn-radius) var(--wl-btn-radius) 0;
+  }
+}

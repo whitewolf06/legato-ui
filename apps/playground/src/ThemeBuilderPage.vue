@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { usePlaygroundI18n } from "./i18n";
-const props = defineProps<{ theme: WlThemeName }>();
-const emit = defineEmits<{ "apply-theme": [draft: { name: string; baseTheme: WlThemeName; overrides: Record<string, string> }] }>();
+const props = defineProps<{ theme: PlaygroundTheme }>();
+const emit = defineEmits<{ "apply-theme": [draft: ThemeApplication] }>();
 const { t } = usePlaygroundI18n();
-import type { WlThemeName } from "legato-ui";
 import { WlAlert, WlButton, WlCheckbox, WlIcon, WlInput, WlSelect, WlSwitch, WlTag } from "legato-ui";
 import { computed, onMounted, ref, watch } from "vue";
+import type { ThemeApplication } from "./theme-builder/application";
 import CodePanel from "./design-system/CodePanel.vue";
 import PlaygroundPageHeader from "./PlaygroundPageHeader.vue";
 import { hostedSite } from "./site/target";
 import { createThemeExport, createThemeOverrides, createThemePalette, getThemeContrast, isThemeNameValid, normalizeHex, parseThemeDraft, THEME_DRAFT_SCHEMA_VERSION, type ThemePalette, themePaletteFields } from "./theme-builder/palette";
-import { isPlaygroundTheme, playgroundThemeOptions } from "./themes";
+import { isPlaygroundTheme, type PlaygroundTheme, playgroundThemeOptions } from "./themes";
 
 const storageKey = "legato-ui.theme-builder.v1";
-const baseTheme = ref<WlThemeName>(props.theme);
-const name = ref("my-gavia");
+const baseTheme = ref(props.theme);
+const name = ref("my-legato");
 const palette = ref<ThemePalette>(createThemePalette(baseTheme.value));
 const hexDrafts = ref<ThemePalette>({ ...palette.value });
 const nameInvalid = computed(() => !isThemeNameValid(name.value));

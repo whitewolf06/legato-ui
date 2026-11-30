@@ -11,7 +11,7 @@ import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { formatWlLocaleText } from "../locale";
 import { hasWlAccessibleName } from "../utils/accessibility";
 import { isWlDevelopment } from "../utils/development";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 import WlLink from "./WlLink.vue";
 
@@ -100,7 +100,8 @@ const rootAttrs = computed(() => {
   return mergeWlAttrs(attrs, section("root"));
 });
 const locale = useWlLocale();
-const badgeId = `wl-icon-button-badge-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const badgeId = `wl-icon-button-badge-${hydrationId}`;
 const badgeDescription = computed(() => props.count !== undefined && props.count > 0
   ? props.countLabel ?? formatWlLocaleText(locale.value.badgeCount, { count: props.count })
   : props.dot ? props.dotLabel ?? locale.value.badgeDot : undefined);
@@ -154,6 +155,7 @@ function onClick(event: MouseEvent): void {
     :aria-label="actionLabel"
     :aria-describedby="describedBy"
     data-wl="icon-button"
+    :data-wl-uid="hydrationId"
     :data-variant="variant"
     :data-tone="tone ?? 'neutral'"
     :data-size="size"

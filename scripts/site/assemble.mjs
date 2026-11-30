@@ -28,4 +28,13 @@ for (const name of ["docs", "ru", "system", "font", "theme-builder", "changelog"
   "legato-social.png", "gavia-social.png", "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt"]) copyStatic(join(dist, name), join(output, name));
 for (const name of ["index.html", "assets", "yandex_4ebe5cdcb9707dc7.html"]) copyStatic(join(landing, name), join(output, name));
 await syncLandingHeader(output);
+const landingIndex = join(output, "index.html");
+const landingHtml = readFileSync(landingIndex, "utf8");
+if (landingHtml.includes("data-project-gallery")) {
+  const stylesheet = 'href="./assets/project-previews/gallery.css"';
+  if (!landingHtml.includes(stylesheet)) throw new Error("Missing landing gallery stylesheet");
+  const versionedPath = `_playground/${release}/assets/project-gallery.css`;
+  copyFileSync(join(output, "project-previews", "gallery.css"), join(output, versionedPath));
+  writeFileSync(landingIndex, landingHtml.replace(stylesheet, `href="/${versionedPath}"`));
+}
 writeFileSync(join(output, "legato-release.json"), JSON.stringify({ release, library, landing: landingSha }) + "\n");

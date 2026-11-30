@@ -5,6 +5,13 @@ minimum supported Vue line, while installed consumers cover Vue 3.4 and 3.5.
 TypeScript consumers need TypeScript 5.4 or later. Node requirements for the
 repository toolchain do not add a runtime dependency to browser applications.
 
+## Browsers
+
+The minimum versions are Chrome and Edge 111, Firefox 121, and Safari and
+iOS Safari 16.4. Mobile Chromium and Firefox follow the same version floors.
+The baseline includes ES2020, cascade layers, `:has()`, `color-mix()`, container
+queries and `lh` units. `text-box-trim` is a progressive enhancement.
+
 The public contract includes props and their requiredness, events and payloads,
 slots, models, exposed refs/methods, exports, `wl-*` classes, `data-wl` attributes,
 `--wl-*` tokens and pass-through sections. Props and supported axes vary by

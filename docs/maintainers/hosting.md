@@ -1,19 +1,19 @@
 # Legato UI public documentation
 
-## Published content
+## Public documentation and the 1.4.0 candidate
 
-The documentation build contains home, Docs with guides for every public component,
-113 SVG icons, seven themes, the design system, working examples with code
-and six interface flows. The home page names the author, MIT license and
-contributor links. Changelog reads history from the root CHANGELOG.md.
+The 1.4.0 documentation build covers 72 components, 587 design tokens, 113 SVG
+icons, four active themes and six copyable recipes. The gallery shows six interactive
+projects, and four additional projects can be opened by direct link. Changelog
+reads the root CHANGELOG.md and marks prepared versions separately.
 Vue Router belongs to the Playground; the library keeps Vue as its only required peer.
 Hosted documentation has canonical English/Russian paths and a separate prerender step.
 
-The [Legato UI Playground](https://whitewolf06.github.io/legato-ui/) is live.
-Existing [Gavia UI links](https://whitewolf06.github.io/gavia-ui/) redirect to the corresponding Legato pages.
-The canonical repository uses **Source: GitHub Actions**. Confirm the public URL
-and production assets on desktop and mobile after each deployment; local builds
-and browser results do not establish publication.
+The primary site and documentation live at [legato-ui.ru](https://legato-ui.ru/).
+[GitHub Pages](https://whitewolf06.github.io/legato-ui/) remains available.
+Existing [Gavia UI links](https://whitewolf06.github.io/gavia-ui/) redirect to the
+corresponding Legato pages. Confirm the deployed version and assets on desktop
+and mobile after each deployment.
 The last Gavia release is [gavia-ui@1.1.0](https://www.npmjs.com/package/gavia-ui/v/1.1.0).
 Legato releases start at 1.2.0 under the npm name `legato-ui`.
 The first release, 0.7.0, was published on 2026-10-05 (Moscow).
@@ -23,10 +23,15 @@ come from the [published package record](../../apps/playground/src/project/publi
 
 ## Publication setup
 
+The primary site is served by Jino. The `Legato website` workflow in
+`.github/workflows/site.yml` resolves the library revision with a successful CI run
+and the landing repository's main revision. It assembles and checks the combined
+static site in GitHub Actions, then uploads the verified files to Jino.
+
 In `whitewolf06/legato-ui`, open **Settings → Pages → Build and deployment**
 and select **Source: GitHub Actions**. This is already configured in the
 canonical repository. The repository owner or an agent authorized to publish
-the site performs this action. No domain or DNS configuration is required.
+the site performs this action. The GitHub Pages address needs no custom DNS.
 
 The `pages` job in `.github/workflows/pages.yml` follows a successful `CI` run
 from a main push in the canonical repository. Verify, browser, Windows visual and
@@ -85,7 +90,7 @@ Ordinary `pnpm dev` keeps the root URL and requires no subpath.
 - Docs: `/legato-ui/docs/`.
 - Foundations: `/legato-ui/docs/typography/`, `/legato-ui/docs/layout/`, `/legato-ui/docs/content/`.
 - Components: `/legato-ui/docs/components/WlButton/`.
-- Component catalog: `/legato-ui/docs/`; legacy `?view=components` opens Docs.
+- Component catalog: `/legato-ui/docs/components/`; legacy `?view=components` opens the catalog.
 - Design system: `/legato-ui/system/`.
 - Changelog: `/legato-ui/changelog/`.
 - Direct history: `/legato-ui/changelog/#project-changelog`.
@@ -116,7 +121,7 @@ After an approved commit/push to main, the site updates only if CI succeeds.
 The same static build works on Cloudflare Pages or Netlify. For a domain root,
 run `pnpm build:playground` and publish `apps/playground/dist`.
 Changing hosting does not require component changes.
-The current showcase uses GitHub Pages.
+The primary deployment uses Jino and the secondary address uses GitHub Pages.
 
 Official instructions:
 [Vite / GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages),

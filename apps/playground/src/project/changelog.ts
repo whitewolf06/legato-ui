@@ -13,6 +13,7 @@ interface ChangelogSection {
   title: string;
   version?: string;
   date?: string;
+  prepared?: boolean;
   unreleased: boolean;
   blocks: ChangelogBlock[];
 }
@@ -111,7 +112,7 @@ export function parseChangelog(source: string, documentationBaseUrl: string): Ch
     if (sectionMatch) {
       flush();
       const title = sectionMatch[1]!.trim();
-      const release = /^(\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?)(?:\s+[—-]\s+(\d{4}-\d{2}-\d{2}))?$/.exec(title);
+      const release = /^(\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?)(?:\s+[—-]\s+(?:(\d{4}-\d{2}-\d{2})|(prepared|подготовлено)))?$/.exec(title);
       const unreleased = title === "Unreleased" || title === "Не выпущено";
       const preferredId = release
         ? `project-release-${release[1]!.replace(/\./g, "-")}`
@@ -121,7 +122,7 @@ export function parseChangelog(source: string, documentationBaseUrl: string): Ch
         : preferredId;
       const section: ChangelogSection = {
         id, title, unreleased, blocks: [],
-        ...(release ? { version: release[1], ...(release[2] ? { date: release[2] } : {}) } : {})
+        ...(release ? { version: release[1], ...(release[2] ? { date: release[2] } : {}), ...(release[3] ? { prepared: true } : {}) } : {})
       };
       document.sections.push(section);
       blocks = section.blocks;

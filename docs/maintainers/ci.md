@@ -15,7 +15,7 @@ automatically.
 
 Shared workspace setup lives in `.github/actions/setup`; browser setup caches
 Playwright binaries by OS, engine and lockfile while still installing Linux
-system dependencies. CI builds the Playground with `GAVIA_E2E_BUILD=1` so it can
+system dependencies. CI builds the Playground with `LEGATO_E2E_BUILD=1` so it can
 exercise both the public app and `e2e.html` through Vite preview. Public Pages
 builds omit the synthetic fixture. Local development may still use `pnpm dev`.
 

@@ -148,7 +148,7 @@ describe("playground theme palette model", () => {
     expect(first.css).toContain("--wl-dur-5: 0.01ms;");
     expect(first.prompt).toContain(first.json);
     expect(first.prompt).toContain("createWlTheme");
-    expect(first.prompt).toContain("gavia-theme");
+    expect(first.prompt).toContain("legato-theme");
     expect(JSON.stringify(palette)).toBe(before);
     createThemeOverrides(palette, "gavia");
     getThemeContrast(palette, "gavia");
@@ -168,9 +168,9 @@ describe("playground theme palette model", () => {
     const exported = createThemeExport("forest", "gavia", palette);
     expect(parseWlThemeConfig(JSON.parse(exported.json))).toEqual(exported.spec);
     expect(parseThemeDraft({ schemaVersion: 1, name: "forest", baseTheme: "gavia", palette })).toEqual({
-      name: "forest", baseTheme: "gavia", palette: { ...palette, primary: "#aabbcc" }
+      name: "forest", baseTheme: "legato", palette: { ...palette, primary: "#aabbcc" }
     });
-    const valid = { schemaVersion: 1, name: "forest", baseTheme: "gavia", palette: createThemePalette("gavia") };
+    const valid = { schemaVersion: 1, name: "forest", baseTheme: "legato", palette: createThemePalette("legato") };
     expect(parseThemeDraft({ ...valid, overrides: { "--wl-bg": "red" }, surprise: "ignored" })).toEqual({
       name: valid.name, baseTheme: valid.baseTheme, palette: valid.palette
     });

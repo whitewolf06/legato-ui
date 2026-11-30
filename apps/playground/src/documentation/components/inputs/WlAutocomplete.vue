@@ -28,6 +28,12 @@ function reset() {
   singleSuggestions.value = [...people];
   multipleSuggestions.value = [...people];
 }
+const largeOptions = computed(() => Array.from({ length: 5000 }, (_, index) =>
+  [t("documentation.strings.virtualRecord"), index + 1].join(" ")
+));
+const virtualQuery = ref("");
+const results = computed(() => largeOptions.value.filter((option) => option.toLocaleLowerCase().includes(virtualQuery.value.toLocaleLowerCase())));
+
 </script>
 
 <template>
@@ -116,6 +122,17 @@ function reset() {
       <p class="wl-text-small" role="status">{{ t("examples.owner_0636") }} {{
         label(person) || t("examples.not_selected_0637")
       }}{{ t("examples.members_0638") }} {{ selectedNames || t("examples.none_selected_0368") }}.</p>
+    </section>
+    <section class="wl-stack" data-space="md">
+      <h3 class="wl-text-subheading">{{ t("documentation.strings.virtualOptionsTitle") }}</h3>
+      <WlAutocomplete
+        :aria-label="t('documentation.strings.virtualOptionsTitle')"
+        :suggestions="results"
+        virtual
+        dropdown
+        @complete="virtualQuery = $event.query"
+      />
+      <p class="wl-text-small wl-text-muted">{{ t("documentation.strings.virtualOptionsA11y") }}</p>
     </section>
   </div>
 </template>

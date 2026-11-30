@@ -79,10 +79,12 @@ export async function prerenderPages(workspace) {
   const evidence = [];
   try {
     let ready = false;
-    for (let attempt = 0; attempt < 100; attempt++) {
+    const deadline = Date.now() + 60_000;
+    while (Date.now() < deadline) {
       if (server.exitCode !== null) throw new Error(`Preview did not start: ${output}`);
       try {
-        ready = prerenderServerReady(output, origin) && (await fetch(origin + manifest.base)).ok;
+        ready = prerenderServerReady(output, origin)
+          && (await fetch(origin + manifest.base, { signal: AbortSignal.timeout(1_000) })).ok;
       } catch { /* Wait only for this owned server. */ }
       if (ready) break;
       await new Promise((done) => setTimeout(done, 100));

@@ -1,0 +1,95 @@
+@layer wl.components {
+
+  /* ---------- Autocomplete ---------- */
+  .wl-autocomplete {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: var(--wl-autocomplete-max-width);
+    border-radius: var(--wl-input-radius);
+  }
+  .wl-autocomplete:where(:has(.wl-input:focus, .wl-autocomplete__inner-input:focus)) {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: 2px;
+  }
+  .wl-autocomplete:where(.is-invalid):where(:has(.wl-input:focus, .wl-autocomplete__inner-input:focus)) {
+    outline-color: var(--wl-focus-invalid-color);
+  }
+  .wl-autocomplete__dropdown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    flex: none;
+    height: auto;
+    line-height: 0;
+    margin-left: -1px;
+    padding: 0 var(--wl-space-md);
+    border-radius: 0 var(--wl-input-radius) var(--wl-input-radius) 0;
+    color: var(--wl-text-3);
+  }
+  .wl-autocomplete__dropdown-icon {
+    display: block;
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .wl-autocomplete:where(:has(> .wl-autocomplete__dropdown, > .wl-autocomplete__clear)) > :where(.wl-input, .wl-autocomplete__multiple) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .wl-autocomplete:where(:has(> .wl-autocomplete__clear)) > :where(.wl-input) {
+    border-inline-end: 0;
+  }
+  .wl-autocomplete__multiple {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--wl-space-xs);
+    flex: 1;
+    min-width: 0;
+    min-height: var(--wl-input-height);
+    margin: 0;
+    padding: calc(3 * var(--wl-space-unit)) calc(10 * var(--wl-space-unit));
+    border: 1px solid var(--wl-border);
+    border-radius: var(--wl-input-radius);
+    background: var(--wl-bg);
+    font-size: var(--wl-input-font-size);
+    color: var(--wl-text);
+    cursor: text;
+    list-style: none;
+    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+  }
+  .wl-autocomplete__multiple:hover {
+    border-color: var(--wl-border-2);
+  }
+  .wl-autocomplete__multiple:focus-within {
+    border-color: var(--wl-accent);
+  }
+  .wl-autocomplete.is-invalid .wl-autocomplete__multiple {
+    border-color: var(--wl-danger);
+  }
+  .wl-autocomplete.is-disabled .wl-autocomplete__multiple {
+    background: light-dark(var(--wl-gray-100), var(--wl-gray-800));
+    color: var(--wl-text-3);
+    cursor: not-allowed;
+  }
+  .wl-autocomplete__inner-input {
+    flex: 1;
+    min-width: 80px;
+    padding: var(--wl-space-2xs) 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+  .wl-autocomplete__inner-input::placeholder {
+    color: var(--wl-text-3);
+  }
+  .wl-autocomplete-overlay {
+    margin-top: var(--wl-space-xs);
+    min-width: 200px;
+  }
+}

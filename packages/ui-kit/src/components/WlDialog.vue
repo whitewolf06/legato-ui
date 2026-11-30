@@ -5,7 +5,7 @@
  * @slot default - Dialog body.
  * @slot footer - Footer (buttons).
  */
-import { computed, ref, useAttrs } from "vue";
+import { computed, onMounted, ref, useAttrs } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlOverlayInitialFocus, WlOverlaySize } from "../overlay-types";
 import type { WlPt } from "../pt-types";
@@ -13,7 +13,7 @@ import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
 import { useOverlayLifecycle } from "../utils/overlayLifecycle";
 import { overlayWidth, resolveOverlayInitialFocus, useOverlayFullscreen } from "../utils/overlayProps";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 
@@ -92,7 +92,13 @@ defineSlots<{
 const locale = useWlLocale();
 
 const dialog = ref<HTMLElement | null>(null);
-const titleId = `wl-dialog-title-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const titleId = `wl-dialog-title-${hydrationId}`;
+// Hydrate the surface in its source branch before moving it to the shared target.
+const teleportReady = ref(false);
+onMounted(() => {
+  teleportReady.value = true;
+});
 const attrs = useAttrs();
 const section = useWlPt("dialog", computed(() => props.pt));
 const motion = useWlMotion(computed(() => props.motion));
@@ -113,7 +119,8 @@ function onMask(event: MouseEvent): void {
 </script>
 
 <template>
-  <Teleport to="body">
+  <span hidden :data-wl-uid="hydrationId"></span>
+  <Teleport to="body" :disabled="!teleportReady">
     <Transition
       name="wl-dialog-motion"
       :css="motion"

@@ -4,7 +4,7 @@ import type * as DocumentationSearchModule from "./documentation/search";
 import { createPlaygroundLocaleUrl, ensurePlaygroundMessages, parsePlaygroundLocale, playgroundLocale, type PlaygroundLocale, preparePlaygroundPage, setPlaygroundLocale, usePlaygroundI18n } from "./i18n";
 import { updatePlaygroundSeo } from "./seo";
 const { t, locale } = usePlaygroundI18n();
-import type { WlCommandPaletteGroup, WlCommandPaletteItem, WlThemeName } from "legato-ui";
+import type { WlCommandPaletteGroup, WlCommandPaletteItem } from "legato-ui";
 import { WlButton } from "legato-ui";
 import { useWlTheme } from "legato-ui/composables";
 import { computed, defineAsyncComponent, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from "vue";
@@ -21,7 +21,7 @@ import SiteHeader from "./site/SiteHeader.vue";
 import { hostedSite } from "./site/target";
 import { appliedTheme, applyThemeToRoot, clearAppliedTheme, setAppliedTheme, type ThemeApplication } from "./theme-builder/application";
 import { createPlaygroundThemeTransition } from "./theme-transition";
-import { createPlaygroundThemeUrl, getPlaygroundThemeToggleTarget, initialPlaygroundLightTheme, isPlaygroundTheme, isPlaygroundThemePreference, parsePlaygroundThemePreference, playgroundDefaultTheme, playgroundThemeOptions, playgroundThemePair, playgroundThemePreference, type PlaygroundThemePreference, rememberPlaygroundLightTheme, resolvePlaygroundTheme } from "./themes";
+import { createPlaygroundThemeUrl, getPlaygroundThemeToggleTarget, isPlaygroundTheme, isPlaygroundThemePreference, normalizePlaygroundThemePreference, parsePlaygroundThemePreference, playgroundDefaultTheme, type PlaygroundTheme, playgroundThemeOptions, playgroundThemePair, type PlaygroundThemePreference, playgroundThemePreference, resolvePlaygroundTheme } from "./themes";
 import { createPageAnchorRestorer, pageAnchorRestorerKey } from "./usePageAnchor";
 const WlCommandPalette = defineAsyncComponent(() => import("legato-ui").then((module) => module.WlCommandPalette));
 const WlToast = defineAsyncComponent(() => import("legato-ui").then((module) => module.WlToast));
@@ -110,16 +110,12 @@ async function readView(): Promise<void> {
     endPageLoad(revision);
   }
   activeRoute.value = routeFromLocation();
-  const explicitTheme = new URLSearchParams(window.location.search).get("theme");
-  themePreference.value = appliedTheme.value && !isPlaygroundThemePreference(explicitTheme)
-    ? appliedTheme.value.baseTheme
-    : parsePlaygroundThemePreference(window.location.search);
+  const explicitTheme = normalizePlaygroundThemePreference(new URLSearchParams(window.location.search).get("theme"));
+  themePreference.value = explicitTheme ?? appliedTheme.value?.baseTheme ?? parsePlaygroundThemePreference(window.location.search);
   if (appliedTheme.value && themePreference.value !== appliedTheme.value.baseTheme) clearAppliedTheme();
   const locationTheme = currentResolvedTheme();
-  lastLightTheme = themePreference.value === "system" ? playgroundDefaultTheme : rememberPlaygroundLightTheme(locationTheme, lastLightTheme);
   requestedTheme = locationTheme;
   requestedThemePreference = themePreference.value;
-  requestedLightTheme = lastLightTheme;
   theme.value = locationTheme;
   // Back/Forward can change an asynchronous page before restoring its anchor.
   if (!["home", "docs", "font", "system", "project"].includes(activeRoute.value.view)) return;
@@ -196,10 +192,10 @@ async function readInitialView(): Promise<void> {
   // A history traversal can change the URL while startup modules are loading.
   // Explicit visit preferences win over the refs captured before that traversal.
   const initialUrl = new URL(window.location.href);
-  const initialTheme = initialUrl.searchParams.get("theme");
+  const initialTheme = normalizePlaygroundThemePreference(initialUrl.searchParams.get("theme"));
   const preferenceUrl = createPlaygroundUrl(
     createPlaygroundLocaleUrl(
-      createPlaygroundThemeUrl(initialUrl, isPlaygroundThemePreference(initialTheme) ? initialTheme : themePreference.value),
+      createPlaygroundThemeUrl(initialUrl, initialTheme ?? themePreference.value),
       parsePlaygroundLocale(initialUrl.search, initialUrl.pathname)
     ),
     route
@@ -417,24 +413,21 @@ const themeController = useWlTheme({
   preference: "system",
   target: () => null
 });
-const theme = ref<WlThemeName>(resolvePlaygroundTheme(themePreference.value));
+const theme = ref(resolvePlaygroundTheme(themePreference.value));
 provide(playgroundNavigationKey, { navigate, theme, themePreference });
 const themeOptions = computed(() => [{ value: "system", label: t("shell.theme.system") }, ...playgroundThemeOptions]);
-let lastLightTheme = initialPlaygroundLightTheme(themePreference.value);
 let requestedTheme = theme.value;
 let requestedThemePreference = themePreference.value;
-let requestedLightTheme = lastLightTheme;
 
 function cancelPendingThemeChange(): void {
   themeTransition.cancel();
   requestedTheme = theme.value;
   requestedThemePreference = themePreference.value;
-  requestedLightTheme = lastLightTheme;
 }
 function toggleThemeVariant(): void {
-  chooseTheme(getPlaygroundThemeToggleTarget(requestedTheme, requestedLightTheme));
+  chooseTheme(getPlaygroundThemeToggleTarget(requestedTheme));
 }
-function currentResolvedTheme(): WlThemeName {
+function currentResolvedTheme(): PlaygroundTheme {
   const value = themeController.theme.value;
   return isPlaygroundTheme(value) ? value : playgroundDefaultTheme;
 }
@@ -449,10 +442,6 @@ function updateThemeUrl(value: PlaygroundThemePreference): void {
   const url = createPlaygroundThemeUrl(new URL(window.location.href), value);
   if (url.href !== window.location.href) void writeLocation(url, true);
 }
-function saveThemeSelection(value: PlaygroundThemePreference): void {
-  if (value === "graphite") savePlaygroundPreference("lightTheme", lastLightTheme);
-  savePlaygroundPreference("theme", value);
-}
 function chooseTheme(value: unknown): void {
   if (!isPlaygroundThemePreference(value)) return;
   const resolvedTheme = resolvePlaygroundTheme(value, themeController.resolved.value === "dark");
@@ -460,23 +449,20 @@ function chooseTheme(value: unknown): void {
     // Do not write a pending theme into the URL before its guarded DOM update.
     if (theme.value === resolvedTheme && themePreference.value === value) {
       updateThemeUrl(value);
-      saveThemeSelection(value);
+      savePlaygroundPreference("theme", value);
     }
     return;
   }
-  requestedLightTheme = value === "system" ? playgroundDefaultTheme : rememberPlaygroundLightTheme(resolvedTheme, requestedLightTheme);
   requestedTheme = resolvedTheme;
   requestedThemePreference = value;
-  const nextLightTheme = requestedLightTheme;
   themeTransition.run(async () => {
     clearAppliedTheme();
-    lastLightTheme = nextLightTheme;
     themePreference.value = value;
     // Re-read the OS preference if it changed while the snapshot was captured.
     theme.value = currentResolvedTheme();
     requestedTheme = theme.value;
     updateThemeUrl(value);
-    saveThemeSelection(value);
+    savePlaygroundPreference("theme", value);
     // Native capture must see Vue's updated hero layers, icon and header selector.
     await nextTick();
   });
@@ -484,15 +470,13 @@ function chooseTheme(value: unknown): void {
 function applyDraftTheme(draft: ThemeApplication): void {
   const previous = themePreference.value;
   themeTransition.run(async () => {
-    lastLightTheme = rememberPlaygroundLightTheme(draft.baseTheme, lastLightTheme);
-    requestedLightTheme = lastLightTheme;
     setAppliedTheme(draft, previous);
     themePreference.value = draft.baseTheme;
     theme.value = draft.baseTheme;
     requestedTheme = draft.baseTheme;
     requestedThemePreference = draft.baseTheme;
     updateThemeUrl(draft.baseTheme);
-    saveThemeSelection(draft.baseTheme);
+    savePlaygroundPreference("theme", draft.baseTheme);
     await nextTick();
   });
 }
@@ -511,7 +495,7 @@ watch([theme, appliedTheme], ([value]) => {
       v-if="hostedSite"
       :route="activeRoute"
       :language="locale"
-      :dark="['legato-dark', 'gavia-dark', 'graphite'].includes(theme)"
+      :dark="theme === 'legato-dark' || theme === 'graphite'"
       @navigate="navigate"
       @toggle-theme="toggleThemeVariant"
     />

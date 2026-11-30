@@ -1,8 +1,11 @@
 import { wlManifest } from "legato-ui";
 // @vitest-environment node
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { createSSRApp } from "vue";
+import { renderToString } from "vue/server-renderer";
+import packageMetadata from "../../../packages/ui-kit/package.json";
 import { documentationRoutes, gaviaSeoAssets } from "../build/seo-assets";
-import { stackBlitzFields } from "../src/design-system/stackblitz";
+import { stackBlitzFields, stackBlitzRequiredVersion } from "../src/design-system/stackblitz";
 import { documentationGuide, documentationGuideHeadingId, documentationGuideSections } from "../src/documentation/guides";
 import { loadDocumentationSearch, searchDocumentation } from "../src/documentation/search";
 
@@ -45,6 +48,42 @@ it("builds an editable public consumer from the exact copied SFC", () => {
   expect(legacy["project[files][src/main.ts]"]).toContain('import "legato-ui/themes/gavia.css"');
   const feedback = stackBlitzFields("const toast = useWlToast(); const confirm = useWlConfirm();", "1.3.0");
   expect(feedback["project[files][src/main.ts]"]).toContain("h(App), h(WlToast), h(WlConfirmDialog)");
+});
+
+it("requires the version that exports the imported example components", () => {
+  const prepared = 'import { WlButton,\n WlTreeSelect as Tree, type WlTreeNode } from "legato-ui";';
+  expect(stackBlitzRequiredVersion(prepared, "1.3.0")).toBe("1.4.0");
+  expect(stackBlitzRequiredVersion(prepared, "1.4.0")).toBeUndefined();
+  expect(stackBlitzRequiredVersion(prepared, "1.10.0")).toBeUndefined();
+  expect(stackBlitzRequiredVersion('import { WlButton, WlTooltip } from "legato-ui";', "1.3.0")).toBeUndefined();
+});
+
+it.each([
+  { description: "the tracked version by default", override: undefined, expected: "1.3.0" },
+  { description: "the tracked version for a mismatched override", override: "0.0.0", expected: "1.3.0" },
+  { description: "the confirmed portable version", override: packageMetadata.version, expected: packageMetadata.version }
+])("uses $description for the Playground and its StackBlitz exports", async ({ override, expected }) => {
+  const source = 'import { WlTreeSelect } from "legato-ui";';
+  vi.stubEnv("VITE_LEGATO_RELEASE_PUBLISHED_VERSION", override);
+  vi.doMock("../src/project/published-package.json", () => ({ default: { name: "legato-ui", version: "1.3.0" } }));
+  vi.doMock("../../../CHANGELOG.md?raw", () => ({ default: `## ${packageMetadata.version} — prepared` }));
+  vi.resetModules();
+  try {
+    const { gaviaProjectInfo } = await import("../src/project/project-info");
+    expect(gaviaProjectInfo.publishedVersion).toBe(expected);
+    const fields = stackBlitzFields(source, gaviaProjectInfo.publishedVersion, gaviaProjectInfo.publishedName);
+    expect(JSON.parse(fields["project[files][package.json]"]!).dependencies["legato-ui"]).toBe(expected);
+
+    const { default: ProjectInfo } = await import("../src/ProjectInfo.vue");
+    const { playgroundI18n } = await import("../src/i18n");
+    const changelog = await renderToString(createSSRApp(ProjectInfo).use(playgroundI18n));
+    expect(changelog.includes(playgroundI18n.global.t("shell.ProjectInfo.preparedStatus"))).toBe(expected !== packageMetadata.version);
+  } finally {
+    vi.doUnmock("../../../CHANGELOG.md?raw");
+    vi.doUnmock("../src/project/published-package.json");
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  }
 });
 
 it("emits canonical multilingual sitemap, prerender input and complete machine-readable API prose", () => {

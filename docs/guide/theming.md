@@ -9,13 +9,21 @@ for the dark version. Both use the same font stylesheet. To follow the system
 in an application, import both theme files and pass
 `{ themes: { light: "legato", dark: "legato-dark" } }` to `useWlTheme`.
 
-Gavia is a light theme with a lake blue-gray primary action,
-blue-gray selected states and warm decorative shades.
-Gavia Dark uses cool-gray surfaces with a slight blue undertone
-and a turquoise accent. Both use Gavia Sans.
-Classic, Classic Dark and Newspaper are also available.
-Classic / Classic Dark identifiers are `white` / `graphite`.
+Classic (`white`) and Classic Dark (`graphite`) are also available in the
+Playground. All four active themes use the same components.
+
+Gavia (`gavia`), Gavia Dark (`gavia-dark`) and Newspaper (`newspaper`) are
+deprecated as of 1.4.0. Existing CSS imports, theme identifiers and generator
+configurations remain supported in 1.x. The default light and dark pair in
+`useWlTheme()` and its initialization script remains Gavia and Gavia Dark.
 [Names and catalog compatibility](../migration.md#migration-themes).
+
+## Selective CSS imports
+
+For a small application entry, load `legato-ui/styles/tokens.css`, a built-in or
+generated theme, and the CSS entries for the components you use. Each component
+entry includes its shared component rules. The same theme variables and cascade
+layers apply to both selective imports and `styles/base.css`.
 
 ## Customize a theme
 
@@ -26,25 +34,25 @@ path; it does not require a theme generator, build plugin or global configuratio
 
 ### 1. Load a base theme and the brand layer
 
-Import the files once in your application entry point. The reset is optional;
-Gavia's font file is needed for Gavia Sans.
+Import the files once in your application entry point. The reset is optional.
+The Legato font stylesheet loads Legato Sans.
 
 ```ts
 import 'legato-ui/styles/reset.css';
 import 'legato-ui/styles/base.css';
-import 'legato-ui/styles/fonts/gavia.css';
-import 'legato-ui/themes/gavia.css';
+import 'legato-ui/styles/fonts/legato.css';
+import 'legato-ui/themes/legato.css';
 import './theme.css';
 ```
 
 Select both the base and the brand on the **same element**:
 
 ```html
-<html lang="en" data-wl-theme="gavia" data-wl-brand="my-brand">
+<html lang="en" data-wl-theme="legato" data-wl-brand="my-brand">
 ```
 
 The starter's [`theme.css`](../../examples/custom-theme/src/theme.css) declares
-the palette under `[data-wl-theme="gavia"][data-wl-brand="my-brand"]` in
+the palette under `[data-wl-theme="legato"][data-wl-brand="my-brand"]` in
 `@layer wl.tokens`. Import it after the shipped theme. Components keep their
 public classes, tokens and behavior.
 The starter generates this file from `theme.config.json`; edit the config and
@@ -52,8 +60,8 @@ regenerate, or keep a separate hand-authored brand stylesheet.
 
 ### 2. Recolor the complete interaction palette
 
-The starter changes these existing foundation roles. Their semantic and
-component aliases are already declared by the complete Gavia theme.
+The starter changes these foundation roles and binds the four primary-action
+roles to their own palette values. It uses the shared component aliases.
 
 | Roles in the starter | Purpose |
 | --- | --- |
@@ -64,14 +72,13 @@ component aliases are already declared by the complete Gavia theme.
 | `--wl-palette-on-accent` | Marks/text on compact accent fills |
 | `--wl-palette-action-primary-bg`, `--wl-palette-action-primary-hover`, `--wl-palette-action-primary-active`, `--wl-palette-action-primary-text` | Primary button background, hover, press and text |
 
-Primary actions have their own palette roles in Gavia and Gavia Dark. Changing
-only `--wl-accent` leaves those action colors unchanged. Set the full action
-family and check its text contrast in all three states. Keep links, selection
-and focus readable on the surfaces where the application uses them. Status
-colors such as success, warning and danger can retain the base theme's meaning.
+Set the full action family to give primary actions distinct normal, hover and
+pressed colors. Check its text contrast in all three states. Keep links,
+selection and focus readable on the surfaces where the application uses them.
+Status colors such as success, warning and danger can retain the base values.
 
-This example is a light Gavia palette. A dark brand needs its own values and
-contrast checks; reusing the light values for Gavia Dark is not a dark theme.
+This example uses a light Legato palette. A dark brand needs its own values
+and contrast checks.
 
 ### 3. Keep aliases in the correct scope
 
@@ -81,10 +88,10 @@ descendants inherit that computed value. Therefore put the base theme and its
 brand on the same element, including for a locally branded section:
 
 ```html
-<section data-wl-theme="gavia" data-wl-brand="my-brand">
+<section data-wl-theme="legato" data-wl-brand="my-brand">
   <!-- Branded components -->
-  <section data-wl-theme="gavia">
-    <!-- Ordinary Gavia; the complete base theme restores its aliases -->
+  <section data-wl-theme="legato">
+    <!-- The complete Legato theme restores its aliases -->
   </section>
 </section>
 ```
@@ -150,7 +157,7 @@ import { createWlTheme } from 'legato-ui/theme';
 const result = createWlTheme({
   schemaVersion: 2,
   name: 'my-brand',
-  baseTheme: 'gavia',
+  baseTheme: 'legato',
   palette: { primary: '#245bd1' },
   overrides: { '--wl-card-padding-inline': '1.25rem' },
   mode: 'delta'
@@ -170,7 +177,7 @@ References use `var(--wl-token)` without a CSS fallback.
 | Mode | CSS selector | Application setup |
 | --- | --- | --- |
 | `full` (default) | `[data-wl-theme="my-brand"]` | Select the new name; the CSS contains a complete base snapshot |
-| `delta` | `[data-wl-theme="gavia"][data-wl-brand="my-brand"]` | Import the complete base theme and keep both attributes on the same element |
+| `delta` | `[data-wl-theme="legato"][data-wl-brand="my-brand"]` | Import the complete base theme and keep both attributes on the same element |
 
 Both modes retain a reduced-motion block. Delta follows the local-theme and
 Teleport rules above. Full CSS freezes the token snapshot at generation time;

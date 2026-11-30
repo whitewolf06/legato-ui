@@ -1,0 +1,19 @@
+@layer wl.components {
+  .wl-link { text-underline-offset: 0.15em; }
+  .wl-link:where(:not(.wl-btn, .wl-iconbtn)) { color: var(--wl-link-ink, var(--wl-text-accent)); }
+  .wl-link:where([data-tone="neutral"]) { --wl-link-ink: var(--wl-text-2); }
+  .wl-link:where([data-tone="info"]) { --wl-link-ink: var(--wl-info-text); }
+  .wl-link:where([data-tone="success"]) { --wl-link-ink: var(--wl-ok-text); }
+  .wl-link:where([data-tone="warning"]) { --wl-link-ink: var(--wl-warn-text); }
+  .wl-link:where([data-tone="danger"]) { --wl-link-ink: var(--wl-text-danger); }
+  .wl-link:where([aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+  .wl-toast:where([data-position="top-left"]) { top: 24px; bottom: auto; left: 24px; right: auto; transform: none; }
+  .wl-toast:where([data-position="top-center"]) { top: 24px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); }
+  .wl-toast:where([data-position="top-right"]) { top: 24px; bottom: auto; left: auto; right: 24px; transform: none; }
+  .wl-toast:where([data-position="bottom-left"]) { top: auto; bottom: 24px; left: 24px; right: auto; transform: none; }
+  .wl-toast:where([data-position="bottom-center"]) { top: auto; bottom: 26px; left: 50%; right: auto; transform: translateX(-50%); }
+  .wl-toast:where([data-position="bottom-right"]) { top: auto; bottom: 24px; left: auto; right: 24px; transform: none; }
+  .wl-toast__action { margin-inline-start: auto; align-self: center; }
+}

@@ -48,10 +48,28 @@
     "vue34/button": 27840,
     "vue34/select": 43873,
     "vue34/form": 52995,
-    "vue34/all": 152704,
+    "vue34/all": 170903,
     "vue35/button": 30374,
     "vue35/select": 47531,
     "vue35/form": 56424,
-    "vue35/all": 156167
+    "vue35/all": 174311
+  },
+  "fullCatalogReview": {
+    "version": "1.4.0",
+    "reason": "The full import includes twelve new components and their shared behavior.",
+    "measuredAt": "2026-11-29T14:43:24.561Z",
+    "librarySha256": "495a0b2d34beb6608ebf0c4f7c8f622e7172c9f0da958066c43a825d6a58a087",
+    "measurements": [
+      {
+        "name": "vue34/all",
+        "bytes": 689553,
+        "gzip": 162764
+      },
+      {
+        "name": "vue35/all",
+        "bytes": 698661,
+        "gzip": 166010
+      }
+    ]
   }
 }

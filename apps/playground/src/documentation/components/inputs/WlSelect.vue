@@ -2,9 +2,12 @@
 import { usePlaygroundI18n } from "../../../i18n";
 const { t } = usePlaygroundI18n();
 import { WlButton, WlField, WlSelect } from "legato-ui";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 const area = ref<string | null>("team");
 const options = [{ id: "personal", label: t("examples.personal_space_0819") }, { id: "team", label: t("examples.team_0086") }, { id: "public", label: t("examples.public_materials_0820") }];
+const largeOptions = computed(() => Array.from({ length: 5000 }, (_, index) =>
+  [t("documentation.strings.virtualRecord"), index + 1].join(" ")
+));
 </script>
 
 <template>
@@ -72,6 +75,17 @@ const options = [{ id: "personal", label: t("examples.personal_space_0819") }, {
       </div>
       <WlButton size="sm" @click="area = null">{{ t("examples.clear_selection_0829") }}</WlButton>
       <p class="wl-text-small" role="status">{{ t("examples.model_value_0683") }} {{ area ?? 'null' }}.</p>
+    </section>
+    <section class="wl-stack" data-space="md">
+      <h3 class="wl-text-subheading">{{ t("documentation.strings.virtualOptionsTitle") }}</h3>
+      <WlSelect
+        :aria-label="t('documentation.strings.virtualOptionsTitle')"
+        :options="largeOptions"
+        virtual
+        filter
+        clearable
+      />
+      <p class="wl-text-small wl-text-muted">{{ t("documentation.strings.virtualOptionsA11y") }}</p>
     </section>
   </div>
 </template>

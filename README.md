@@ -4,7 +4,7 @@
 
 # Legato UI
 
-A Vue 3 + TypeScript component library with seven themes and explicit CSS imports.
+A Vue 3 + TypeScript component library with four active themes and explicit CSS imports.
 
 [![Latest release](https://img.shields.io/github/v/release/whitewolf06/legato-ui)](https://github.com/whitewolf06/legato-ui/releases/latest)
 [![CI](https://github.com/whitewolf06/legato-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/whitewolf06/legato-ui/actions/workflows/ci.yml)
@@ -16,16 +16,16 @@ available as [gavia-ui@1.1.0](https://www.npmjs.com/package/gavia-ui/v/1.1.0).
 The [migration guide](docs/migration.md#migration-1-2) includes an alias for existing imports.
 When upgrading from 0.x, start with the [1.0 migration](docs/migration.md#migration-1-0).
 
-[![Real Legato UI fields, inputs, switch and button in Legato and Legato Dark](docs/brand/readme-preview.webp)](https://whitewolf06.github.io/legato-ui/)
+[![Real Legato UI fields, inputs, switch and button in Legato and Legato Dark](docs/brand/readme-preview.webp)](https://legato-ui.ru/)
 
-[Documentation](https://whitewolf06.github.io/legato-ui/docs/) ·
-[Playground](https://whitewolf06.github.io/legato-ui/) ·
-[Theme builder](https://whitewolf06.github.io/legato-ui/?view=theme-builder) ·
-[Русский](https://whitewolf06.github.io/legato-ui/ru/docs/)
+[Documentation](https://legato-ui.ru/docs/) ·
+[Component catalog](https://legato-ui.ru/docs/components/) ·
+[Theme builder](https://legato-ui.ru/theme-builder/) ·
+[Русский](https://legato-ui.ru/ru/docs/)
 
 - Vue is the only required peer; the library has no runtime dependencies.
 - Native Vue components, typed models, slots and application-owned routing/data.
-- Seven themes share CSS tokens and component code; reset and styles stay opt-in.
+- Four active themes share CSS tokens and component code. Three frozen themes remain in the package through 1.x.
 - App-scoped configuration, overlays, confirmation and notification services.
 - Working SFC examples and recipes use the same source as the copyable code.
 - Contract tests cover keyboard, SSR/hydration, types and installed-package consumers.
@@ -78,7 +78,7 @@ Legato uses `"Legato Sans Core", "Legato Sans", ...` for compact ordinary
 text and complete fallback for combining clusters. Firefox uses the complete face
 to preserve mark placement. Both original family names remain available.
 WOFF2 web fonts ship in npm; TTF desktop files are available through the
-[font download](https://whitewolf06.github.io/legato-ui/font/).
+[font download](https://legato-ui.ru/font/).
 Classic, Classic Dark and Newspaper retain their own typography.
 
 [Public TypeScript contracts and upgrading](docs/migration.md).
@@ -86,42 +86,38 @@ Measurement dates and scope are documented in [quality and compatibility](docs/m
 
 ## Themes
 
-### Primary themes
+### Active themes
 
 The Playground follows the system appearance with **Legato** and **Legato Dark**. The dark theme pairs ink-colored surfaces with pale indigo, rose and saffron.
-**Gavia** and **Gavia Dark** are light and dark themes with a lake-inspired palette,
-shared component dimensions and **Gavia Sans**.
+Classic and Classic Dark use a system sans-serif font.
 
 | Theme | Mode | `data-wl-theme` | Package CSS |
 | --- | --- | --- | --- |
 | **Legato** | Light | `legato` | `legato-ui/themes/legato.css` |
 | **Legato Dark** | Dark | `legato-dark` | `legato-ui/themes/legato-dark.css` |
-| **Gavia** | Light | `gavia` | `legato-ui/themes/gavia.css` |
-| **Gavia Dark** | Dark | `gavia-dark` | `legato-ui/themes/gavia-dark.css` |
+| **Classic** | Light, neutral | `white` | `legato-ui/themes/white.css` |
+| **Classic Dark** | Dark, neutral | `graphite` | `legato-ui/themes/graphite.css` |
 
-Gavia Dark was added in 0.10.0.
+### Legacy themes
 
-### Additional themes
-
-Classic and Classic Dark use a system sans-serif font.
-Newspaper also uses a system body font, with serif headings.
-All themes share the same components.
+Gavia, Gavia Dark and Newspaper are deprecated as of 1.4.0. Their CSS imports,
+identifiers and custom-theme configuration remain supported in 1.x.
 
 | Theme | Appearance | `data-wl-theme` | Package CSS |
 | --- | --- | --- | --- |
-| **Classic** | Light, neutral | `white` | `legato-ui/themes/white.css` |
-| **Classic Dark** | Dark, neutral | `graphite` | `legato-ui/themes/graphite.css` |
+| **Gavia** | Light, with Gavia Sans | `gavia` | `legato-ui/themes/gavia.css` |
+| **Gavia Dark** | Dark, with Gavia Sans | `gavia-dark` | `legato-ui/themes/gavia-dark.css` |
 | **Newspaper** | Light, with serif headings | `newspaper` | `legato-ui/themes/newspaper.css` |
 
 Import `legato-ui/styles/fonts/legato.css` for Legato Sans and the Gavia web aliases.
 Existing imports of `legato-ui/styles/fonts/gavia.css` still work.
 Without an explicit theme, the library uses Classic (`white`).
 [Theme names and compatibility](docs/migration.md#migration-themes).
-[Detailed setup, API and accessibility](https://whitewolf06.github.io/legato-ui/docs/).
+[Detailed setup, API and accessibility](https://legato-ui.ru/docs/).
 
 ## Documentation and contributing
 
-- [Component guides](https://whitewolf06.github.io/legato-ui/docs/) — examples, controls, API and keyboard states.
+- [Component guides](https://legato-ui.ru/docs/components/) — examples, controls, API and keyboard states.
 - [Design system](docs/reference/design-system.md) — tokens, typography, states and complete interface flows.
 - [CSS primitives](docs/reference/primitives.md) and [responsiveness](docs/reference/responsiveness.md) — layout and sizing rules.
 - [Theme setup](docs/guide/theming.md) and [Legato Sans](docs/guide/font-legato.md) — palette, setup, specimens and licenses.

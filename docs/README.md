@@ -1,9 +1,9 @@
 # Legato UI documentation
 
-Start with [Getting started](guide/getting-started.md) or the
-[1.2 upgrade guide](migration.md#migration-1-2). The last published Gavia UI version
-is [1.1.0](maintainers/releases.md).
-Live guides and copyable examples are in the [Playground](https://whitewolf06.github.io/legato-ui/docs/).
+Start with [Getting started](guide/getting-started.md). For the prepared 1.4.0
+candidate, see the [1.4 upgrade guide](migration-1.4.0.md). For applications
+still using Gavia UI 1.1.0, see the [package rename](migration.md#migration-1-2).
+Live guides and copyable examples are in the [Playground](https://legato-ui.ru/docs/).
 
 ## Use the library
 

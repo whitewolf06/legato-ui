@@ -5,13 +5,13 @@ import { renderPrimitiveCss, renderThemeCss, renderTokenCss, renderTokenModule, 
 const root = new URL("../", import.meta.url);
 const catalog = JSON.parse(readFileSync(new URL("tokens/source.json", root), "utf8"));
 const contrast = validateCatalog(catalog);
-const baseUrl = new URL("styles/base.css", root);
-const base = readFileSync(baseUrl, "utf8");
+const tokensUrl = new URL("styles/tokens.css", root);
+const tokens = readFileSync(tokensUrl, "utf8");
 const marker = /\/\* @wl-tokens:start[\s\S]*?\/\* @wl-tokens:end \*\//;
-if (!marker.test(base))
-  throw new Error("base.css is missing token generation markers");
+if (!marker.test(tokens))
+  throw new Error("tokens.css is missing token generation markers");
 const outputs = [
-  [baseUrl, base.replace(marker, renderTokenCss(catalog))],
+  [tokensUrl, tokens.replace(marker, renderTokenCss(catalog))],
   [new URL("styles/primitives.css", root), renderPrimitiveCss(catalog)],
   [new URL("src/design-system/tokens.generated.ts", root), renderTokenModule(catalog, contrast)],
   [new URL("tokens/catalog.generated.json", root), `${JSON.stringify({ ...catalog, contrastReport: contrast }, null, 2)}\n`],

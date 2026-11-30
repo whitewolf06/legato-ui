@@ -28,7 +28,7 @@ import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncemen
 import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
 import { useOverlayLifecycle } from "../utils/overlayLifecycle";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 import WlLink from "./WlLink.vue";
 defineOptions({ inheritAttrs: false });
@@ -166,7 +166,8 @@ const motion = useWlMotion(computed(() => props.motion));
 const inputRef = ref<HTMLInputElement | null>(null);
 const panelRef = ref<HTMLElement | null>(null);
 const activeIndex = ref(0);
-const listboxId = `wl-command-palette-list-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const listboxId = `wl-command-palette-list-${hydrationId}`;
 
 interface VisibleGroup {
   group: Group;
@@ -322,6 +323,7 @@ useWlResultsAnnouncement({
 </script>
 
 <template>
+  <span hidden :data-wl-uid="hydrationId"></span>
   <Teleport to="body">
     <Transition
       name="wl-command-motion"

@@ -1,3 +1,18 @@
+import { wlManifest } from "legato-ui";
+
+const componentVersions = new Map<string, string>(wlManifest.map(({ name, introducedIn }) => [name, introducedIn]));
+const versionOrder = new Intl.Collator("en", { numeric: true });
+
+/** The published package must expose every named component imported by the example. */
+export function stackBlitzRequiredVersion(source: string, publishedVersion: string): string | undefined {
+  const imports = [...source.matchAll(/\bimport\s*\{([^}]+)\}\s*from\s*["']legato-ui["']/g)];
+  const versions = imports.flatMap((match) => match[1]!.split(",")
+    .map((entry) => componentVersions.get(entry.trim().split(/\s+/, 1)[0]!)));
+  return versions.filter((version): version is string => version !== undefined
+    && versionOrder.compare(version.split("-", 1)[0]!, publishedVersion) > 0)
+    .sort((first, second) => versionOrder.compare(second, first))[0];
+}
+
 /** Build only text files; the browser submits them after the user's explicit click. */
 export function stackBlitzFields(source: string, version: string, packageName = "legato-ui"): Record<string, string> {
   const theme = packageName === "gavia-ui" ? "gavia" : "legato";

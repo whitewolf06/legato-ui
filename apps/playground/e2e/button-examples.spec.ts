@@ -1,11 +1,10 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath, URL as NodeURL } from "node:url";
-import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system/tokens.generated";
 import { wlManifest } from "../../../packages/ui-kit/src/manifest";
 import { consumerSource } from "../../../scripts/example-source.mjs";
 import { russianPlaygroundUrl } from "./playground-url";
-import { chooseDropdownOption, chooseShowcaseTheme, copyCodePanel } from "./select-helpers";
+import { activeShowcaseThemes, chooseDropdownOption, chooseShowcaseTheme, copyCodePanel } from "./select-helpers";
 
 const russianExamples = JSON.parse(readFileSync(new URL("../src/i18n/messages/examples.ru.json", import.meta.url), "utf8")) as Record<string, string>;
 
@@ -191,10 +190,10 @@ test("button states, slot layouts and native form actions remain interactive and
   await expect(formPreview.getByRole("status")).toHaveText("Форма очищена. Отправок: 1. Проверок черновика: 1.");
 });
 
-test("all button comparisons fit 320px and inherit each shipped theme", async ({ page, baseURL }) => {
+test("all button comparisons fit 320px and inherit each active theme", async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 320, height: 760 });
   await openDocumentation(page, baseURL);
-  for (const theme of wlDesignThemes.map((theme) => theme.label)) {
+  for (const theme of activeShowcaseThemes.map((theme) => theme.label)) {
     await chooseShowcaseTheme(page, theme);
     await expect.poll(() => page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth

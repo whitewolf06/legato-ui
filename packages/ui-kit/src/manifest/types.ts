@@ -74,6 +74,18 @@ export type WlComponentManifestDefinition = Omit<WlComponentManifest, "introduce
  * entry; source versioning and publication evidence remain separate.
  */
 export const WL_COMPONENT_INTRODUCED_IN: Readonly<Record<string, string>> = {
+  WlDataTable: "1.4.0",
+  WlVirtualList: "1.4.0",
+  WlDescriptions: "1.4.0",
+  WlCopyButton: "1.4.0",
+  WlAvatarGroup: "1.4.0",
+  WlFieldGroup: "1.4.0",
+  WlTimeline: "1.4.0",
+  WlInputOtp: "1.4.0",
+  WlStepper: "1.4.0",
+  WlNavigationMenu: "1.4.0",
+  WlTree: "1.4.0",
+  WlTreeSelect: "1.4.0",
   WlContextMenu: "1.0.0-rc.1",
   WlTooltip: "1.0.0-rc.1",
   WlTagsInput: "1.0.0-rc.1",

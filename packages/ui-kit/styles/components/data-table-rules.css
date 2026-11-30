@@ -1,0 +1,44 @@
+@layer wl.components {
+  .wl-data-table__toolbar,
+  .wl-data-table__selection-bar { padding-block: var(--wl-space-sm); }
+  .wl-data-table__selection-bar { background: var(--wl-bg-soft); }
+  .wl-data-table__viewport { overflow: auto; overflow-anchor: none; }
+  .wl-data-table__table:where([data-fixed]) { table-layout: fixed; }
+  .wl-data-table__table:where([data-virtual]) { border-collapse: separate; border-spacing: 0; }
+  .wl-data-table__th:where(:has(.wl-data-table__resize)) { padding-inline-end: calc(var(--wl-table-cell-pad-x) + 0.375rem); }
+  .wl-data-table__th:where(:has(.wl-data-table__resize):not([data-sticky])) { position: relative; }
+  .wl-data-table__resize {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 0.625rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--wl-focus-color);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .wl-data-table__resize:where(:hover, :focus-visible, :active) { background: var(--wl-border); }
+  .wl-data-table__spacer { border: 0; padding: 0; }
+  :where(.wl-data-table__table[data-virtual]) .wl-table__td {
+    box-sizing: border-box;
+    height: var(--wl-data-row-height);
+    padding-block: 0;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px var(--wl-bg-soft);
+  }
+  :where(.wl-data-table__table[data-virtual]) .wl-data-table__detail { padding-inline: 0; }
+  :where(.wl-data-table__table[data-virtual]) .wl-data-table__cell-content {
+    max-height: var(--wl-data-row-height);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.wl-data-table__table[data-virtual]) .wl-data-table__expansion-content {
+    box-sizing: border-box;
+    height: var(--wl-data-row-height);
+    overflow: auto;
+    padding: var(--wl-space-sm) var(--wl-table-cell-pad-x);
+  }
+}

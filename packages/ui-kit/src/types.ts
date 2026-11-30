@@ -99,3 +99,5 @@ export type { WlAccordionItem, WlAccordionSlots, WlCommandPaletteExpose, WlComma
 export type { WlDatePickerLocale } from "./locale-types";
 
 export type { WlTableClass, WlTableHeaderSlotProps, WlTableRowClass, WlTableRowKey, WlTableSelectionMode, WlTableSort, WlTableSortDirection, WlTableSortFn } from "./table-types";
+export type { WlDataTableColumn, WlDataTableHeaderSlotProps, WlDataTableSlots, WlDataTableSort, WlDataTableSortFn, WlTableExpansionSlotProps, WlTableRowClick, WlTableStickySide } from "./table-types";
+export type { WlVirtualOptions } from "./selection-types";

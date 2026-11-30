@@ -2,9 +2,12 @@
 import { usePlaygroundI18n } from "../../../i18n";
 const { t } = usePlaygroundI18n();
 import { WlButton, WlField, WlMultiSelect } from "legato-ui";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 const selected = ref<string[]>(["design", "code"]);
 const options = [{ id: "design", label: t("examples.design_0079") }, { id: "code", label: t("examples.development_0080") }, { id: "docs", label: t("examples.documentation_0340") }, { id: "qa", label: t("examples.checks_0757") }];
+const largeOptions = computed(() => Array.from({ length: 5000 }, (_, index) =>
+  [t("documentation.strings.virtualRecord"), index + 1].join(" ")
+));
 </script>
 
 <template>
@@ -95,6 +98,18 @@ const options = [{ id: "design", label: t("examples.design_0079") }, { id: "code
       <p class="wl-text-small" role="status">{{ t("examples.selected_0022") }} {{
         selected.length
       }}{{ t("examples.values_0771") }} {{ selected.join(', ') || t("examples.none_0306") }}.</p>
+    </section>
+    <section class="wl-stack" data-space="md">
+      <h3 class="wl-text-subheading">{{ t("documentation.strings.virtualOptionsTitle") }}</h3>
+      <WlMultiSelect
+        :aria-label="t('documentation.strings.virtualOptionsTitle')"
+        :options="largeOptions"
+        virtual
+        filter
+        display="chip"
+        :max-selected-labels="3"
+      />
+      <p class="wl-text-small wl-text-muted">{{ t("documentation.strings.virtualOptionsA11y") }}</p>
     </section>
   </div>
 </template>

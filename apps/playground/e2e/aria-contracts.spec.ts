@@ -22,7 +22,7 @@ test("Tab enters the selected tab after the tabs change order", { tag: "@cross-b
 // the separately authorized production browser matrix before release.
 test("list and tab accessibility trees retain names and selection", { tag: "@cross-browser" }, async ({ page, baseURL }) => {
   const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
-  url.search = new URLSearchParams({ view: "docs", component: "WlSelect", lang: "en", theme: "gavia" }).toString();
+  url.search = new URLSearchParams({ view: "docs", component: "WlSelect", lang: "en", theme: "legato" }).toString();
   await page.goto(url.href);
   const preview = page.getByTestId("ds-example-preview").first();
   const control = preview.getByRole("combobox", { name: "Scope", exact: true });

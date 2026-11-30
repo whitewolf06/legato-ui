@@ -1,0 +1,75 @@
+@layer wl.components {
+
+  /* ---------- Steps ---------- */
+  .wl-steps {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .wl-steps__item {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+  }
+  .wl-steps:where([data-orientation="horizontal"]) :where(.wl-steps__item) {
+    min-inline-size: min-content;
+    flex-basis: max-content;
+  }
+  .wl-steps__item--first {
+    flex: 0 1 auto;
+  }
+  .wl-steps__step {
+    display: flex;
+    align-items: center;
+    gap: var(--wl-space-sm);
+    font-size: var(--wl-component-control-font-size, 12.5px);
+    color: var(--wl-text-3);
+    min-inline-size: 0;
+    flex: 0 1 auto;
+  }
+  .wl-steps__label,
+  .wl-steps__description {
+    overflow-wrap: break-word;
+  }
+  .wl-steps__num {
+    width: var(--wl-step-num);
+    min-width: 2ch;
+    height: var(--wl-step-num);
+    min-height: 1lh;
+    border-radius: 50%;
+    border: 1.5px solid var(--wl-border-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--wl-component-small-font-size, 11.5px);
+    font-weight: 600;
+    background: var(--wl-bg);
+    flex: none;
+  }
+  .wl-steps__step.is-done {
+    color: var(--wl-text);
+  }
+  .wl-steps__step.is-done .wl-steps__num {
+    background: var(--wl-accent);
+    border-color: var(--wl-accent);
+    color: var(--wl-on-accent);
+  }
+  .wl-steps__step.is-current {
+    color: var(--wl-text);
+    font-weight: 600;
+  }
+  .wl-steps__step.is-current .wl-steps__num {
+    border-color: var(--wl-accent);
+    color: var(--wl-text-accent);
+  }
+  .wl-steps__line {
+    flex: 1;
+    height: 1.5px;
+    background: var(--wl-border);
+    margin: 0 calc(10 * var(--wl-space-unit));
+    min-width: 20px;
+  }
+}

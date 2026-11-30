@@ -56,13 +56,13 @@ async function expectReadableAlert(page: Page, preview: Locator, alert: Locator)
 }
 
 for (const width of [320, 390]) {
-  test(`gavia: Alert text and controls fit at ${width}px and both dismiss actions work`, async ({ page, baseURL }) => {
+  test(`legato: Alert text and controls fit at ${width}px and both dismiss actions work`, async ({ page, baseURL }) => {
     await page.setViewportSize({ width, height: 844 });
     const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
-    url.search = new URLSearchParams({ view: "system", theme: "gavia" }).toString();
+    url.search = new URLSearchParams({ view: "system", theme: "legato" }).toString();
     await page.goto(russianPlaygroundUrl(url.href), { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Дизайн-система", exact: true })).toBeVisible();
-    await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "gavia");
+    await expect(page.locator("html")).toHaveAttribute("data-wl-theme", "legato");
 
     await chooseDropdownOption(page, page.getByRole("combobox", { name: "Компонент", exact: true }), "WlAlert");
     const explorer = page.getByTestId("ds-explorer");

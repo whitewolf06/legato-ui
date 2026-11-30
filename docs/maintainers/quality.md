@@ -95,20 +95,20 @@ All unexecuted protocol cells remain Pending; automated CI and general owner
 acceptance do not fill them.
 
 The target is WCAG 2.2 AA. Axe scans visible DOM, including open lists/dialogs,
-in all seven themes. Critical keyboard, names, focus and cleanup behavior also
+in the four active themes. Critical keyboard, names, focus and cleanup behavior also
 run across engines. An automated scan does not prove full WCAG conformance;
 consumer applications need manual keyboard, zoom and assistive-technology checks.
 
 Primary PNGs use Windows/pinned Chromium at desktop 1280 and mobile 390 widths.
-Classic/Classic Dark geometry references use Arial/Consolas; Newspaper retains
-its heading typography. Gavia/Gavia Dark use real Gavia Sans with upright/italic,
-Latin, Cyrillic, numerals, home and overlays. Inspect expected/actual/diff before
+Classic and Classic Dark geometry references use Arial/Consolas.
+Legato and Legato Dark use Legato Sans, including Latin, Cyrillic and numerals.
+Inspect expected/actual/diff before
 accepting changes; CI never updates images automatically. Supplemental
 Docker/Linux references remain separate. See [baseline maintenance](visual-baselines.md).
 
 ### Browser coverage strategy
 
-Allocate cases by risk. Theme-independent behavior uses Gavia; critical focus,
+Allocate cases by risk. Theme-independent behavior uses Legato. Critical focus,
 native input/file selection, portals, history, transitions, scrolling and
 responsive interactions also run in Firefox, WebKit and mobile Chromium.
 `@cross-browser` selects that subset for secondary profiles. Chromium owns
@@ -116,13 +116,12 @@ Playground presentation and the full Axe sweep. Configured
 [browser projects](../../apps/playground/playwright.config.ts) and tagged source
 scenarios are the matrix, rather than a second hard-coded case count here.
 
-Windows visual baselines cover Classic, Classic Dark, Newspaper, Gavia and Gavia Dark.
-For Legato and Legato Dark, the Windows suite also compares an open Select and
-MultiSelect on desktop and mobile against the approved 1.2.1 screenshots.
-The Chromium accessibility sweep also covers Legato and Legato Dark,
-including component states and quality/documentation pages. Secondary projects
-do not register the same Axe cases or accumulate runtime skips. Narrow Alert
-readability/dismissal scenarios use 320px and 390px in Gavia.
+The visual and accessibility suites cover Legato, Legato Dark, Classic and
+Classic Dark. The three frozen themes remain in automated token checks,
+contrast checks and the immutable historical token tests. Windows/Chromium
+and supplemental Linux retain separate baselines. Secondary browser projects
+run the tagged interaction scenarios. Narrow Alert readability and dismissal
+scenarios use 320px and 390px widths.
 
 Axe uses `setLegacyMode(true)` to avoid the temporary `about:blank` helper that
 stalled native Windows runs. Both entry points require no `iframe`/`frame`
@@ -139,8 +138,8 @@ assertions and relevant engine coverage; a smaller suite is not a passing run.
 
 Pages preflight measures cold production loading in Chromium at 1440×900 and
 390×844 with a fresh context per route/theme. The mobile context uses pinned
-Pixel 7 emulation. Home, WlButton, WlSelect and WlDialog across seven themes give
-56 loads. There is no CPU/network throttling; these are lab observations, not
+Pixel 7 emulation. Home, WlButton, WlSelect and WlDialog across four themes give
+32 loads. There is no CPU/network throttling; these are lab observations, not
 field percentiles or results for every connection.
 
 Measure after route mount, normal document loading and font readiness. Record

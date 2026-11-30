@@ -1,0 +1,11 @@
+@layer wl.components {
+  .wl-select__list--virtual { overflow-anchor: none; }
+  .wl-select__list--virtual :where(.wl-select__option, .wl-select__group-label) {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--wl-virtual-option-height);
+    padding-block: 0;
+    overflow: hidden;
+  }
+}

@@ -1,13 +1,14 @@
 import { type Component, defineAsyncComponent } from "vue";
 import PlaygroundPageLoading from "../../PlaygroundPageLoading.vue";
 import { inputDocumentationAccessibility, inputDocumentationExamples } from "./inputs";
+import { releaseComponentAccessibility } from "./release-14";
 import { showcaseDocumentationAccessibility, showcaseDocumentationExamples } from "./showcase";
 interface ComponentDocumentationExample { title: string; description: string; sourceName: string }
 const componentDocumentationExamples: Readonly<Record<string, ComponentDocumentationExample>> = {
   ...inputDocumentationExamples, ...showcaseDocumentationExamples
 };
 export const componentDocumentationAccessibility: Readonly<Record<string, readonly string[]>> = {
-  ...inputDocumentationAccessibility, ...showcaseDocumentationAccessibility
+  ...inputDocumentationAccessibility, ...showcaseDocumentationAccessibility, ...releaseComponentAccessibility
 };
 const modules = import.meta.glob<{ default: Component }>(["./inputs/*.vue", "./showcase/*.vue"]);
 const sources = import.meta.glob<string>(["./inputs/*.vue", "./showcase/*.vue"], { query: "?raw", import: "default" });

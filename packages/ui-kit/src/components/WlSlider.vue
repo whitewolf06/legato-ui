@@ -9,7 +9,7 @@ import type { WlDensity, WlSizeSm } from "../types";
 import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
 import { clamp, finiteOr, toPercent } from "../utils/number";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
@@ -81,7 +81,8 @@ const attrs = useAttrs();
 const attrGroups = computed(() => splitInputAttrs(attrs));
 const section = useWlPt("slider", computed(() => props.pt));
 const locale = useWlLocale();
-const uid = `wl-slider-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const uid = `wl-slider-${hydrationId}`;
 const minimum = computed(() => Number.isFinite(props.min) ? props.min : 0);
 const maximum = computed(() => Math.max(minimum.value, Number.isFinite(props.max) ? props.max : 100));
 const increment = computed(() => Number.isFinite(props.step) && props.step > 0 ? props.step : 1);
@@ -136,6 +137,7 @@ function onInput(event: Event, index?: 0 | 1): void {
     class="wl-slider-wrap"
     :class="{ 'wl-slider-range': range, 'is-disabled': disabled, 'is-invalid': invalid, 'is-compact': density === 'compact' }"
     data-wl="slider"
+    :data-wl-uid="hydrationId"
     :data-size="size"
     :data-density="density"
     :data-range="range"
@@ -214,6 +216,7 @@ function onInput(event: Event, index?: 0 | 1): void {
     :aria-valuetext="valueText(currentValue)"
     :aria-invalid="invalid || undefined"
     data-wl="slider"
+    :data-wl-uid="hydrationId"
     :data-size="size"
     :data-density="density"
     @input="onInput($event)"

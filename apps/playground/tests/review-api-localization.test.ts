@@ -11,12 +11,47 @@ import { flattenCatalog } from "../src/i18n/catalog";
 import english from "../src/i18n/messages/documentation.en.json";
 import russian from "../src/i18n/messages/documentation.ru.json";
 
+it("renders a description for each 1.4.0 API row in both locales", async () => {
+  const entries = getLocalizedManifest().filter((entry) => entry.introducedIn === "1.4.0");
+  expect(entries).toHaveLength(12);
+  const previousLocale = playgroundI18n.global.locale.value;
+  const missing: string[] = [];
+  try {
+    for (const locale of ["en", "ru"] as const) {
+      await ensurePlaygroundMessages(["documentation"], locale);
+      await setPlaygroundLocale(locale);
+      for (const entry of entries) {
+        const wrapper = mount(DocumentationContract, {
+          props: { entry },
+          global: { plugins: [playgroundI18n as unknown as Plugin] }
+        });
+        try {
+          for (const row of wrapper.findAll("tbody tr")) {
+            const description = row.findAll("td").at(-1)?.text();
+            if (!description || description === "—") {
+              missing.push(`${locale}/${entry.name}/${row.get("th code").text()}`);
+            }
+          }
+          if (entry.model && !wrapper.find(".docs-model > span:nth-child(2)").exists()) {
+            missing.push(`${locale}/${entry.name}/v-model:${entry.model.name}`);
+          }
+        } finally {
+          wrapper.unmount();
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  } finally {
+    await setPlaygroundLocale(previousLocale);
+  }
+});
+
 it("translates all source API prose and new component manifest prose through paired EN/RU reverse aliases", async () => {
   const newComponents = new Set(["WlCheckboxGroup", "WlRadioGroup", "WlToolbar", "WlTagsInput", "WlTooltip", "WlLink", "WlContextMenu"]);
   const sourceProse = Object.values(apiMetadata).flatMap((api) => [
     ...Object.values(api.descriptions), ...Object.values(api.slotDescriptions), ...Object.values(api.eventDescriptions)
   ]);
-  for (const entry of wlManifest.filter((component) => newComponents.has(component.name))) {
+  for (const entry of wlManifest.filter((component) => component.introducedIn === "1.4.0" || newComponents.has(component.name))) {
     sourceProse.push(...[
       entry.description, entry.model?.description,
       ...entry.props.map((prop) => prop.description), ...entry.slots.map((slot) => slot.description),

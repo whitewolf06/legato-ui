@@ -1,4 +1,5 @@
 import { wlContrastReport, wlDesignThemes, wlDesignTokens, wlTypography } from "legato-ui";
+import { playgroundThemes } from "../active-themes";
 import { translateDocumentationText } from "../documentation/localize";
 import { hasPlaygroundMessage, translate } from "../i18n";
 
@@ -14,7 +15,11 @@ function localizedRows<T extends { name: string }>(rows: readonly T[], kind: str
   }));
 }
 export const getLocalizedDesignTokens = () => localizedRows(wlDesignTokens, "token", ["description"]);
-export const getLocalizedDesignThemes = () => localizedRows(wlDesignThemes, "theme", ["label", "description"]);
+export const getLocalizedDesignThemes = () => localizedRows(
+  playgroundThemes.map((name) => wlDesignThemes.find((theme) => theme.name === name)!),
+  "theme",
+  ["label", "description"]
+);
 export const getLocalizedTypography = () => localizedRows(wlTypography, "typography", ["label", "description"]);
 export const getLocalizedContrastReport = () => localizedRows(wlContrastReport, "contrast", ["label"]);
 

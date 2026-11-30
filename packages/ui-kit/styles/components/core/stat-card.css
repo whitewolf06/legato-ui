@@ -1,0 +1,49 @@
+@layer wl.components {
+
+  /* ---------- StatCard ---------- */
+  .wl-stat-card .wl-card__content {
+    padding: calc(15 * var(--wl-space-unit)) var(--wl-space-lg);
+  }
+  .wl-stat-card__label {
+    font-size: var(--wl-component-label-font-size, 12px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--wl-text-muted);
+    display: flex;
+    align-items: center;
+    gap: calc(7 * var(--wl-space-unit));
+  }
+  .wl-stat-card__value {
+    font-family: var(--wl-font-heading);
+    font-size: var(--wl-component-heading-font-size, 20px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    margin-top: calc(9 * var(--wl-space-unit));
+    color: var(--wl-text);
+  }
+  .wl-stat-card__desc {
+    font-size: var(--wl-component-small-font-size, 12.5px);
+    color: var(--wl-text-2);
+    margin-top: calc(3 * var(--wl-space-unit));
+  }
+  .wl-stat-card__bar {
+    height: var(--wl-stat-bar-height);
+    border-radius: 2px;
+    background: var(--wl-bg-hover);
+    margin-top: calc(11 * var(--wl-space-unit));
+    overflow: hidden;
+  }
+  .wl-stat-card__bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--wl-accent);
+    border-radius: 2px;
+  }
+  .wl-stat-card[data-tone="success"] .wl-stat-card__bar-fill {
+    background: var(--wl-ok-text);
+  }
+  .wl-stat-card__footer {
+    margin-top: var(--wl-space-md);
+  }
+}

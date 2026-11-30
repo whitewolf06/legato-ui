@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "my-brand",
-  "baseTheme": "gavia",
+  "baseTheme": "legato",
   "mode": "delta",
   "overrides": {
     "--wl-palette-accent": "#245bd1",
@@ -15,7 +15,11 @@
     "--wl-palette-action-primary-bg": "#245bd1",
     "--wl-palette-action-primary-hover": "#1d49ab",
     "--wl-palette-action-primary-active": "#173b8c",
-    "--wl-palette-action-primary-text": "#ffffff"
+    "--wl-palette-action-primary-text": "#ffffff",
+    "--wl-action-primary-bg": "var(--wl-palette-action-primary-bg)",
+    "--wl-action-primary-hover": "var(--wl-palette-action-primary-hover)",
+    "--wl-action-primary-active": "var(--wl-palette-action-primary-active)",
+    "--wl-action-primary-text": "var(--wl-palette-action-primary-text)"
   },
   "contrastPairs": [
     { "name": "primary", "foreground": "--wl-action-primary-text", "background": "--wl-action-primary-bg", "minimum": 4.5 },

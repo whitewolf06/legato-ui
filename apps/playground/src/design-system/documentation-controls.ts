@@ -112,6 +112,23 @@ function numericControl(entry: WlComponentManifest, prop: WlPropManifest): Docum
     numberMax = 2;
   }
   if (entry.name === "WlIcon" && prop.name === "size") numberMax = 128;
+  if (entry.name === "WlAvatarGroup" && prop.name === "max") numberMin = 0;
+  if (entry.name === "WlInputOtp" && prop.name === "length") {
+    numberMin = 1;
+    numberMax = 12;
+  }
+  if (entry.name === "WlVirtualList" && prop.name === "itemHeight") {
+    numberMin = 24;
+    numberMax = 100;
+  }
+  if (entry.name === "WlVirtualList" && prop.name === "overscan") {
+    numberMin = 0;
+    numberMax = 16;
+  }
+  if (entry.name === "WlVirtualList" && prop.name === "height") {
+    numberMin = 96;
+    numberMax = 640;
+  }
   return { ...prop, editor: "number", numberMin, numberMax, numberStep };
 }
 
@@ -130,6 +147,8 @@ export function createDocumentationControls(entry: WlComponentManifest, source?:
     if (entry.name === "WlPageHeader" && prop.name === "headingLevel") return [{ ...prop, default: 2, values: [1, 2], editor: "select" }];
     if (entry.name === "WlDatePicker" && prop.name === "selectionMode") return [{ ...prop, values: ["single", "range"], editor: "select" }];
     if (entry.name === "WlInput" && prop.name === "type") return [{ ...prop, values: ["text", "email", "search", "tel", "url", "number"], editor: "select" }];
+    if (entry.name === "WlDataTable" && prop.name === "virtual") return [{ ...prop, editor: "checkbox" }];
+    if (entry.name === "WlVirtualList" && prop.name === "height") return [numericControl(entry, prop)];
     if (prop.type === "boolean") return [{ ...prop, editor: "checkbox" }];
     if (prop.type === "icon") return [{ ...prop, editor: "icon" }];
     const values = finiteValues(prop);
@@ -158,6 +177,9 @@ export function createDocumentationControls(entry: WlComponentManifest, source?:
 }
 /** Known literal data keeps option keys and selected models compatible with the primary SFC. */
 export function documentationPresets(entry: WlComponentManifest): DocumentationPreset[] {
+  if (entry.name === "WlDescriptions" || entry.name === "WlTimeline") return [{
+    id: "empty-items", get label() { return t("examples.release14.emptyData"); }, props: { items: [] }
+  }];
   if (entry.name === "WlSelect") return [{
     id: "with-archive", get label() { return t("shell.design_system.documentation_controls.text473"); }, props: { options: [
       { get label() {
@@ -171,6 +193,12 @@ export function documentationPresets(entry: WlComponentManifest): DocumentationP
   if (entry.name === "WlTable") return [{ id: "empty-rows", get label() {
     return t("shell.design_system.documentation_controls.text478");
   }, props: { value: [] } }];
+  if (entry.name === "WlTree") return [{ id: "empty-tree", get label() {
+    return t("examples.release14.emptyTreePreset");
+  }, props: { nodes: [] } }];
+  if (entry.name === "WlVirtualList") return [{ id: "empty-records", get label() {
+    return t("examples.release14.emptyListPreset");
+  }, props: { items: [] } }];
   if (entry.name === "WlColorPicker") return [{ id: "compact-palette", get label() {
     return t("shell.design_system.documentation_controls.text479");
   }, props: { swatches: ["#2563eb", "#2e9e68", "#bf8615"] } }];

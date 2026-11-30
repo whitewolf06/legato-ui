@@ -42,7 +42,8 @@ Tokens: `--wl-layout-page-max`, `--wl-layout-page-gutter`,
 
 Add `wl-fluid` to a form or layout group to remove inherited maximum widths
 from Field, input wrappers, Select, Textarea, MultiSelect, Autocomplete,
-Accordion and Slider. This applies to the containing Field and its control;
+Accordion, Slider, checkbox/radio rows, Progress, Steps, ColorPicker and
+Calendar. This applies to the containing Field and its control;
 NumberInput keeps its intrinsic width. Component defaults are unchanged when
 the class is absent. The class requires this optional primitives stylesheet.
 
@@ -61,16 +62,18 @@ theme roots establish their own token values.
 
 ## Semantic component text
 
-`wl-type-scale` maps the text roles of Card, Accordion, Alert and Segmented
-to semantic typography. It is optional: omitting it retains the existing
-component sizes. Set semantic values on the same group, or set an individual
-component alias on a closer element. Nested theme roots establish a fresh token
-context; add the class there again when needed.
+`wl-type-scale` maps component typography across the library (buttons, inputs,
+Select/MultiSelect, Card, Accordion, Alert, Segmented and shared component text
+roles) to semantic typography tokens while preserving ordered `sm < md < lg`
+control sizes. It is optional: omitting it retains the existing component sizes.
+Set semantic values on the same group, or set an individual component alias on
+a closer element. Nested theme roots establish a fresh token context; add the
+class there again when needed.
 
 ```html
 <section class="wl-stack wl-type-scale"
   style="--wl-type-body-size: 18px; --wl-type-body-line-height: 28px">
-  <!-- Card, Accordion, Alert and Segmented use their mapped roles here. -->
+  <!-- Components inside this group follow the configured semantic roles. -->
 </section>
 ```
 
@@ -83,7 +86,11 @@ Segmented items grow with text; it does not change component props or models.
 - `wl-stack` — a vertical group.
 - `wl-inline` — a wrapping row with vertically centered items.
 - `wl-grid` — equal responsive columns.
-- `data-space` — gap: none, 2xs, xs, sm, md, lg, xl, 2xl, 3xl, 4xl.
+- `wl-spacer` — flexible filler (`flex: 1 1 auto`) inside `wl-inline` or `wl-stack`.
+- `data-space` — gap: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`.
+- `data-align` (on `wl-stack` / `wl-inline`) — cross-axis alignment: `start`, `center`, `end`, `stretch`, `baseline`.
+- `data-justify` (on `wl-stack` / `wl-inline`) — main-axis alignment: `start`, `center`, `end`, `between`.
+- `data-wrap="nowrap"` (on `wl-inline`) — keep items on a single row.
 
 Grid uses `repeat(auto-fit, minmax(min(100%, var(--wl-layout-grid-min)), 1fr))`.
 The default target minimum width is 240 px. Column count depends on the
@@ -95,9 +102,12 @@ the library has no `wl-col-6` or Bootstrap classes.
 <section class="wl-stack" data-space="xl">
   <div class="wl-grid" data-space="lg">
     <article class="wl-surface">First card</article>
-    <article class="wl-surface">Second card</article>
+    <article class="wl-surface wl-surface--soft" data-padding="md">Second card</article>
   </div>
-  <div class="wl-inline" data-space="sm">Actions</div>
+  <div class="wl-inline" data-space="sm" data-justify="between" data-wrap="nowrap">
+    <span class="wl-text-small wl-text-muted wl-truncate">Updated 2 minutes ago</span>
+    <span class="wl-text-small wl-tabular-nums" style="white-space: nowrap">1 280.00</span>
+  </div>
 </section>
 ```
 
@@ -107,14 +117,21 @@ Do not hide required content in responsive layouts.
 See [responsiveness](responsiveness.md) for composition, container queries,
 CSS/JS alignment and the actual thresholds of built-in components.
 
-## Surfaces and local scrolling
+## Surfaces, text helpers and local scrolling
 
-`wl-surface` sets background, text color, border, radius and padding.
-Use `wl-rule` on `hr`; HTML determines the meaning of the separation.
-`wl-scroll-area` confines scrolling to its container. For an interactive region,
-add `tabindex="0"`, `role="region"` and an accessible name.
-Do not make the whole page scroll horizontally for one table.
-`wl-visually-hidden` keeps explanatory text available to assistive technology.
+- `wl-surface` sets background, text color, border, radius and padding (`--wl-space-xl` by default).
+  - Modifiers: `wl-surface--soft` (subtle tinted background), `wl-surface--raised` (raised background with the theme's `--wl-elevation-surface` shadow).
+  - Padding attribute: `data-padding="none | sm | md | lg | xl"`.
+- Semantic text colors: `wl-text-muted`, `wl-text-accent`, `wl-text-success`, `wl-text-warning`, `wl-text-danger`.
+- Text and number formatting:
+  - `wl-truncate` — single-line ellipsis on a width-constrained block or flex item.
+  - `wl-line-clamp` — multi-line clamp (defaults to 2 lines; override locally with `--wl-line-clamp`).
+  - `wl-tabular-nums` — equal-width digits for prices, counters and table columns in fonts that support tabular figures.
+- Use `wl-rule` on `hr`; HTML determines the meaning of the separation.
+- `wl-scroll-area` confines scrolling to its container. For an interactive region,
+  add `tabindex="0"`, `role="region"` and an accessible name.
+  Do not make the whole page scroll horizontally for one table.
+- `wl-visually-hidden` keeps explanatory text available to assistive technology.
 
 ## Layers and z-index
 

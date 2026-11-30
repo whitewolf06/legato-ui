@@ -84,6 +84,10 @@ export interface WlControlLocale {
   sortAscending?: string;
   sortDescending?: string;
   clearSort?: string;
+  expandRow?: string;
+  collapseRow?: string;
+  expandRowColumn?: string;
+  resizeColumn?: string;
   fileProgress?: string;
   optional?: string;
   stepError?: string;
@@ -94,6 +98,13 @@ export interface WlControlLocale {
   presenceOnline?: string;
   presenceBusy?: string;
   presenceOffline?: string;
+  copy?: string;
+  copied?: string;
+  copyFailed?: string;
+  avatarGroup?: string;
+  avatarGroupMore?: string;
+  previousStep?: string;
+  nextStep?: string;
 }
 
 /** Date-picker locale input accepts regular arrays and readonly application constants. */

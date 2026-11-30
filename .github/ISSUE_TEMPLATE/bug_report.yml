@@ -3,7 +3,7 @@ description: Report a reproducible problem in Legato UI
 title: "[Bug]: "
 body:
   - type: input
-    id: gavia
+    id: legato
     attributes:
       label: Legato UI version
       description: The exact installed version from your lockfile.
@@ -26,12 +26,14 @@ body:
     attributes:
       label: Theme
       options:
-        - Gavia
-        - Gavia Dark
+        - Legato
+        - Legato Dark
         - Classic
         - Classic Dark
-        - Newspaper
         - Custom
+        - Gavia (legacy)
+        - Gavia Dark (legacy)
+        - Newspaper (legacy)
   - type: textarea
     id: reproduction
     attributes:

@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
         input: {
           index: fileURLToPath(new URL("./index.html", import.meta.url)),
           examples: fileURLToPath(new URL("./examples/index.html", import.meta.url)),
-          ...(process.env.GAVIA_E2E_BUILD === "1"
+          ...(process.env.LEGATO_E2E_BUILD === "1"
             ? {
                 e2e: fileURLToPath(new URL("./e2e.html", import.meta.url))
               }

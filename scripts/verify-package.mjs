@@ -278,6 +278,8 @@ const examples = [${copiedExamples.map((_, index) => `Example${index}`).join(", 
     "bin/theme-cli.mjs",
     "styles/reset.css",
     "styles/base.css",
+    "styles/tokens.css",
+    "styles/components/button.css",
     "styles/primitives.css",
     "themes/white.css",
     "themes/graphite.css",
@@ -306,6 +308,10 @@ const examples = [${copiedExamples.map((_, index) => `Example${index}`).join(", 
     }
   }
   const installedManifest = JSON.parse(readFileSync(join(installedPackageDir, "package.json"), "utf8"));
+  const installedComponents = JSON.parse(readFileSync(join(installedPackageDir, "dist/manifest.json"), "utf8"));
+  if (packageJson.version === "1.4.0" && (!Array.isArray(installedComponents) || installedComponents.length !== 72)) {
+    throw new Error("Legato UI 1.4.0 must ship exactly 72 documented public components");
+  }
   assertPureUtilityEntry(installedPackageDir);
   const themeRuntimeGraph = assertPureUtilityEntry(installedPackageDir, "dist/theme-generator.js");
   if (installedManifest.name !== packageJson.name || installedManifest.version !== packageJson.version) {

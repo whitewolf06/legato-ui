@@ -2,14 +2,16 @@ import type { WlControlLocale, WlLocaleInput, WlResolvedLocale } from "./locale-
 import { getWlFirstDayOfWeek, getWlMonthNames, getWlWeekdayNames } from "./utils/date";
 export type { WlLocale, WlLocaleInput, WlResolvedLocale } from "./locale-types";
 
-/** Complete internal output; public locale objects keep their previous required fields. */
-type WlNormalizedLocale = WlResolvedLocale & Required<WlControlLocale>;
+const addedControlTextKeys = [
+  "copy", "copied", "copyFailed", "avatarGroup", "avatarGroupMore", "previousStep", "nextStep",
+  "expandRow", "collapseRow", "expandRowColumn", "resizeColumn"
+] as const;
 
-/**
- * Russian locale for Legato UI controls. Select it explicitly for each application:
- *   app.use(WlConfig, { locale: wlLocaleRu })
- */
-export const wlLocaleRu: WlNormalizedLocale = {
+/** Public locale objects keep their previous required fields. */
+type WlNormalizedLocale = WlResolvedLocale & Required<Omit<WlControlLocale, (typeof addedControlTextKeys)[number]>>;
+type WlCompleteLocale = WlResolvedLocale & Required<WlControlLocale>;
+
+const completeLocaleRu: WlCompleteLocale = {
   showBreadcrumbs: "Показать весь путь",
   dateRangePresets: "Готовые диапазоны",
   colorHue: "Тон", colorSaturation: "Насыщенность", colorValue: "Яркость", colorAlpha: "Непрозрачность",
@@ -140,15 +142,25 @@ export const wlLocaleRu: WlNormalizedLocale = {
   sortAscending: "{column}: по возрастанию",
   sortDescending: "{column}: по убыванию",
   clearSort: "{column}: сбросить сортировку",
+  expandRow: "Раскрыть строку {row}",
+  collapseRow: "Свернуть строку {row}",
+  expandRowColumn: "Подробности строки",
+  resizeColumn: "Изменить ширину столбца «{column}»",
   resultsFound: { one: "Найден {count} результат", few: "Найдено {count} результата", many: "Найдено {count} результатов", other: "Найдено {count} результата" },
   fileProgress: "Загрузка файла {name}",
   optional: "необязательно", stepError: "Ошибка шага", passwordStrength: "Надёжность пароля", rangeStart: "Начало диапазона", rangeEnd: "Конец диапазона", slider: "Значение",
   presenceOnline: "В сети", presenceBusy: "Занят", presenceOffline: "Не в сети",
+  copy: "Скопировать",
+  copied: "Скопировано",
+  copyFailed: "Не удалось скопировать",
+  avatarGroup: "Участники",
+  avatarGroupMore: "Другие участники",
+  previousStep: "Назад",
+  nextStep: "Далее",
   opensInNewTab: "Откроется в новой вкладке"
 };
 
-/** Default English fallback for Legato UI controls; WlConfig.locale overrides it per app. */
-export const wlLocaleEn: WlNormalizedLocale = {
+const completeLocaleEn: WlCompleteLocale = {
   showBreadcrumbs: "Show full path",
   dateRangePresets: "Date range presets",
   colorHue: "Hue", colorSaturation: "Saturation", colorValue: "Brightness", colorAlpha: "Opacity",
@@ -295,12 +307,31 @@ export const wlLocaleEn: WlNormalizedLocale = {
   sortAscending: "{column}: sort ascending",
   sortDescending: "{column}: sort descending",
   clearSort: "{column}: clear sort",
+  expandRow: "Expand row {row}",
+  collapseRow: "Collapse row {row}",
+  expandRowColumn: "Row details",
+  resizeColumn: "Resize {column} column",
   resultsFound: { one: "{count} result found", other: "{count} results found" },
   fileProgress: "Upload progress for {name}",
   optional: "optional", stepError: "Step error", passwordStrength: "Password strength", rangeStart: "Range start", rangeEnd: "Range end", slider: "Value",
   presenceOnline: "Online", presenceBusy: "Busy", presenceOffline: "Offline",
+  copy: "Copy",
+  copied: "Copied",
+  copyFailed: "Could not copy",
+  avatarGroup: "Participants",
+  avatarGroupMore: "Other participants",
+  previousStep: "Back",
+  nextStep: "Next",
   opensInNewTab: "Opens in a new tab"
 };
+
+/**
+ * Russian locale for Legato UI controls. Select it explicitly for each application:
+ *   app.use(WlConfig, { locale: wlLocaleRu })
+ */
+export const wlLocaleRu: WlNormalizedLocale = completeLocaleRu;
+/** Default English fallback for Legato UI controls; WlConfig.locale overrides it per app. */
+export const wlLocaleEn: WlNormalizedLocale = completeLocaleEn;
 
 const controlTextKeys = [
   "localeCode",
@@ -367,6 +398,7 @@ const controlTextKeys = [
   "eventMany",
   "stepCompleted",
   "stepCurrent",
+  ...addedControlTextKeys,
   "opensInNewTab", "rowsPerPage", "pageRange", "selectAll", "selectAllRows", "selectRow", "sortAscending", "sortDescending", "clearSort", "presenceOnline", "presenceBusy", "presenceOffline", "fileProgress", "optional", "stepError", "passwordStrength", "rangeStart", "rangeEnd", "slider", "showBreadcrumbs", "dateRangePresets", "colorHue", "colorSaturation", "colorValue", "colorAlpha", "badgeCount", "badgeDot"
 ] as const;
 
@@ -393,11 +425,16 @@ function isPluralMessage(value: unknown): value is NonNullable<WlControlLocale["
 
 /** Resolve partial locale input against English, or an explicit base, preserving application extensions. */
 export function normalizeWlLocale(input?: WlLocaleInput, base: WlResolvedLocale = wlLocaleEn): WlNormalizedLocale {
+  return normalizeWlFullLocale(input, base);
+}
+
+/** Internal components always receive text for the full set of built-in controls. */
+export function normalizeWlFullLocale(input?: WlLocaleInput, base: WlResolvedLocale = wlLocaleEn): WlCompleteLocale {
   const source: WlLocaleInput = input && typeof input === "object" && !Array.isArray(input) ? input : {};
-  const normalizedBase: WlNormalizedLocale = { ...wlLocaleEn, ...base };
+  const normalizedBase: WlCompleteLocale = { ...completeLocaleEn, ...base };
   for (const key of controlTextKeys) {
     if (typeof normalizedBase[key] !== "string")
-      normalizedBase[key] = wlLocaleEn[key];
+      normalizedBase[key] = completeLocaleEn[key];
   }
   for (const key of ["selectedItems", "resultsFound"] as const) {
     if (!isPluralMessage(normalizedBase[key])) normalizedBase[key] = wlLocaleEn[key];
@@ -407,7 +444,7 @@ export function normalizeWlLocale(input?: WlLocaleInput, base: WlResolvedLocale 
   } catch {
     normalizedBase.localeCode = wlLocaleEn.localeCode;
   }
-  const result: WlNormalizedLocale = {
+  const result: WlCompleteLocale = {
     ...normalizedBase,
     ...Object.fromEntries(Object.entries(source).filter(([key, value]) => !knownKeys.has(key) && value !== undefined))
   };

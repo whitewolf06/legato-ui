@@ -9,7 +9,7 @@ import type { WlPt } from "../pt-types";
 import type { WlTabItem } from "../types";
 import { useWlPt } from "../config";
 import { useWlRovingFocus } from "../utils/rovingFocus";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 import WlLink from "./WlLink.vue";
 
@@ -99,7 +99,8 @@ function setTabRef(value: Element | ComponentPublicInstance | null, index: numbe
     buttons.value[index] = { focus: () => focus() };
   } else buttons.value[index] = undefined;
 }
-const uid = `wl-tabs-${useWlId()}`;
+const hydrationId = useWlHydrationId();
+const uid = `wl-tabs-${hydrationId}`;
 const tabId = (index: number): string => `${uid}-tab-${index}`;
 const panelId = (index: number): string => `${uid}-panel-${index}`;
 const { active, tabIndex, onKeydown: navigate } = useWlRovingFocus({
@@ -126,6 +127,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
     class="wl-tabs"
     :class="{ 'wl-tabs--vertical': orientation === 'vertical' }"
     data-wl="tabs"
+    :data-wl-uid="hydrationId"
     :data-orientation="orientation"
   >
     <div ref="scrollContainer" v-bind="section('content')" class="wl-tabs__content">

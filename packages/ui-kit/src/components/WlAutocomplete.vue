@@ -10,6 +10,7 @@ import { computed, nextTick, onBeforeUnmount, ref, type Ref, useAttrs, watch } f
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlAutocompleteCompleteEvent, WlAutocompleteModel, WlAutocompleteOptionLabel, WlOptionDisabled, WlOptionKeyResolver } from "../selection-types";
+import type { WlVirtualOptions } from "../selection-types";
 import type { WlDensity, WlSizeSm } from "../types";
 import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncement";
 import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
@@ -20,7 +21,8 @@ import { optionDisabled as resolveOptionDisabled, optionKey as resolveOptionKey,
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
 import Teleport from "../utils/templateTeleport.vue";
 import Transition from "../utils/templateTransition.vue";
-import { useWlId } from "../utils/useWlId";
+import { useWlHydrationId } from "../utils/useWlId";
+import { useVirtualOptions } from "../utils/virtualOptions";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 // Read props.* in the template; Volar 2.x cannot reliably project this generic Boolean default into its generated instance.
@@ -93,6 +95,8 @@ const props = withDefaults(defineProps<{
   loading?: boolean;
   /** Suggestion animation; defaults to WlConfig.motion (true). */
   motion?: boolean;
+  /** Render a window of fixed-height option rows. Disabled by default. */
+  virtual?: WlVirtualOptions;
   /** Attributes of internal Legato UI elements. */
   pt?: WlPt<"autocomplete">;
 }>(), {
@@ -125,7 +129,8 @@ const attrs = useAttrs();
 const attrGroups = computed(() => splitInputAttrs(attrs));
 const section = useWlPt("autocomplete", computed(() => props.pt));
 const motion = useWlMotion(computed(() => props.motion));
-const generatedListId = `wl-autocomplete-list-${useWlId()}`;
+const uid = useWlHydrationId();
+const generatedListId = `wl-autocomplete-list-${uid}`;
 const listAttrs = computed(() => {
   const inputAttrs = props.multiple
     ? mergeWlAttrs(attrGroups.value.inputAttrs, section("input"), section("inputChip"))
@@ -213,11 +218,17 @@ function onInput(event: Event): void {
   model.value = query.value as WlAutocompleteModel<TOption, TMultiple>;
   complete(event);
 }
+const virtualOptions = useVirtualOptions(() => props.virtual, list, () => [{
+  group: undefined, label: "",
+  options: props.suggestions.map((option, index) => ({ option, index }))
+}]);
+const { enabled: virtualEnabled, visibleGroups, itemHeight: optionHeight, before, after } = virtualOptions;
 const { active, optionId, activeDescendant, onKeydown: navigate } = useWlListbox({
   listId: () => String(listAttrs.value.id), count: () => props.suggestions.length,
   isDisabled: (index) => props.loading || isDisabled(props.suggestions[index] as TOption),
   label: (index) => resolveOptionLabel(props.suggestions[index] as TOption, props.optionLabel),
-  onSelect: choose, onClose: hide, list
+  onSelect: choose, onClose: hide, list,
+  scrollToOption: virtualOptions.scrollToOption, isRendered: virtualOptions.isRendered
 });
 function onKeydown(event: KeyboardEvent): void {
   if (props.disabled) return;
@@ -252,6 +263,7 @@ useWlResultsAnnouncement({
       { 'is-invalid': props.invalid, 'is-disabled': props.disabled, 'is-compact': props.density === 'compact' }
     ]"
     data-wl="autocomplete"
+    :data-wl-uid="uid"
     :data-size="props.size"
     :data-density="props.density"
     :aria-busy="props.loading || undefined"
@@ -358,16 +370,24 @@ useWlResultsAnnouncement({
             ref="list"
             v-bind="listAttrs"
             class="wl-select__list"
+            :class="{ 'wl-select__list--virtual': virtualEnabled && !props.loading }"
+            :style="virtualEnabled ? { '--wl-virtual-option-height': `${optionHeight}px` } : undefined"
             role="listbox"
             :aria-busy="props.loading || undefined"
           >
+            <div
+              v-if="virtualEnabled && !props.loading && before > 0"
+              role="presentation"
+              aria-hidden="true"
+              :style="{ height: `${before}px` }"
+            ></div>
             <div v-if="props.loading" v-bind="section('loadingMessage')" class="wl-select__empty">
               <slot name="loading">{{ locale.loading }}</slot>
             </div>
             <!-- The focused combobox selects this active descendant through its keyboard handler. -->
             <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
             <div
-              v-for="(option, index) in props.loading ? [] : props.suggestions"
+              v-for="({ option, index }) in props.loading ? [] : visibleGroups[0]?.options"
               v-bind="section('option', { focused: active === index })"
               :id="optionId(index)"
               :key="keyOf(option, index)"
@@ -375,6 +395,8 @@ useWlResultsAnnouncement({
               :data-active="active === index"
               role="option"
               :aria-selected="isSelected(option)"
+              :aria-posinset="virtualEnabled ? index + 1 : undefined"
+              :aria-setsize="virtualEnabled ? props.suggestions.length : undefined"
               :aria-disabled="isDisabled(option) || undefined"
               tabindex="-1"
               @pointerdown.prevent
@@ -390,6 +412,12 @@ useWlResultsAnnouncement({
                 {{ resolveOptionLabel(option, props.optionLabel) }}
               </slot>
             </div>
+            <div
+              v-if="virtualEnabled && !props.loading && after > 0"
+              role="presentation"
+              aria-hidden="true"
+              :style="{ height: `${after}px` }"
+            ></div>
             <div v-if="!props.loading && props.suggestions.length === 0" v-bind="section('emptyMessage')" class="wl-select__empty">
               <slot name="empty">{{ locale.noOptions }}</slot>
             </div>

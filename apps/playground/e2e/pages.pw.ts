@@ -1,9 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
-import { resolveWlToken, wlDesignThemes } from "../../../packages/ui-kit/src/design-system";
+import { resolveWlToken } from "../../../packages/ui-kit/src/design-system";
 import { normalizeWlHex } from "../../../packages/ui-kit/src/utils/color";
 import { expectLegatoFontDownload } from "./font-download-helpers";
 import { russianPlaygroundUrl } from "./playground-url";
-import { chooseDropdownOption, chooseShowcaseTheme, copyCodePanel, expectMainViewCurrent, navigateDocumentationComponent, navigateMainView, openDocumentationMenu } from "./select-helpers";
+import { activeShowcaseThemes, chooseDropdownOption, chooseShowcaseTheme, copyCodePanel, expectMainViewCurrent, navigateDocumentationComponent, navigateMainView, openDocumentationMenu } from "./select-helpers";
 
 const pagesPath = "/legato-ui/";
 const publicUrl = process.env.LEGATO_PAGES_NOINDEX === "true" ? "https://legato-ui.ru/" : "https://whitewolf06.github.io" + pagesPath;
@@ -214,7 +214,7 @@ test("Changelog retains repository documents and issue links, and all themes fit
   expect(documents).toContain(`${repositoryDocs}docs/migration-gavia.md`);
 
   const palettes: string[] = [];
-  for (const { label, name: theme } of wlDesignThemes) {
+  for (const { label, name: theme } of activeShowcaseThemes) {
     await chooseShowcaseTheme(page, label);
     await expect(page.locator("html")).toHaveAttribute("data-wl-theme", theme);
     palettes.push(await page.evaluate(() => {
@@ -223,7 +223,7 @@ test("Changelog retains repository documents and issue links, and all themes fit
     }));
     await expectNoPageOverflow(page);
   }
-  expect(new Set(palettes).size).toBe(wlDesignThemes.length);
+  expect(new Set(palettes).size).toBe(activeShowcaseThemes.length);
   expectPagesLocation(page, "changelog");
 });
 
@@ -302,7 +302,7 @@ test("picker documentation examples work beneath the Pages prefix", async ({ pag
 
 test("Theme builder scopes live colors, restores its draft and exports a working CSS theme", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto(russianPlaygroundUrl(`${pagesPath}?theme=gavia`));
+  await page.goto(russianPlaygroundUrl(`${pagesPath}?theme=legato`));
   const headerSearch = page.locator(".pg-search");
   await expect(headerSearch).toHaveText("Поиск");
   await expect(headerSearch).toHaveAttribute("title", "Поиск");
@@ -318,31 +318,35 @@ test("Theme builder scopes live colors, restores its draft and exports a working
   const actionStatus = preview.getByRole("article").getByRole("status");
   await expect(builder.getByRole("heading", { name: "Подбор темы", exact: true })).toBeVisible();
   const createAction = preview.getByRole("button", { name: "Создать проект", exact: true });
-  await expect(createAction).toHaveCSS("background-color", "rgb(60, 116, 144)");
+  const rgb = (name: Parameters<typeof resolveWlToken>[0]) => {
+    const hex = resolveWlToken(name, "legato").slice(1);
+    return `rgb(${[0, 2, 4].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16)).join(", ")})`;
+  };
+  await expect(createAction).toHaveCSS("background-color", rgb("--wl-action-primary-bg"));
   await expect(createAction).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(createAction).toHaveCSS("border-radius", "4px");
-  await expect(preview.getByRole("button", { name: "Primary", exact: true })).toHaveCSS("border-radius", "3px");
+  await expect(createAction).toHaveCSS("border-radius", resolveWlToken("--wl-btn-radius", "legato"));
+  await expect(preview.getByRole("button", { name: "Primary", exact: true })).toHaveCSS("border-radius", resolveWlToken("--wl-btn-radius-sm", "legato"));
   await createAction.focus();
   await page.keyboard.down("Space");
-  await expect(createAction).toHaveCSS("background-color", "rgb(50, 97, 121)");
+  await expect(createAction).toHaveCSS("background-color", rgb("--wl-action-primary-active"));
   await page.keyboard.up("Space");
   await expect(actionStatus).toHaveText("Нажатий: 1");
   const bg = builder.getByRole("textbox", { name: "Основной фон", exact: true });
   await bg.fill("#f0");
   await expect(bg).toHaveAttribute("aria-invalid", "true");
-  await expect(preview).toHaveCSS("background-color", "rgb(250, 249, 246)");
+  await expect(preview).toHaveCSS("background-color", rgb("--wl-bg"));
   await expect(builder.getByRole("button", { name: "Копировать для агента", exact: true })).toBeDisabled();
   await bg.fill("#eef5ff");
   await builder.getByRole("textbox", { name: "Основное действие", exact: true }).fill("#0b6a53");
   await builder.getByRole("textbox", { name: "Ссылки и фокус", exact: true }).fill("#0b6a53");
   await expect(preview).toHaveCSS("background-color", "rgb(238, 245, 255)");
   await expect(preview.getByRole("button", { name: "Создать проект", exact: true })).toHaveCSS("background-color", "rgb(11, 106, 83)");
-  await expect(page.locator(".pg-top")).toHaveCSS("background-color", "rgb(250, 249, 246)");
+  await expect(page.locator(".pg-top")).toHaveCSS("background-color", rgb("--wl-bg"));
   const priority = preview.getByRole("combobox", { name: "Приоритет", exact: true });
   await priority.click();
   const overlay = page.getByTestId("theme-builder-overlay");
   await expect(overlay).toHaveCSS("background-color", "rgb(238, 245, 255)");
-  await expect(overlay).toHaveAttribute("data-wl-theme", "gavia");
+  await expect(overlay).toHaveAttribute("data-wl-theme", "legato");
   await overlay.getByRole("option", { name: "Высокий", exact: true }).click();
   await expect(priority).toHaveText("Высокий");
   await preview.getByRole("button", { name: "Создать проект", exact: true }).click();
@@ -360,7 +364,7 @@ test("Theme builder scopes live colors, restores its draft and exports a working
   await builder.getByRole("button", { name: "Копировать JSON", exact: true }).click();
   await expect(builder.getByRole("status").last()).toHaveText("Код скопирован.");
   const spec = JSON.parse(await page.evaluate(() => navigator.clipboard.readText())) as { name: string; palette: Record<string, string> };
-  expect(spec.name).toBe("my-gavia");
+  expect(spec.name).toBe("my-legato");
   expect(spec.palette).toMatchObject({ background: "#eef5ff", primary: "#0b6a53", link: "#0b6a53" });
   await formats.getByRole("button", { name: "CSS", exact: true }).click();
   await builder.getByRole("button", { name: "Копировать CSS", exact: true }).click();
@@ -385,8 +389,8 @@ test("Theme builder scopes live colors, restores its draft and exports a working
   }, spec.name);
   expect(exportedPreview).toEqual({ bg: "rgb(238, 245, 255)", action: "rgb(11, 106, 83)", text: "rgb(255, 255, 255)" });
   await builder.getByRole("button", { name: "Сбросить цвета", exact: true }).click();
-  await expect(bg).toHaveValue("#faf9f6");
-  await expect(preview).toHaveCSS("background-color", "rgb(250, 249, 246)");
+  await expect(bg).toHaveValue(resolveWlToken("--wl-bg", "legato"));
+  await expect(preview).toHaveCSS("background-color", rgb("--wl-bg"));
   await chooseDropdownOption(page, builder.getByRole("combobox", { name: "Взять за основу", exact: true }), "Classic Dark");
   const previewLink = preview.getByRole("link", { name: "Настройки темы", exact: true });
   await expect(previewLink).toHaveCSS("color", "rgb(121, 163, 244)");
@@ -428,14 +432,14 @@ test("font presentation preserves theme, faces and anchors under the Pages subpa
   expectPagesLocation(page, "font");
   await page.reload();
   await expect(proof).toBeInViewport();
-  await chooseShowcaseTheme(page, "Gavia");
+  await chooseShowcaseTheme(page, "Legato");
   expectPagesLocation(page, "font");
-  expect(new URL(page.url()).searchParams.get("theme")).toBe("gavia");
+  expect(new URL(page.url()).searchParams.get("theme")).toBe("legato");
   await expectNoPageOverflow(page);
 });
 
 test("standalone font ZIP downloads from the Pages subpath and footer", async ({ page }) => {
-  await page.goto(russianPlaygroundUrl(pagesPath + "?view=font&theme=gavia"));
+  await page.goto(russianPlaygroundUrl(pagesPath + "?view=font&theme=legato"));
   const font = page.getByTestId("font-page");
   await expect(font).toBeVisible();
   const link = font.getByRole("link", { name: "Скачать Legato Sans 0.6", exact: true }).first();

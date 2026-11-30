@@ -1,0 +1,46 @@
+@layer wl.components {
+  /* ---------- NumberInput (stepper) ---------- */
+  .wl-stepper {
+    display: inline-flex;
+    align-items: stretch;
+  }
+  .wl-stepper__input {
+    width: var(--wl-stepper-input-width);
+    text-align: center;
+    border-radius: 0;
+    margin-left: -1px;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+  }
+  .wl-stepper__input:focus {
+    z-index: 1;
+  }
+  .wl-stepper__btn {
+    width: var(--wl-stepper-btn-width);
+    border: 1px solid var(--wl-border);
+    background: var(--wl-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wl-text-2);
+    cursor: pointer;
+    transition: background var(--wl-dur-1) var(--wl-ease);
+  }
+  .wl-stepper__btn:hover {
+    background: var(--wl-bg-soft);
+  }
+  .wl-stepper__btn:active {
+    background: var(--wl-bg-hover);
+  }
+  .wl-stepper__btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .wl-stepper__btn:first-child {
+    border-radius: var(--wl-input-radius) 0 0 var(--wl-input-radius);
+  }
+  .wl-stepper__btn:last-child {
+    border-radius: 0 var(--wl-input-radius) var(--wl-input-radius) 0;
+    margin-left: -1px;
+  }
+}

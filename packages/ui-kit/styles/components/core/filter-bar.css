@@ -1,0 +1,183 @@
+@layer wl.components {
+
+  /* ---------- FilterBar ---------- */
+  .wl-filter-bar {
+    min-width: 0;
+    position: relative;
+  }
+  .wl-filter-bar--compact {
+    --wl-filter-bar-gap: 7px;
+  }
+  .wl-filter-bar__mobile-toggle {
+    display: none;
+  }
+  .wl-filter-bar__panel {
+    min-width: 0;
+  }
+  .wl-filter-bar__toolbar {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--wl-filter-bar-gap);
+  }
+  .wl-filter-bar__leading {
+    min-width: 0;
+    flex: 0 1 320px;
+  }
+  .wl-filter-bar__controls {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--wl-filter-bar-gap);
+  }
+  .wl-filter-bar__actions {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--wl-space-unit));
+    margin-left: auto;
+  }
+  .wl-filter-bar__summary {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(6 * var(--wl-space-unit));
+    margin-top: calc(10 * var(--wl-space-unit));
+  }
+  .wl-filter-bar__mobile-head {
+    display: none;
+  }
+  .wl-filter-bar__footer {
+    display: none;
+  }
+  .wl-filter-bar__title {
+    color: var(--wl-text);
+    font-family: var(--wl-font-heading);
+    font-size: var(--wl-component-heading-font-size, 18px);
+    font-weight: 650;
+  }
+  .wl-filter-bar__count {
+    min-width: 18px;
+    height: 18px;
+    min-height: calc(1lh + 2px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: calc(5 * var(--wl-space-unit));
+    border-radius: var(--wl-radius-full);
+    color: var(--wl-on-accent);
+    background: var(--wl-accent);
+    font-size: var(--wl-component-small-font-size, 10.5px);
+    line-height: 1;
+  }
+  .wl-filter-bar__backdrop {
+    display: none;
+  }
+
+  @media (max-width: 720px) {
+    .wl-page-header {
+      padding-block: var(--wl-space-xs) var(--wl-space-lg);
+    }
+    .wl-page-header__main {
+      flex-direction: column;
+      gap: var(--wl-space-lg);
+    }
+    .wl-page-header__content {
+      width: 100%;
+    }
+    .wl-page-header__title {
+      font-size: var(--wl-component-title-font-size, 27px);
+    }
+    .wl-page-header__title--md {
+      font-size: var(--wl-component-heading-font-size, 24px);
+    }
+    .wl-page-header__title--sm {
+      font-size: var(--wl-component-subheading-font-size, 21px);
+    }
+    .wl-page-header__actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .wl-filter-bar__mobile-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .wl-filter-bar__panel {
+      width: min(var(--wl-filter-drawer-width), 100%);
+      min-width: 0;
+      height: 100dvh;
+      position: fixed;
+      inset: 0 0 0 auto;
+      z-index: calc(var(--wl-filter-z) + 1);
+      display: flex;
+      flex-direction: column;
+      gap: calc(22 * var(--wl-space-unit));
+      overflow-y: auto;
+      padding: calc(20 * var(--wl-space-unit));
+      visibility: hidden;
+      background: var(--wl-bg);
+      box-shadow: var(--wl-shadow-pop);
+      transform: translateX(104%);
+      transition:
+        transform var(--wl-dur-4) var(--wl-ease),
+        visibility 0s linear var(--wl-dur-4);
+    }
+    .wl-filter-bar__panel--open {
+      visibility: visible;
+      transform: translateX(0);
+      transition-delay: 0s;
+    }
+    .wl-filter-bar__mobile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--wl-space-lg);
+    }
+    .wl-filter-bar__toolbar {
+      align-items: stretch;
+      flex: 1;
+      flex-direction: column;
+      gap: var(--wl-space-lg);
+    }
+    .wl-filter-bar__leading {
+      flex: none;
+    }
+    .wl-filter-bar__controls {
+      align-items: stretch;
+      flex: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--wl-space-md);
+    }
+    .wl-filter-bar__actions {
+      justify-content: flex-start;
+      margin-left: 0;
+    }
+    .wl-filter-bar__footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--wl-space-sm);
+      margin-top: auto;
+      padding-top: var(--wl-space-xs);
+    }
+    .wl-filter-bar__apply {
+      width: 100%;
+    }
+    .wl-filter-bar__backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--wl-filter-z);
+      display: block;
+      border: 0;
+      background: var(--wl-mask-bg);
+    }
+  }
+}

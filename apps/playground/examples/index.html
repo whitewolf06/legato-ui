@@ -1,9 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-wl-theme="legato">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <script>
+      // Keep first paint aligned with the Playground preference resolver.
+      (() => {
+        const themes = ["system", "legato", "legato-dark", "white", "graphite"];
+        const legacyThemes = new Map([["gavia", "legato"], ["gavia-dark", "legato-dark"], ["newspaper", "white"]]);
+        const normalizeTheme = (value) => legacyThemes.get(value) ?? (themes.includes(value) ? value : undefined);
+        let saved;
+        try { saved = localStorage.getItem("legato-ui.theme") ?? localStorage.getItem("legato-site-theme"); } catch {}
+        const preference = normalizeTheme(new URLSearchParams(location.search).get("theme")) ?? normalizeTheme(saved) ?? "system";
+        const dark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = preference === "system" ? dark ? "legato-dark" : "legato" : preference;
+        document.documentElement.dataset.wlTheme = theme;
+        document.documentElement.style.colorScheme = theme === "legato-dark" || theme === "graphite" ? "dark" : "light";
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" sizes="any" href="../src/assets/brand/duetto/legato-favicon.svg?no-inline">
     <title>Application example · Legato UI</title>
   </head>

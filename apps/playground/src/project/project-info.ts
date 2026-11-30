@@ -19,6 +19,6 @@ export const gaviaProjectInfo = {
   packageName: packageMetadata.name,
   publishedName: published.name,
   packageUrl: "https://www.npmjs.com/package/" + published.name,
-  publishedVersion: published.version,
+  publishedVersion: import.meta.env?.VITE_LEGATO_RELEASE_PUBLISHED_VERSION === version ? version : published.version,
   npmPublished: true
 } as const;

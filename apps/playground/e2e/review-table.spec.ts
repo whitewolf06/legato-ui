@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("table headers sort with Enter/Space and row selection exposes mixed state", { tag: "@cross-browser" }, async ({ page }) => {
-  await page.goto("/?view=docs&component=WlTable&lang=en&theme=gavia");
+  await page.goto("/?view=docs&component=WlTable&lang=en&theme=legato");
   const example = page.locator('[data-table-example="WlTable"]');
   const table = example.locator("table").first();
   const sort = table.getByRole("columnheader", { name: /Hours/ }).getByRole("button");

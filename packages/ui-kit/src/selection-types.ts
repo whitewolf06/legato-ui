@@ -59,3 +59,5 @@ export interface WlAutocompleteCompleteEvent {
   originalEvent: Event;
   query: string;
 }
+/** Opt-in virtualization of fixed-height option rows and group headings. */
+export type WlVirtualOptions = boolean | { itemHeight?: number; overscan?: number };

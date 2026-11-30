@@ -8,6 +8,7 @@ import RawAutocomplete from "./WlAutocomplete.vue";
 import RawCalendar from "./WlCalendar.vue";
 import RawCommandPalette from "./WlCommandPalette.vue";
 import RawContextMenu from "./WlContextMenu.vue";
+import RawDataTable from "./WlDataTable.vue";
 import RawDatePicker from "./WlDatePicker.vue";
 import RawMenu from "./WlMenu.vue";
 import RawMultiSelect from "./WlMultiSelect.vue";
@@ -17,6 +18,7 @@ import RawSelect from "./WlSelect.vue";
 import RawSidebar from "./WlSidebar.vue";
 import RawTable from "./WlTable.vue";
 import RawTabs from "./WlTabs.vue";
+import RawVirtualList from "./WlVirtualList.vue";
 
 // Vue's generic SFC fallback may append Record<string, unknown>. Keep the
 // declared props before composing native attributes or using Omit for inference;
@@ -185,6 +187,18 @@ type TableContract = <Row extends object = WlTableRow>(
   ...vue: VueArguments<Parameters<typeof RawTable<Row>>>
 ) => ReturnType<typeof RawTable<Row>>;
 export const WlTable = RawTable as TableContract;
+
+type VirtualListContract = <Item = unknown>(
+  props: WithNativeAttributes<Parameters<typeof RawVirtualList<Item>>[0], WlElementAttributes>,
+  ...vue: VueArguments<Parameters<typeof RawVirtualList<Item>>>
+) => ReturnType<typeof RawVirtualList<Item>>;
+export const WlVirtualList = RawVirtualList as VirtualListContract;
+
+type DataTableContract = <Row extends object = WlTableRow>(
+  props: WithNativeAttributes<Parameters<typeof RawDataTable<Row>>[0], WlElementAttributes>,
+  ...vue: VueArguments<Parameters<typeof RawDataTable<Row>>>
+) => ReturnType<typeof RawDataTable<Row>>;
+export const WlDataTable = RawDataTable as DataTableContract;
 
 type AccordionContract = <Item extends WlAccordionItem = WlAccordionItem>(
   props: WithNativeAttributes<Parameters<typeof RawAccordion<Item>>[0], WlElementAttributes>,
