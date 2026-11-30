@@ -1,11 +1,11 @@
 # Legato UI roadmap
 
-The latest published release is [Legato UI 1.3.0](docs/maintainers/releases.md).
+The latest published release is [Legato UI 1.4.0](docs/maintainers/releases.md).
 For the package rename and upgrade steps, see the [1.2.0 migration guide](docs/migration-1.2.0.md).
 
-## 1.4.0 — prepared
+## 1.4.0 — released
 
-The candidate is implemented and verified locally.
+The stable release was published to npm `latest` on 2026-11-30.
 
 - The component catalog now has 72 components. The ten GAVIAUI-27 additions span compact
   components, step and menu navigation, and shared tree selection.
@@ -14,13 +14,6 @@ The candidate is implemented and verified locally.
 - Expose selective CSS imports and preserve the full stylesheet entry point.
 - Maintain four active themes. Keep three frozen themes in the package through
   1.x. [Upgrade and theme migration](docs/migration-1.4.0.md)
-
-### Pending release steps
-
-- Complete GitHub CI and manual screen-reader acceptance.
-- Refresh the Playground quality snapshot with `pnpm test:coverage && pnpm quality:update`
-  after separate approval for the coverage run.
-- Publish to npm and deploy the site.
 
 ## Release history
 

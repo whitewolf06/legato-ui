@@ -4,6 +4,13 @@ Release history is in [GitHub Releases](https://github.com/whitewolf06/legato-ui
 and the preserved [release evidence ledger](../archive/release-history.md). Historical
 counts, hashes and deployment statements are not current verification.
 
+Legato UI 1.4.0 was published to npm `latest` on 2026-11-30.
+The downloaded `legato-ui-1.4.0.tgz` matched the archive tested in the release job
+byte for byte. Its SHA-256 is `4d1010d66ffd9191758c2ef93329635107bafdc08d6cb717ec56276c67bcd908`.
+The GitHub Release includes the portable Playground, its verified SHA-256
+checksum and both font archives.
+[Published package](https://www.npmjs.com/package/legato-ui/v/1.4.0) · [Release job](https://github.com/whitewolf06/legato-ui/actions/runs/46330629263/job/141561987255) · [GitHub Release](https://github.com/whitewolf06/legato-ui/releases/tag/v1.4.0)
+
 Legato UI 1.3.0 was published to npm `latest` on 2026-11-24.
 The downloaded `legato-ui-1.3.0.tgz` matched the archive tested in the release job.
 Its SHA-256 is `21b8c576f474a2f00124d16b1e7c76dac5e3d58c5da087af775908bfb16278ad`.
