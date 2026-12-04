@@ -1,4 +1,6 @@
 {
+  "changelog.release141FontUpgrade": "See the [1.4.1 upgrade guide](docs/migration-1.4.1.md) for updating the font assets.",
+  "changelog.release141VariableFour": "Fix the shape of the numeral 4 at weights between 600 and 700 in variable Legato Sans and Gavia Sans.",
   "changelog.otpFocusEditing": "Keep the OTP focus ring on the active cell and preserve trailing digits when editing a full code.",
   "changelog.treeFocusSelection": "Distinguish selected tree nodes from pointer hover and keyboard focus in Tree and TreeSelect.",
   "changelog.dataTableExpansionState": "Preserve expanded DataTable content when rows update or are sorted.",
