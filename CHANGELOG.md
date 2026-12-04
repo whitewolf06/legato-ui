@@ -7,6 +7,14 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
+## 1.4.1 — prepared
+
+See the [1.4.1 upgrade guide](docs/migration-1.4.1.md) for updating the font assets.
+
+### Fixed
+
+- Fix the shape of the numeral 4 at weights between 600 and 700 in variable Legato Sans and Gavia Sans.
+
 ## 1.4.0 — 2026-11-30
 
 The catalog now includes 72 components. See the [1.4.0 upgrade guide](docs/migration-1.4.0.md) for the theme transition and optional imports.

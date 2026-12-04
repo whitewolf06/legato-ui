@@ -1,4 +1,6 @@
 {
+  "changelog.release141FontUpgrade": "Как обновить файлы шрифта, описано в [руководстве по переходу на 1.4.1](docs/migration-1.4.1.md).",
+  "changelog.release141VariableFour": "Исправили форму цифры «4» на весах между 600 и 700 в вариативных Legato Sans и Gavia Sans.",
   "changelog.otpFocusEditing": "Рамка фокуса OTP выделяет текущую ячейку. При замене цифры в заполненном коде следующие цифры остаются на своих местах.",
   "changelog.treeFocusSelection": "В Tree и TreeSelect выбор, наведение и клавиатурный фокус визуально различаются.",
   "changelog.dataTableExpansionState": "DataTable сохраняет содержимое раскрытых строк при обновлении данных и сортировке.",

@@ -9,3 +9,7 @@ Draft interpolation and optical/native/browser transfer acceptance pending.
 existing stylesheet, with conditional static fallbacks. Focused Windows Chromium
 checks pass for home transfer, weights/styles, combining clusters and ZIP assets.
 All-weight optical/native, CLS, owner and full release acceptance remain pending.
+
+2026-12-04: corrected the interpolation of the numeral four between weights 600
+and 700 in default, tabular and proportional forms. Upright and oblique Core and
+Full faces preserve the authored outlines at all six preset weights.
