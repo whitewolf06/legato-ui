@@ -96,7 +96,7 @@
   "sourceManifestSha256": "758073cb4257eed6542fbf89bef3abd3dcc720a26618b325fa6d1c1d66372eae",
   "buildSources": {
     "audit_variable.py": "5121d3f4c4ceef11d1bc44279ca9366b7811fbf5bcbaf55bdddcac9ad41d929a",
-    "variable_geometry.py": "a8cdf65f286e149af408246b699056f5b8f0fb656a85a2a9787ace34dab9ab9a",
+    "variable_geometry.py": "40b35553dec9636e4c3b643477a00e319dcc08a9482e7600e541ca9ed24507bc",
     "build_variable.py": "f14caa0c6416e3a07c58b267a44f7d6ba35e9215e09c760dec2c9047c071912a"
   },
   "authoredGeometry": {
@@ -18954,25 +18954,20 @@
           "weight": 100,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -18984,61 +18979,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  934,
-                  1100
+                  268,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  934,
-                  1100
+                  268,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   934,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  934,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19049,25 +19024,20 @@
           "weight": 300,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19079,61 +19049,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  876,
-                  1100
+                  326,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  876,
-                  1100
+                  326,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   876,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  876,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19144,25 +19094,20 @@
           "weight": 400,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19174,61 +19119,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  846,
-                  1100
+                  356,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  846,
-                  1100
+                  356,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   846,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  846,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19239,25 +19164,20 @@
           "weight": 500,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19269,61 +19189,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  810,
-                  1100
+                  392,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  810,
-                  1100
+                  392,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   810,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  810,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19334,25 +19234,20 @@
           "weight": 600,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19364,73 +19259,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1014,
-                  550
+                  428,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1014,
-                  550
+                  428,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
-                  1014,
-                  550
+                  774,
+                  1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1014,
-                  550
-                ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19441,21 +19304,21 @@
           "weight": 700,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 9,
-              "derivedPoints": 12,
+              "derivedPoints": 9,
               "sourceSeam": 0,
-              "constantSegments": 3,
-              "fullFlagsAndDirectedPolynomialStreamRecovered": true
+              "constantSegments": 0,
+              "fullFlagsAndDirectedPolynomialStreamRecovered": true,
+              "retracedSeamSegments": 2
             },
             {
               "sourcePoints": 4,
@@ -19474,50 +19337,35 @@
               4,
               5,
               6,
-              7,
-              null,
-              null,
-              null,
-              8
-            ],
-            [
               0,
               1,
               2,
-              3
+              3,
+              null,
+              null,
+              7,
+              8
             ]
           ],
           "additions": [
             [
               {
-                "point": 8,
+                "point": 11,
                 "xy": [
-                  1014,
-                  1100
+                  740,
+                  1012
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               },
               {
-                "point": 9,
+                "point": 12,
                 "xy": [
-                  1014,
+                  794,
                   1100
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
-              },
-              {
-                "point": 10,
-                "xy": [
-                  1014,
-                  1100
-                ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               }
-            ],
-            []
+            ]
           ]
         },
         {
@@ -19526,25 +19374,20 @@
           "weight": 100,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19556,61 +19399,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  934,
-                  1100
+                  268,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  934,
-                  1100
+                  268,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   934,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  934,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19621,25 +19444,20 @@
           "weight": 300,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19651,61 +19469,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  876,
-                  1100
+                  326,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  876,
-                  1100
+                  326,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   876,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  876,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19716,25 +19514,20 @@
           "weight": 400,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19746,61 +19539,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  846,
-                  1100
+                  356,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  846,
-                  1100
+                  356,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   846,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  846,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19811,25 +19584,20 @@
           "weight": 500,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19841,61 +19609,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  810,
-                  1100
+                  392,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  810,
-                  1100
+                  392,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   810,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  810,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -19906,25 +19654,20 @@
           "weight": 600,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -19936,73 +19679,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1014,
-                  550
+                  428,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1014,
-                  550
+                  428,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
-                  1014,
-                  550
+                  774,
+                  1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1014,
-                  550
-                ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -20013,21 +19724,21 @@
           "weight": 700,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 9,
-              "derivedPoints": 12,
+              "derivedPoints": 9,
               "sourceSeam": 0,
-              "constantSegments": 3,
-              "fullFlagsAndDirectedPolynomialStreamRecovered": true
+              "constantSegments": 0,
+              "fullFlagsAndDirectedPolynomialStreamRecovered": true,
+              "retracedSeamSegments": 2
             },
             {
               "sourcePoints": 4,
@@ -20046,50 +19757,35 @@
               4,
               5,
               6,
-              7,
-              null,
-              null,
-              null,
-              8
-            ],
-            [
               0,
               1,
               2,
-              3
+              3,
+              null,
+              null,
+              7,
+              8
             ]
           ],
           "additions": [
             [
               {
-                "point": 8,
+                "point": 11,
                 "xy": [
-                  1014,
-                  1100
+                  740,
+                  1012
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               },
               {
-                "point": 9,
+                "point": 12,
                 "xy": [
-                  1014,
+                  794,
                   1100
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
-              },
-              {
-                "point": 10,
-                "xy": [
-                  1014,
-                  1100
-                ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               }
-            ],
-            []
+            ]
           ]
         },
         {
@@ -20098,25 +19794,20 @@
           "weight": 100,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -20128,61 +19819,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  856,
-                  1100
+                  190,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  856,
-                  1100
+                  190,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   856,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  856,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -20193,25 +19864,20 @@
           "weight": 300,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -20223,61 +19889,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  798,
-                  1100
+                  248,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  798,
-                  1100
+                  248,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   798,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  798,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -20288,25 +19934,20 @@
           "weight": 400,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -20318,61 +19959,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  768,
-                  1100
+                  278,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  768,
-                  1100
+                  278,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   768,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  768,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -20383,25 +20004,20 @@
           "weight": 500,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -20413,61 +20029,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  732,
-                  1100
+                  314,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  732,
-                  1100
+                  314,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   732,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  732,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -20478,25 +20074,20 @@
           "weight": 600,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -20508,73 +20099,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  936,
-                  550
+                  350,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  936,
-                  550
+                  350,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
-                  936,
-                  550
+                  696,
+                  1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
-              },
-              {
-                "point": 3,
-                "xy": [
-                  936,
-                  550
-                ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -20585,21 +20144,21 @@
           "weight": 700,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 9,
-              "derivedPoints": 12,
+              "derivedPoints": 9,
               "sourceSeam": 0,
-              "constantSegments": 3,
-              "fullFlagsAndDirectedPolynomialStreamRecovered": true
+              "constantSegments": 0,
+              "fullFlagsAndDirectedPolynomialStreamRecovered": true,
+              "retracedSeamSegments": 2
             },
             {
               "sourcePoints": 4,
@@ -20618,50 +20177,35 @@
               4,
               5,
               6,
-              7,
-              null,
-              null,
-              null,
-              8
-            ],
-            [
               0,
               1,
               2,
-              3
+              3,
+              null,
+              null,
+              7,
+              8
             ]
           ],
           "additions": [
             [
               {
-                "point": 8,
+                "point": 11,
                 "xy": [
-                  936,
-                  1100
+                  662,
+                  1012
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               },
               {
-                "point": 9,
+                "point": 12,
                 "xy": [
-                  936,
+                  716,
                   1100
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
-              },
-              {
-                "point": 10,
-                "xy": [
-                  936,
-                  1100
-                ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               }
-            ],
-            []
+            ]
           ]
         },
         {
@@ -42590,7 +42134,7 @@
         }
       ],
       "status": "draft correspondence; interpolation and optical acceptance pending",
-      "fourCorrespondence": "Original seam A; Bold K duplicated three times; H/I/J converge to K, G to M",
+      "fourCorrespondence": "One notch outline; Bold outer and counter joined by a retraced seam",
       "variationBasis": {
         "basis": "adjacent-master nodal tents; direct integer deltas including four phantom points",
         "normalizedKnots": {
@@ -61444,25 +60988,20 @@
           "weight": 100,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -61474,61 +61013,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1068,
-                  1100
+                  334,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1068,
-                  1100
+                  334,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   1068,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1068,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -61539,25 +61058,20 @@
           "weight": 300,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -61569,61 +61083,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1010,
-                  1100
+                  390,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1010,
-                  1100
+                  390,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   1010,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1010,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -61634,25 +61128,20 @@
           "weight": 400,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -61664,61 +61153,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  980,
-                  1100
+                  420,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  980,
-                  1100
+                  420,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   980,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  980,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -61729,25 +61198,20 @@
           "weight": 500,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -61759,61 +61223,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  944,
-                  1100
+                  458,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  944,
-                  1100
+                  458,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   944,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  944,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -61824,25 +61268,20 @@
           "weight": 600,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -61854,73 +61293,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1081,
-                  550
+                  496,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1081,
-                  550
+                  496,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
-                  1081,
-                  550
+                  908,
+                  1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1081,
-                  550
-                ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -61931,21 +61338,21 @@
           "weight": 700,
           "glyph": "four",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 9,
-              "derivedPoints": 12,
+              "derivedPoints": 9,
               "sourceSeam": 0,
-              "constantSegments": 3,
-              "fullFlagsAndDirectedPolynomialStreamRecovered": true
+              "constantSegments": 0,
+              "fullFlagsAndDirectedPolynomialStreamRecovered": true,
+              "retracedSeamSegments": 2
             },
             {
               "sourcePoints": 4,
@@ -61964,50 +61371,35 @@
               4,
               5,
               6,
-              7,
-              null,
-              null,
-              null,
-              8
-            ],
-            [
               0,
               1,
               2,
-              3
+              3,
+              null,
+              null,
+              7,
+              8
             ]
           ],
           "additions": [
             [
               {
-                "point": 8,
+                "point": 11,
                 "xy": [
-                  1148,
-                  1100
+                  864,
+                  1012
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               },
               {
-                "point": 9,
+                "point": 12,
                 "xy": [
-                  1148,
+                  928,
                   1100
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
-              },
-              {
-                "point": 10,
-                "xy": [
-                  1148,
-                  1100
-                ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               }
-            ],
-            []
+            ]
           ]
         },
         {
@@ -62016,25 +61408,20 @@
           "weight": 100,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62046,61 +61433,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1068,
-                  1100
+                  334,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1068,
-                  1100
+                  334,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   1068,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1068,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62111,25 +61478,20 @@
           "weight": 300,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62141,61 +61503,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1010,
-                  1100
+                  390,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1010,
-                  1100
+                  390,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   1010,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1010,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62206,25 +61548,20 @@
           "weight": 400,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62236,61 +61573,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  980,
-                  1100
+                  420,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  980,
-                  1100
+                  420,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   980,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  980,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62301,25 +61618,20 @@
           "weight": 500,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62331,61 +61643,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  944,
-                  1100
+                  458,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  944,
-                  1100
+                  458,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   944,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  944,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62396,25 +61688,20 @@
           "weight": 600,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62426,73 +61713,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1081,
-                  550
+                  496,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1081,
-                  550
+                  496,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
-                  1081,
-                  550
+                  908,
+                  1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1081,
-                  550
-                ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62503,21 +61758,21 @@
           "weight": 700,
           "glyph": "four.tf",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 9,
-              "derivedPoints": 12,
+              "derivedPoints": 9,
               "sourceSeam": 0,
-              "constantSegments": 3,
-              "fullFlagsAndDirectedPolynomialStreamRecovered": true
+              "constantSegments": 0,
+              "fullFlagsAndDirectedPolynomialStreamRecovered": true,
+              "retracedSeamSegments": 2
             },
             {
               "sourcePoints": 4,
@@ -62536,50 +61791,35 @@
               4,
               5,
               6,
-              7,
-              null,
-              null,
-              null,
-              8
-            ],
-            [
               0,
               1,
               2,
-              3
+              3,
+              null,
+              null,
+              7,
+              8
             ]
           ],
           "additions": [
             [
               {
-                "point": 8,
+                "point": 11,
                 "xy": [
-                  1148,
-                  1100
+                  864,
+                  1012
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               },
               {
-                "point": 9,
+                "point": 12,
                 "xy": [
-                  1148,
+                  928,
                   1100
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
-              },
-              {
-                "point": 10,
-                "xy": [
-                  1148,
-                  1100
-                ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               }
-            ],
-            []
+            ]
           ]
         },
         {
@@ -62588,25 +61828,20 @@
           "weight": 100,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62618,61 +61853,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  992,
-                  1100
+                  258,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  992,
-                  1100
+                  258,
+                  548
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   992,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  992,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62683,25 +61898,20 @@
           "weight": 300,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62713,61 +61923,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  934,
-                  1100
+                  314,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  934,
-                  1100
+                  314,
+                  534
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   934,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  934,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62778,25 +61968,20 @@
           "weight": 400,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62808,61 +61993,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  904,
-                  1100
+                  342,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  904,
-                  1100
+                  342,
+                  524
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   904,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  904,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62873,25 +62038,20 @@
           "weight": 500,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62903,61 +62063,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  868,
-                  1100
+                  380,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  868,
-                  1100
+                  380,
+                  538
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
                   868,
                   1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
-              },
-              {
-                "point": 3,
-                "xy": [
-                  868,
-                  1100
-                ],
-                "kind": "collapsed-counter",
-                "construction": "original-upright-top-left",
-                "sourceAnchor": 9
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -62968,25 +62108,20 @@
           "weight": 600,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 12,
-              "derivedPoints": 12,
+              "derivedPoints": 15,
               "sourceSeam": 0,
-              "constantSegments": 0,
+              "constantSegments": 3,
               "fullFlagsAndDirectedPolynomialStreamRecovered": true
-            },
-            {
-              "constantCounter": true,
-              "points": 4
             }
           ],
           "sourceOrdinals": [
@@ -62998,73 +62133,41 @@
               4,
               5,
               6,
+              null,
+              null,
               7,
               8,
               9,
+              null,
               10,
               11
-            ],
-            [
-              null,
-              null,
-              null,
-              null
             ]
           ],
           "additions": [
-            [],
             [
               {
-                "point": 0,
+                "point": 7,
                 "xy": [
-                  1004,
-                  550
+                  418,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 1,
+                "point": 8,
                 "xy": [
-                  1004,
-                  550
+                  418,
+                  554
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               },
               {
-                "point": 2,
+                "point": 12,
                 "xy": [
-                  1004,
-                  550
+                  832,
+                  1100
                 ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
-              },
-              {
-                "point": 3,
-                "xy": [
-                  1004,
-                  550
-                ],
-                "kind": "collapsed-counter",
-                "construction": "upright-right-edge-midpoint",
-                "sourcePair": [
-                  10,
-                  11
-                ]
+                "kind": "duplicate-line"
               }
             ]
           ]
@@ -63075,21 +62178,21 @@
           "weight": 700,
           "glyph": "four.gavia.pnum",
           "contourPoints": [
-            12,
-            4
+            15
           ],
           "spans": [
             {
-              "label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"
+              "label": "notch with matched diagonal, crossbar and upright edges"
             }
           ],
           "endpointRecovery": [
             {
               "sourcePoints": 9,
-              "derivedPoints": 12,
+              "derivedPoints": 9,
               "sourceSeam": 0,
-              "constantSegments": 3,
-              "fullFlagsAndDirectedPolynomialStreamRecovered": true
+              "constantSegments": 0,
+              "fullFlagsAndDirectedPolynomialStreamRecovered": true,
+              "retracedSeamSegments": 2
             },
             {
               "sourcePoints": 4,
@@ -63108,50 +62211,35 @@
               4,
               5,
               6,
-              7,
-              null,
-              null,
-              null,
-              8
-            ],
-            [
               0,
               1,
               2,
-              3
+              3,
+              null,
+              null,
+              7,
+              8
             ]
           ],
           "additions": [
             [
               {
-                "point": 8,
+                "point": 11,
                 "xy": [
-                  1072,
-                  1100
+                  786,
+                  1012
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               },
               {
-                "point": 9,
+                "point": 12,
                 "xy": [
-                  1072,
+                  852,
                   1100
                 ],
-                "kind": "duplicate-line",
-                "landmark": "K"
-              },
-              {
-                "point": 10,
-                "xy": [
-                  1072,
-                  1100
-                ],
-                "kind": "duplicate-line",
-                "landmark": "K"
+                "kind": "seam-return"
               }
-            ],
-            []
+            ]
           ]
         },
         {
@@ -85080,7 +84168,7 @@
         }
       ],
       "status": "draft correspondence; interpolation and optical acceptance pending",
-      "fourCorrespondence": "Original seam A; Bold K duplicated three times; H/I/J converge to K, G to M",
+      "fourCorrespondence": "One notch outline; Bold outer and counter joined by a retraced seam",
       "variationBasis": {
         "basis": "adjacent-master nodal tents; direct integer deltas including four phantom points",
         "normalizedKnots": {
@@ -89008,8 +88096,8 @@
   "files": [
     {
       "file": "Gavia-Variable.woff2",
-      "sha256": "f5745e2b09b64b4361bde1c2c545076214e715b8ff31a3010cd55afeb566c931",
-      "bytes": 131620,
+      "sha256": "a703ec88e132f56b2d28293cb5b06ed84cf5e6f2f1af3306dd6cd34f3675dabe",
+      "bytes": 131572,
       "style": "normal",
       "subset": "full",
       "postFormat": 2.0,
@@ -89017,8 +88105,8 @@
     },
     {
       "file": "Gavia-Variable-Core.woff2",
-      "sha256": "8de3fe92b8672577921d6bebdffa1f49d98d3643569f2e0ca065b83150352c77",
-      "bytes": 75428,
+      "sha256": "a8cafa39b25f365a7ba674f7450c10dc536172bc8db06512e22ff5c25c01b5bf",
+      "bytes": 75336,
       "style": "normal",
       "subset": "core",
       "postFormat": 3.0,
@@ -89026,8 +88114,8 @@
     },
     {
       "file": "Gavia-Variable-Italic.woff2",
-      "sha256": "1f1bfd7d8eb291fdef83b734d37dd67f6987bf02815b0a56fe0597866239b8ce",
-      "bytes": 138676,
+      "sha256": "112e91577a43164fed0a8e8baeef8af365051f6fc77500efd978c9ec26e7b6c3",
+      "bytes": 138408,
       "style": "italic",
       "subset": "full",
       "postFormat": 2.0,
@@ -89035,8 +88123,8 @@
     },
     {
       "file": "Gavia-Variable-Italic-Core.woff2",
-      "sha256": "b11b33d72b977166d7db430d4f005e52bb81c0892893888580cc280bd16ac479",
-      "bytes": 79696,
+      "sha256": "b19b1ad4a5d84a4695eb691677da47eff77f5663ac84c1cbec11ed37d0bb08a1",
+      "bytes": 79672,
       "style": "italic",
       "subset": "core",
       "postFormat": 3.0,
@@ -89049,10 +88137,10 @@
   },
   "sizeBudget": {
     "targetMainPageFontBytes": 80000,
-    "normalCoreBytes": 75428,
+    "normalCoreBytes": 75336,
     "coreAssetBytesByStyle": {
-      "normal": 75428,
-      "italic": 79696
+      "normal": 75336,
+      "italic": 79672
     },
     "coreAssetBudgetPassed": true,
     "status": "core asset budgets passed; actual main-page browser transfer and acceptance pending"

@@ -57,7 +57,7 @@ It contains 12 static TTFs, 12 static and four variable WOFF2s, standalone CSS,
 provenance, both licenses and brief
 instructions. Extract the ZIP, keep `legato.css` beside the WOFF2 files and add
 `<link rel="stylesheet" href="./legato.css">`. For desktop applications install the TTFs.
-The previous `Gavia-Sans-0.6.zip` link still serves the original files.
+The previous `Gavia-Sans-0.6.zip` link serves the same font under the Gavia family names.
 
 For direct package imports, `legato-ui/fonts/legato/Legato-Regular.woff2` and
 `legato-ui/fonts/gavia/Gavia-Regular.woff2` resolve to the same web asset.
@@ -113,7 +113,7 @@ The complete family retains all characters and numeric alternatives. Separate
 family names allow an entire combining cluster to use the complete face rather
 than splitting its base and accents across subsets of one family.
 
-Normal Core is 75,428 bytes and italic Core is 79,696 bytes. The builder enforces
+Normal Core is 75,336 bytes and italic Core is 79,672 bytes. The builder enforces
 an **80,000-byte Core limit in both styles**. Text using both styles, extended
 characters or combining marks can load additional files. Keep the complete
 `Legato Sans` face after `Legato Sans Core` in a custom stack.

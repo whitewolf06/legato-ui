@@ -30,6 +30,7 @@ from variable_geometry import (
     parts_in_order,
     point_blocks,
     verify_endpoint,
+    verify_four_endpoint,
 )
 
 
@@ -158,33 +159,6 @@ class VariableEndpointTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic order changed"):
             verify_endpoint([original], [list(reversed(original))])
 
-    def test_constant_counter_can_appear_without_changing_an_endpoint(self):
-        original = contour([((0, 0), 1), ((8, 0), 1), ((8, 8), 1), ((0, 8), 1)])
-        counter = [{"xy": (4, 4), "flag": 1, "source": None, "kind": "collapsed-counter"}
-                   for _ in range(4)]
-        self.assertTrue(verify_endpoint([original], [original, counter])[1]["constantCounter"])
-        expanded_counter = copy.deepcopy(counter)
-        expanded_counter[1]["xy"] = (5, 4)
-        with self.assertRaisesRegex(ValueError, "entirely constant"):
-            verify_endpoint([original], [original, expanded_counter])
-        outside_counter = copy.deepcopy(counter)
-        for point in outside_counter:
-            point["xy"] = (10, 4)
-        with self.assertRaisesRegex(ValueError, "coordinate bounds"):
-            verify_endpoint([original], [original, outside_counter])
-
-    def test_four_k_duplicates_preserve_original_vertices_and_counter(self):
-        outer = contour([((0, 0), 1), ((0, 8), 1), ((2, 10), 1), ((6, 10), 1),
-                         ((8, 8), 1), ((10, 4), 1), ((8, 0), 1), ((6, -2), 1), ((2, -2), 1)])
-        counter = contour([((2, 2), 1), ((4, 2), 1), ((4, 4), 1), ((2, 4), 1)])
-        original = [outer, counter]
-        before = copy.deepcopy(original)
-        normalized = four_contours(original, 700, "normal", "default")
-        self.assertEqual(list(map(len, normalized)), [12, 4])
-        self.assertEqual(verify_endpoint(original, normalized)[0]["constantSegments"], 3)
-        self.assertEqual(normalized[1], counter)
-        self.assertEqual(original, before)
-
     def test_disconnected_semantic_spans_and_fixed_span_padding_fail_closed(self):
         original = contour([((0, 0), 1), ((4, 8), 0), ((8, 0), 1)])
         blocks = point_blocks(original)
@@ -193,6 +167,52 @@ class VariableEndpointTests(unittest.TestCase):
         parts = parts_in_order(original, ("bowl", "close"), [[blocks[0]], [blocks[1]]], set())
         with self.assertRaisesRegex(ValueError, "fixed semantic span"):
             pad_parts(original, parts, [2, 1])
+
+
+class FourInterpolationTests(unittest.TestCase):
+    def setUp(self):
+        # Upright default four from the frozen 600 and 700 masters at 2000 UPM.
+        self.semibold = [contour((xy, 1) for xy in (
+            (774, 0), (774, 310), (188, 310), (188, 570), (674, 1414), (952, 1414),
+            (428, 554), (428, 530), (774, 530), (774, 1100), (1014, 1100), (1014, 0),
+        ))]
+        self.bold = [contour((xy, 1) for xy in vertices) for vertices in (
+            ((740, 0), (740, 294), (188, 294), (188, 570), (674, 1414), (990, 1414),
+             (794, 1100), (1014, 1100), (1014, 0)),
+            ((740, 1012), (462, 570), (462, 546), (740, 546)),
+        )]
+
+    def test_four_recovers_both_endpoints_and_rejects_a_shifted_bold_seam(self):
+        semibold = four_contours(self.semibold, 600)
+        bold = four_contours(self.bold, 700)
+        self.assertEqual(list(map(len, semibold)), [15])
+        self.assertEqual(list(map(len, bold)), [15])
+        self.assertEqual(verify_four_endpoint(self.semibold, semibold)[0]["constantSegments"], 3)
+        recovered = verify_four_endpoint(self.bold, bold)
+        self.assertEqual([item["sourcePoints"] for item in recovered], [9, 4])
+        self.assertEqual(recovered[0]["retracedSeamSegments"], 2)
+        next(point for point in bold[0] if point.get("kind") == "seam-return")["xy"] = (741, 1012)
+        with self.assertRaisesRegex(ValueError, "return along the same edge"):
+            verify_four_endpoint(self.bold, bold)
+
+    def test_four_keeps_the_aperture_between_diagonal_and_upright(self):
+        semibold = four_contours(self.semibold, 600)
+        bold = four_contours(self.bold, 700)
+        for weight in range(601, 700):
+            progress = Fraction(weight - 600, 100)
+            for y, aperture_x in ((650, 650), (900, 680)):
+                crossings = []
+                for start, end in zip(semibold, bold, strict=True):
+                    points = [tuple(a + (b - a) * progress for a, b in zip(low["xy"], high["xy"]))
+                              for low, high in zip(start, end, strict=True)]
+                    crossings.extend(x1 + (x2 - x1) * (y - y1) / (y2 - y1)
+                                     for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1])
+                                     if min(y1, y2) <= y < max(y1, y2))
+                with self.subTest(weight=weight, y=y):
+                    self.assertEqual(len(crossings), 4)
+                    _, diagonal, upright, _ = sorted(crossings)
+                    self.assertLess(diagonal, aperture_x)
+                    self.assertLess(aperture_x, upright)
 
 
 class VariablePreflightTests(unittest.TestCase):

@@ -6,10 +6,10 @@ retained; implied quadratic midpoints and line degree-elevation controls are
 then integral, without rounding. Padding is confined to named authored spans,
 and consists of constant segments at their existing on-curve landmarks.
 
-This is a draft interpolation model, not optical approval. In particular, four
-uses the explicitly documented K/seam-A correspondence at the 600/700 topology
-change. Every endpoint is checked algebraically before it can reach a compiler.
-No drawing module, converter, ignored evidence file or output path is needed.
+Four uses a retraced seam to align the open and closed drawings across the
+600/700 topology change. Every endpoint is checked algebraically before it can
+reach a compiler. No drawing module, converter, ignored evidence file or output
+path is needed.
 """
 from __future__ import annotations
 
@@ -22,18 +22,7 @@ WEIGHTS = (100, 300, 400, 500, 600, 700)
 DIGITS = "02345689"
 VARIANTS = ("default", "tabular", "proportional")
 
-# Explicit correspondence at the accepted 600 endpoint, in the derived 2000
-# UPM grid. Each counter is wholly constant here, so it contributes no outline
-# or ink. These are the six bounded K/seam-A candidates, not fitted outlines.
-# At 100..500 the existing upright-top-left vertex supplies the collapse point.
-FOUR_COUNTER_AT_600 = {
-    ("normal", "default"): (1014, 550),
-    ("normal", "tabular"): (1014, 550),
-    ("normal", "proportional"): (936, 550),
-    ("italic", "default"): (1081, 550),
-    ("italic", "tabular"): (1081, 550),
-    ("italic", "proportional"): (1004, 550),
-}
+FOUR_BOLD_JUNCTION = 6
 
 
 def require(condition, message):
@@ -386,24 +375,11 @@ def exact_segments(contour):
 
 def verify_endpoint(original, normalized):
     """Fail closed unless only declared exact representation changes occurred."""
-    require(len(normalized) in (len(original), len(original)+1), "Unexpected added contour")
+    require(len(normalized) == len(original), "Source contour count changed")
     details = []
-    for contour_index, candidate in enumerate(normalized):
+    for source, candidate in zip(original, normalized):
         require(candidate and all(isinstance(value, int) for p in candidate for value in p["xy"]),
                 "Normalized coordinates are not integral")
-        if contour_index == len(original):
-            require(len(candidate) == 4 and all(point.get("kind") == "collapsed-counter"
-                    and point["source"] is None and point["flag"] == 1
-                    and point["xy"] == candidate[0]["xy"] for point in candidate),
-                    "Added counter must be entirely constant")
-            xs = [point["xy"][0] for contour in original for point in contour]
-            ys = [point["xy"][1] for contour in original for point in contour]
-            x, y = candidate[0]["xy"]
-            require(min(xs) <= x <= max(xs) and min(ys) <= y <= max(ys),
-                    "Collapsed counter changes the source coordinate bounds")
-            details.append({"constantCounter": True, "points": 4})
-            continue
-        source = original[contour_index]
         for point in candidate:
             if point["source"] is not None:
                 continue
@@ -448,37 +424,43 @@ def verify_endpoint(original, normalized):
     return details
 
 
-def four_contours(original, weight, style, variant):
-    """Finite K/seam-A model: endpoint preservation is distinct from optical UAT."""
+def four_contours(original, weight):
+    """Interpolate the sides of the notch against the sides of the Bold counter."""
     require(all(point["flag"] == 1 for contour in original for point in contour),
             "Four must remain an all-line authored outline")
     if weight == 700:
         require(list(map(len, original)) == [9, 4], "Four Bold topology must remain 9+4")
-        outer = []
-        for index, point in enumerate(original[0]):
-            outer.append(deepcopy(point))
-            if index == 7:  # Authored right upright top K; original cyclic seam A.
-                for _ in range(3):
-                    outer.append({"xy": point["xy"], "flag": 1, "source": None,
-                                  "kind": "duplicate-line", "landmark": "K"})
-        return [outer, deepcopy(original[1])]
+        outer, counter = deepcopy(original)
+        junction = outer[FOUR_BOLD_JUNCTION]
+        # Walk from the diagonal/upright junction to the tip of the counter,
+        # around the counter, and back along the same edge. The two traversals
+        # cancel at Bold and become opposite sides of the notch at lower weights.
+        seam_return = [{"xy": point["xy"], "flag": 1, "source": None, "kind": "seam-return"}
+                       for point in (counter[0], junction)]
+        return [outer[:FOUR_BOLD_JUNCTION + 1] + counter + seam_return + outer[FOUR_BOLD_JUNCTION + 1:]]
     require(len(original) == 1 and len(original[0]) == 12, "Four lower-weight topology changed")
-    if weight == 600:
-        # The saved bounded candidate is the exact midpoint of the authored
-        # right upright edge K-L, not an independently fitted coordinate.
-        total = tuple(a+b for a, b in zip(original[0][10]["xy"], original[0][11]["xy"]))
-        require(all(value % 2 == 0 for value in total), "Four counter edge midpoint needs a finer grid")
-        collapse = tuple(value // 2 for value in total)
-        require(collapse == FOUR_COUNTER_AT_600[(style, variant)], "Four K-L correspondence recipe changed")
-        provenance = {"construction": "upright-right-edge-midpoint", "sourcePair": (10, 11)}
-    else:
-        collapse = original[0][9]["xy"]
-        provenance = {"construction": "original-upright-top-left", "sourceAnchor": 9}
-    counter = [{"xy": collapse, "flag": 1, "source": None, "kind": "collapsed-counter"}
-               for _ in range(4)]
-    for point in counter:
-        point.update(provenance)
-    return [deepcopy(original[0]), counter]
+    outline = deepcopy(original[0])
+    diagonal_turn = {"xy": outline[6]["xy"], "flag": 1, "source": None, "kind": "duplicate-line"}
+    upright_top = {"xy": outline[9]["xy"], "flag": 1, "source": None, "kind": "duplicate-line"}
+    return [outline[:7] + [diagonal_turn, diagonal_turn.copy()] + outline[7:10] + [upright_top] + outline[10:]]
+
+
+def verify_four_endpoint(original, normalized):
+    if len(original) == 1:
+        return verify_endpoint(original, normalized)
+
+    (outline,) = normalized
+    counter_start = FOUR_BOLD_JUNCTION + 1
+    counter_end = counter_start + len(original[1])
+    tip, junction = outline[counter_start], outline[FOUR_BOLD_JUNCTION]
+    require(outline[counter_end:counter_end + 2] == [
+        {"xy": point["xy"], "flag": point["flag"], "source": None, "kind": "seam-return"}
+        for point in (tip, junction)
+    ], "Four Bold seam must return along the same edge")
+    separated = [outline[:counter_start] + outline[counter_end + 2:], outline[counter_start:counter_end]]
+    details = verify_endpoint(original, separated)
+    details[0]["retracedSeamSegments"] = 2
+    return details
 
 
 def write_contours(font, name, contours):
@@ -522,7 +504,7 @@ def normalize_variable_masters(masters, style):
     require(all(font["head"].unitsPerEm == 2000 for font in masters), "Scale the whole font to 2000 UPM first")
     report = {"style": style, "unitsPerEm": 2000, "glyphs": [],
               "status": "draft correspondence; interpolation and optical acceptance pending",
-              "fourCorrespondence": "Original seam A; Bold K duplicated three times; H/I/J converge to K, G to M"}
+              "fourCorrespondence": "One notch outline; Bold outer and counter joined by a retraced seam"}
     for digit in DIGITS:
         for variant in VARIANTS:
             rows = []
@@ -566,14 +548,15 @@ def normalize_variable_masters(masters, style):
             for font, name, original, prepared in rows:
                 weight = font["OS/2"].usWeightClass
                 if digit == "4":
-                    normalized = four_contours(original, weight, style, variant)
-                    spans = [{"label": "outer:A-F/M-K/L with K duplicates; constant-to-authored counter"}]
+                    normalized = four_contours(original, weight)
+                    spans = [{"label": "notch with matched diagonal, crossbar and upright edges"}]
+                    endpoint = verify_four_endpoint(original, normalized)
                 else:
                     converted = [pad_parts(points, parts, target)
                                  for (points, parts), target in zip(prepared, targets)]
                     normalized = [contour for contour, _ in converted]
                     spans = [span for _, span in converted]
-                endpoint = verify_endpoint(original, normalized)
+                    endpoint = verify_endpoint(original, normalized)
                 topologies.append([[point["flag"] for point in contour] for contour in normalized])
                 metrics = font["hmtx"][name]
                 write_contours(font, name, normalized)

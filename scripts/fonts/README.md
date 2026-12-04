@@ -88,8 +88,10 @@ tracked normalizer derives compatible numeral representations in memory from
 the accepted masters; it does not redraw them, fit a donor outline or edit the
 frozen static binaries. Exact midpoint/line constructions on a complete 2000 UPM
 font grid retain source points, flags, metrics and directed endpoint curves.
-The four uses an explicit K/seam-A correspondence; intermediate optical quality
-is not established by matching the six accepted endpoints.
+The four aligns the diagonal and upright on opposite sides of one notch.
+At Bold, a retraced edge connects the outer contour to the counter and cancels
+in the filled outline. The interpolation test checks the opening at intermediate
+weights as well as exact recovery of the source contours.
 
 The existing `build_variable.py` builds actual variable data from all six
 masters with direct integer nodal outline deltas. It retains the existing
