@@ -7,6 +7,8 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
+## 1.5.0 — prepared
+
 - Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter,
   WlDateTimePicker and WlTreeTable with live English and Russian examples.
 - Added getWlVirtualRange, createWlSelectionIndex and toggleWlSelection to
@@ -23,7 +25,9 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 - WlDatePicker and WlDateTimePicker now center the calendar and fit the day grid
   to the panel. Use `panelOptions` to set width limits and alignment.
 - WlMultiSelect can submit repeated primitive fields with
-  `formValueMode="values"`. Existing forms keep the displayed label by default.
+  `formValueMode="values"`. By default it submits the label. Empty and disabled controls submit nothing.
+- Escape in the WlSelect and WlMultiSelect search field returns focus to the control.
+- See the [upgrade guide](docs/migration-1.5.0.md) for form behavior and imports.
 
 ## 1.4.1 — 2026-12-04
 
