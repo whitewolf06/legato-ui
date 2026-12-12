@@ -61,6 +61,7 @@ export { WlList } from "./generic-contracts";
 export { WlKbd } from "./native-contracts";
 export { WlSkipLink } from "./native-contracts";
 export { WlVisuallyHidden } from "./native-contracts";
+export { WlMeter } from "./native-contracts";
 export { WlRelativeTime } from "./native-contracts";
 export { WlSplitter } from "./native-contracts";
 export { WlDateTimePicker } from "./native-contracts";

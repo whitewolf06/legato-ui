@@ -35,6 +35,7 @@ export const navigationManifest = /* @__PURE__ */ defineComponentManifest([
       { name: "items", type: "array", required: true, description: "Links and one level of disclosure groups." },
       { name: "label", type: "string", description: "Accessible name of the navigation landmark." },
       { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal", description: "Layout of the top-level links and groups." },
+      { name: "animatedIndicator", type: "boolean", default: false, description: "Animate the indicator when the active item changes." },
       { name: "pt", type: "object", description: "Attributes of the landmark, lists, items, links and disclosures." }
     ],
     slots: [{ name: "link" }],

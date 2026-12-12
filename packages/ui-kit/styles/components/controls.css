@@ -53,9 +53,7 @@
   .wl-toolbar:where([data-density="compact"]) { gap: var(--wl-space-xs); }
   .wl-toolbar:where([aria-disabled="true"]) { opacity: 0.6; }
   .wl-tags-input { display: flex; align-items: center; flex-wrap: wrap; gap: var(--wl-space-xs); min-height: var(--wl-input-height); padding: var(--wl-space-xs) var(--wl-space-sm); border: 1px solid var(--wl-border); border-radius: var(--wl-input-radius); background: var(--wl-bg); color: var(--wl-text); }
-  .wl-tags-input:focus-within { border-color: var(--wl-accent); box-shadow: var(--wl-focus-ring); }
   .wl-tags-input:where(.is-invalid) { border-color: var(--wl-danger); }
-  .wl-tags-input:where(.is-invalid):focus-within { box-shadow: var(--wl-focus-ring-danger); }
   .wl-tags-input:where(.is-disabled) { background: var(--wl-bg-soft); color: var(--wl-text-3); opacity: 0.7; }
   .wl-tags-input:where([data-size="sm"]) { min-height: var(--wl-input-height-sm); font-size: var(--wl-type-small-size); }
   .wl-tags-input:where([data-size="lg"]) { min-height: var(--wl-input-height-lg); }
@@ -65,7 +63,6 @@
   .wl-tags-input__tag { display: inline-flex; align-items: center; gap: var(--wl-space-xs); max-width: 100%; padding: var(--wl-space-2) var(--wl-space-xs); border-radius: var(--wl-radius-sm); background: var(--wl-accent-soft); color: var(--wl-text); }
   .wl-tags-input__label { overflow: hidden; text-overflow: ellipsis; }
   .wl-tags-input__remove { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 20px; height: 20px; padding: 0; border: 0; border-radius: var(--wl-radius-sm); color: inherit; background: transparent; cursor: pointer; }
-  .wl-tags-input__remove:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: 1px; }
   .wl-tags-input__remove:disabled { cursor: not-allowed; }
   .wl-tooltip-component__trigger { display: inline-flex; align-items: center; max-width: 100%; }
   .wl-tooltip-component__trigger:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: 2px; border-radius: var(--wl-radius-sm); }

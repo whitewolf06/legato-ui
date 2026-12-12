@@ -341,6 +341,10 @@ export interface WlPtMap<TOpen extends boolean = true> {
     suffix: WlPtSection;
   }, TOpen>;
   slider?: Sections<{
+    zones: WlPtSection;
+    zone: WlPtSection;
+    legend: WlPtSection;
+    zoneLabel: WlPtSection;
     root: WlPtSection;
     input: WlPtSection;
     startInput: WlPtSection;
@@ -440,6 +444,7 @@ export interface WlPtMap<TOpen extends boolean = true> {
     arrow: WlPtSection<WlPtContext, WlTooltipPtAttributes>;
   }, TOpen>;
   segmented: Sections<{
+    indicator: WlPtSection;
     root: WlPtSection;
     item: Sections<{
       root: WlPtSection<WlPtActiveContext>;
@@ -492,6 +497,16 @@ export interface WlPtMap<TOpen extends boolean = true> {
   }, TOpen>;
   visuallyHidden?: Sections<{
     root: WlPtSection;
+  }, TOpen>;
+  meter?: Sections<{
+    root: WlPtSection;
+    dial: WlPtSection;
+    track: WlPtSection;
+    arc: WlPtSection;
+    ticks: WlPtSection;
+    value: WlPtSection;
+    label: WlPtSection;
+    status: WlPtSection;
   }, TOpen>;
   relativeTime?: Sections<{
     root: WlPtSection;

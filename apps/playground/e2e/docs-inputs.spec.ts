@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { expectInsetFocus } from "./field-focus";
 import { russianPlaygroundUrl } from "./playground-url";
 
 function docsUrl(baseURL: string | undefined, component: string): string {
@@ -17,6 +18,25 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(async ({ page }) => {
   expect(errors.get(page), "Input documentation has no runtime errors").toEqual([]);
+});
+
+test("a clipped text field keeps its focus mark inside the border, including forced colors", async ({ page, baseURL }) => {
+  await page.goto(russianPlaygroundUrl(docsUrl(baseURL, "WlInput")), { waitUntil: "domcontentloaded" });
+  const input = page.locator(".docs-content .docs-example-stage .wl-input").first();
+  await input.evaluate((node) => {
+    node.parentElement!.style.overflow = "hidden";
+    node.parentElement!.style.padding = "0";
+  });
+  await input.click();
+  await expect(input).toBeFocused();
+  await expectInsetFocus(input);
+  await page.emulateMedia({ forcedColors: "active" });
+  await expect(input).toHaveCSS("outline-style", "solid");
+  await expect(input).toHaveCSS("outline-width", "2px");
+  await expect(input).toHaveCSS("outline-offset", "-2px");
+  await input.press("Tab");
+  await expect(input).not.toBeFocused();
+  await expect(input).toHaveCSS("outline-style", "none");
 });
 
 test("checkbox documentation demonstrates a real mixed group, labels, validation and disabled state", async ({ page, baseURL }) => {
@@ -211,8 +231,7 @@ test("autocomplete keeps one focus ring and anchors suggestions to the full chip
   const popup = page.locator(".wl-autocomplete-overlay:not([inert])");
   await button.click();
   await expect(input).toBeFocused();
-  await expect(input).toHaveCSS("outline-style", "none");
-  await expect(field).toHaveCSS("outline-style", "solid");
+  await expectInsetFocus(field);
 
   async function expectAligned() {
     await expect(popup).toBeVisible();
@@ -242,6 +261,7 @@ test("autocomplete keeps one focus ring and anchors suggestions to the full chip
   await expect(popup.getByRole("option")).toHaveCount(1);
   await field.locator(".wl-multiselect__chip-remove").click();
   await expect(input).toBeFocused();
+  await expectInsetFocus(field);
   await expect(input).toHaveValue("Ел");
   await expect(popup.getByRole("option")).toHaveCount(1);
 });
@@ -252,8 +272,7 @@ test("date picker fits and centers its grid as the field and viewport resize", a
   const field = page.locator(".docs-content .docs-example-stage").first().locator(".wl-dp");
   const panel = page.locator(".wl-dp__panel:not([inert])");
   await field.getByRole("button").click();
-  await expect(field).toHaveCSS("outline-style", "solid");
-  await expect(field).toHaveCSS("box-shadow", "none");
+  await expectInsetFocus(field);
   await expect(field.getByRole("button")).toHaveCSS("outline-style", "none");
   const resizeField = (width: number) => field.evaluate((node, pixels) => {
     node.style.width = pixels + "px";
@@ -281,4 +300,25 @@ test("date picker fits and centers its grid as the field and viewport resize", a
   await expect(panel).toHaveCSS("width", "264px");
   await expect(panel).toHaveCSS("left", "4px");
   expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+test("date range focus follows the active endpoint without an outer ring @cross-browser", async ({ page, baseURL }) => {
+  await page.goto(russianPlaygroundUrl(docsUrl(baseURL, "WlDatePicker")), { waitUntil: "domcontentloaded" });
+  const range = page.getByTestId("docs-date-range");
+  const endpoints = range.locator(".wl-dp__input");
+  await expect(endpoints).toHaveCount(2);
+  const start = endpoints.first();
+  const end = endpoints.last();
+  await start.focus();
+  await expectInsetFocus(start);
+  await start.press("Tab");
+  await expect(end).toBeFocused();
+  await expectInsetFocus(end);
+  await expect(start).toHaveCSS("box-shadow", "none");
+  await expect(range).toHaveCSS("outline-style", "none");
+  expect(await range.evaluate((node) => getComputedStyle(node, "::after").boxShadow)).toBe("none");
+  await end.press("Shift+Tab");
+  await expect(start).toBeFocused();
+  await expectInsetFocus(start);
+  await expect(end).toHaveCSS("box-shadow", "none");
 });

@@ -1,5 +1,6 @@
 export * from "./components";
 export * from "./types";
+export type { WlMeterThreshold } from "./meter-types";
 export type { WlAvatarGroupItem, WlDescriptionItem, WlTimelineItem } from "./display-types";
 export type { WlNavigationMenuGroup, WlNavigationMenuItem, WlNavigationMenuLink, WlStepperActionsSlotProps, WlStepperPanelSlotProps } from "./workflow-types";
 export type { WlTreeExpose, WlTreeKey, WlTreeNode, WlTreeNodeSlotProps } from "./tree-types";

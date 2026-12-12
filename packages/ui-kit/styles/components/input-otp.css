@@ -39,9 +39,16 @@
     background: var(--wl-bg);
     color: var(--wl-text);
   }
-  .wl-input-otp:focus-within .wl-input-otp__cell[data-caret] {
-    outline: 2px solid var(--wl-focus-color);
-    outline-offset: 1px;
+  /* Tab can select the existing digits, leaving no collapsed caret to highlight. */
+  .wl-input-otp:focus-within .wl-input-otp__cell:is([data-caret], :nth-child(1 of [data-selected])) {
+    border-color: var(--wl-focus-color);
+    box-shadow: inset 0 0 0 1px var(--wl-focus-color);
+  }
+  @media (forced-colors: active) {
+    .wl-input-otp:focus-within .wl-input-otp__cell:is([data-caret], :nth-child(1 of [data-selected])) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
   .wl-input-otp:focus-within .wl-input-otp__cell[data-selected] {
     border-color: var(--wl-focus-color);

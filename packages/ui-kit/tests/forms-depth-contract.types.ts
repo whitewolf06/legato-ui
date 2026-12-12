@@ -1,9 +1,15 @@
-import type { WlInput, WlNumberInput, WlPasswordInput, WlSlider, WlSwitch, WlTextarea } from "../src";
+import type { WlInput, WlNumberInput, WlPasswordInput, WlSlider, WlSliderZone, WlSwitch, WlTextarea } from "../src";
+import { fromPercent } from "../src/utils";
 
 type SliderProps = InstanceType<typeof WlSlider>["$props"];
 export function formsDepthTypes(): void {
-  const scalar: SliderProps = { modelValue: 20, ariaValueText: (value) => `${value}%` };
-  const range: SliderProps = { range: true, modelValue: [20, 80], "onUpdate:modelValue": (value) => {
+  const zones = [{ start: 0, end: 50, label: "Low", tone: "info" }] as const satisfies readonly WlSliderZone[];
+  // @ts-expect-error A zone requires a text label even if it has a tone.
+  const unnamed: SliderProps = { zones: [{ start: 0, end: 20, tone: "warning" }] };
+  // @ts-expect-error Percentages are numeric.
+  fromPercent("50", 0, 1);
+  const scalar: SliderProps = { zones, modelValue: fromPercent(20, 0, 100), ariaValueText: (value) => `${value}%` };
+  const range: SliderProps = { zones, range: true, modelValue: [20, 80], "onUpdate:modelValue": (value) => {
     value[0].toFixed();
   } };
   const input: InstanceType<typeof WlInput>["$props"] = { clearable: true, loading: true, showCount: true, maxlength: 20 };
@@ -19,5 +25,5 @@ export function formsDepthTypes(): void {
   const invalidRangeListener: SliderProps = { range: true, "onUpdate:modelValue": (value: number) => {
     void value;
   } };
-  void [scalar, range, input, textarea, password, number, toggle, implicitRange, scalarRange, invalidRangeListener];
+  void [scalar, unnamed, range, input, textarea, password, number, toggle, implicitRange, scalarRange, invalidRangeListener];
 }

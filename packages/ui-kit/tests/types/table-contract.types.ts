@@ -16,6 +16,7 @@ export function tableConsumerTypes(): void {
   const props: PersonProps = { value: rows, columns };
   const keyedProps: PersonProps = {
     value: rows, columns, rowKey: "id", selectionMode: "multiple", selection: [1],
+    responsive: "stack", stackBreakpoint: 480,
     rowClass: (row) => ({ highScore: row.score > 5 }),
     sort: { key: "score", direction: "asc" },
     sortFn: (value, order) => [...value].sort((left, right) => order.direction === "asc" ? left.score - right.score : right.score - left.score)
@@ -53,12 +54,16 @@ export function tableConsumerTypes(): void {
   const wrongResolver: PersonProps = { value: rows, rowKey: (row) => row };
   // @ts-expect-error Selection uses property keys, not row objects.
   const wrongSelection: PersonProps = { value: rows, selection: rows };
+  // @ts-expect-error Only the opt-in stack layout is supported.
+  const wrongLayout: PersonProps = { value: rows, columns, responsive: "cards" };
+  // @ts-expect-error The threshold is a CSS pixel count.
+  const wrongBreakpoint: PersonProps = { value: rows, columns, stackBreakpoint: "30rem" };
   // @ts-expect-error Sort directions retain their finite contract.
   const wrongSort: WlTableSort = { key: "score", direction: "ascending" };
   // @ts-expect-error Known header slots preserve the literal field key.
   const wrongHeaderKey: "score" = headerScope.column.key;
   void [
-    keyedProps, resolverProps, columnKey, wrongKey, wrongResolver, wrongSelection, wrongSort, wrongHeaderKey
+    wrongLayout, wrongBreakpoint, keyedProps, resolverProps, columnKey, wrongKey, wrongResolver, wrongSelection, wrongSort, wrongHeaderKey
   ];
   void [
     props, virtualProps, legacyProps, nameScope, scoreScope, optionalScope, typoProps,

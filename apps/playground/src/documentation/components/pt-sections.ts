@@ -3,6 +3,16 @@ import { localizeDocumentation } from "../localize";
 
 /** Canonical public DOM sections for the 1.0 pass-through contract. */
 export const documentationPtSections: Readonly<Record<string, readonly DocumentationPtSection[]>> = localizeDocumentation({
+  WlMeter: [
+    { name: "root", element: "div.wl-meter", description: "documentation.strings.ptReviewRoot" },
+    { name: "dial", element: "svg.wl-meter__dial", description: "documentation.strings.ptGaugedial" },
+    { name: "track", element: "path.wl-meter__track", description: "documentation.strings.ptGaugetrack" },
+    { name: "arc", element: "path.wl-meter__arc", description: "documentation.strings.ptGaugearc" },
+    { name: "ticks", element: "g.wl-meter__ticks", description: "documentation.strings.ptGaugeticks" },
+    { name: "value", element: "span.wl-meter__value", description: "documentation.strings.ptGaugevalue" },
+    { name: "label", element: "span.wl-meter__label", description: "documentation.strings.ptGaugelabel" },
+    { name: "status", element: "span.wl-meter__status", description: "documentation.strings.ptGaugestatus" }
+  ],
   WlList: [
     { name: "root", element: "ul.wl-list", description: "documentation.strings.ptReviewRoot" },
     { name: "item", element: "li.wl-list__item", description: "documentation.strings.ptReviewItem" },
@@ -1583,6 +1593,7 @@ export const documentationPtSections: Readonly<Record<string, readonly Documenta
     }
   ],
   WlSegmented: [
+    { name: "indicator", element: "span.wl-segmented__indicator", description: "documentation.strings.ptGaugeindicator" },
     {
       name: "root",
       element: "div.wl-segmented",
@@ -1766,6 +1777,10 @@ export const documentationPtSections: Readonly<Record<string, readonly Documenta
     }
   ],
   WlSlider: [
+    { name: "zones", element: "div.wl-slider__zones", description: "documentation.strings.ptGaugezones" },
+    { name: "zone", element: "span.wl-slider__zone", description: "documentation.strings.ptGaugezone" },
+    { name: "legend", element: "ul.wl-slider__legend", description: "documentation.strings.ptGaugelegend" },
+    { name: "zoneLabel", element: "li.wl-slider__zone-label", description: "documentation.strings.ptGaugezoneLabel" },
     {
       name: "root",
       element: "input.wl-slider",

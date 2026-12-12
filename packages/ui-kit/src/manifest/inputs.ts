@@ -407,17 +407,18 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
   {
     name: "WlSlider",
     category: "inputs",
-    description: "Ползунок на input type=\"range\" с заполненной полосой до выбранного значения.",
+    description: "A slider with one or two handles, labeled marks and named scale intervals.",
     props: [
       { name: "min", type: "number", default: 0, description: "Минимум." },
       { name: "max", type: "number", default: 100, description: "Максимум." },
       { name: "step", type: "number", default: 1, description: "Шаг." },
+      { name: "zones", type: "array", description: "Named intervals with start, end, label and optional tone. The legend marks the current zone of each handle." },
       { name: "disabled", type: "boolean", default: false, description: "Отключает слайдер." },
       { name: "ariaLabel", type: "string", description: "aria-label." }
     ],
     slots: [],
     emits: [],
-    model: { name: "modelValue", type: "number", description: "Значение (default 0)." }
+    model: { name: "modelValue", type: "number", description: "A single value by default. With range enabled the model is a [number, number] pair." }
   },
   {
     name: "WlDatePicker",

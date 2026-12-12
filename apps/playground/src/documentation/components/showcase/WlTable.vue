@@ -5,6 +5,7 @@ import { WlButton, WlPill, WlTable, type WlTableColumn, type WlTableSort, type W
 import { computed, ref } from "vue";
 interface MaterialRow { id: number; title: string; status: string; hours: number }
 const state = ref<"ready" | "empty" | "loading">("ready");
+const narrow = ref(false);
 const selected = ref("");
 const selection = ref<PropertyKey[]>([]);
 const sort = ref<WlTableSort | null>(null);
@@ -37,12 +38,13 @@ const sortRows: WlTableSortFn<MaterialRow> = (value, order) => [...value].sort((
       :aria-pressed="state === item"
       @click="state = item"
     >{{ { ready: t("examples.data_0127"), empty: t("examples.empty_0586"), loading: t("examples.loading_0587") }[item] }}</WlButton></div>
-    <div
-      class="showcase-table-scroll"
-      tabindex="0"
-      role="region"
-      :aria-label="t('examples.materials_table_horizontal_scrolling_0588')"
-    >
+    <div class="wl-inline" data-space="sm">
+      <WlButton size="sm" :aria-pressed="narrow" @click="narrow = !narrow">
+        {{ t("examples.table_narrow_panel") }}
+      </WlButton>
+      <span class="wl-text-small">{{ t("examples.table_stack_hint") }}</span>
+    </div>
+    <div class="showcase-table-panel" :class="{ 'showcase-table-panel--narrow': narrow }">
       <WlTable
         v-model:sort="sort"
         v-model:selection="selection"
@@ -50,6 +52,8 @@ const sortRows: WlTableSortFn<MaterialRow> = (value, order) => [...value].sort((
         :columns="columns"
         :loading="state === 'loading'"
         row-key="id"
+        responsive="stack"
+        :stack-breakpoint="480"
         selection-mode="multiple"
         sticky-header
         :caption="t('examples.team_materials_0083')"
@@ -105,10 +109,14 @@ const sortRows: WlTableSortFn<MaterialRow> = (value, order) => [...value].sort((
 </template>
 
 <style scoped>
-.showcase-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--wl-border); border-radius: var(--wl-corner-control); }
-.showcase-table-scroll :deep(table) { min-width: 360px; }
-.showcase-table-scroll:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: 2px; }
-.showcase-table-scroll :deep(.showcase-table-done) { font-weight: 600; }
+.showcase-table-panel {
+  inline-size: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-corner-control);
+}
+.showcase-table-panel--narrow { max-inline-size: 360px; }
+.showcase-table-panel :deep(.showcase-table-done) { font-weight: 600; }
 .showcase-custom-table { width: 100%; border-collapse: collapse; text-align: left; }
 .showcase-custom-table th, .showcase-custom-table td { padding: var(--wl-space-sm); border-bottom: 1px solid var(--wl-border); }
 .showcase-custom-table caption { text-align: left; padding-bottom: var(--wl-space-sm); }

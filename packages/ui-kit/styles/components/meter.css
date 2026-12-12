@@ -1,0 +1,48 @@
+@layer wl.components {
+  .wl-meter {
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: min(100%, 12rem);
+    container-type: inline-size;
+    gap: var(--wl-space-xs);
+    font: inherit;
+    color: var(--wl-text);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .wl-meter__dial {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    align-self: center;
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+    color: var(--wl-accent);
+  }
+  :where(.wl-meter[data-tone="danger"]) .wl-meter__dial { color: var(--wl-danger); }
+  :where(.wl-meter[data-tone="success"]) .wl-meter__dial { color: var(--wl-success); }
+  :where(.wl-meter[data-tone="warning"]) .wl-meter__dial { color: var(--wl-warn); }
+  :where(.wl-meter[data-tone="info"]) .wl-meter__dial { color: var(--wl-info-text); }
+  :where(.wl-meter[data-tone="neutral"]) .wl-meter__dial { color: var(--wl-text-2); }
+  .wl-meter__ticks { stroke: var(--wl-text-muted); stroke-width: 1; }
+  .wl-meter__track { stroke: var(--wl-border); }
+  .wl-meter__value {
+    grid-area: 1 / 1;
+    place-self: center;
+    padding-block-start: 12%;
+    max-inline-size: 64%;
+    font-size: clamp(1rem, 13cqi, 1.75rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .wl-meter__label { font-weight: 500; }
+  .wl-meter__status { font-size: var(--wl-type-small-size); color: var(--wl-text-muted); }
+  @container (width < 8rem) {
+    .wl-meter__value { grid-area: auto; padding: 0; max-inline-size: 100%; }
+  }
+  @media (forced-colors: active) {
+    .wl-meter__arc { stroke: Highlight; }
+    .wl-meter__track { stroke: GrayText; }
+  }
+}

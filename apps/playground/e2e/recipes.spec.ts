@@ -388,6 +388,7 @@ test("checkbox marks stay centered and disabled binary controls ignore hover and
   await expect(checkbox).toBeFocused();
   await expect(box).toHaveCSS("outline-width", "2px");
   await expect(box).toHaveCSS("outline-style", "solid");
+  await expect(box).toHaveCSS("outline-offset", "-3px");
   await checkbox.press("Space");
   await expect(checkbox).not.toBeChecked();
   await expect(box.locator(".wl-checkbox__icon")).toHaveCount(0);

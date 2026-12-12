@@ -15,7 +15,12 @@ const items = computed(() => [
 
 <template>
   <div class="wl-stack" data-space="md">
-    <WlTabs v-model="active" :items="items" v-bind="preview">
+    <WlTabs
+      v-model="active"
+      animated-indicator
+      :items="items"
+      v-bind="preview"
+    >
       <template #panel="{ item }">
         <p :id="`${prefix}-${item.key}`" class="wl-text-body">
           {{ item.key === 'example-overview' ? t("examples.material_description_0134") : t("examples.material_updated_october_1_0135") }}

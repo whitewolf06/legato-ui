@@ -7,7 +7,19 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
-## 1.5.0 — prepared
+- Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors and tabs. Field values and placeholders now share the same baseline.
+
+- Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.
+
+- WlTable can stack cells inside narrow containers. WlTabs, WlSegmented and WlNavigationMenu support an optional moving selection indicator. Both features are opt-in.
+
+- The Playground includes two new recipes for a history chart with missing samples and a searchable event log with 10,000 entries.
+
+## 1.5.1 — prepared
+
+- Form fields now show a single inset focus indicator that stays visible in containers with clipped overflow. Keyboard focus distinguishes nested actions and the active date range endpoint. No API changes are required.
+
+## 1.5.0 — 2026-12-12
 
 - Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter,
   WlDateTimePicker and WlTreeTable with live English and Russian examples.

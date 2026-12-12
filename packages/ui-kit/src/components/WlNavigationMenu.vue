@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, shallowRef } from "vue";
 import type { WlPt } from "../pt-types";
 import type { WlNavigationMenuItem, WlNavigationMenuLink } from "../workflow-types";
+import { useActiveIndicator } from "../composables/useActiveIndicator";
 import { useWlLocale, useWlPt } from "../config";
 import WlIcon from "./WlIcon.vue";
 import WlLink from "./WlLink.vue";
@@ -13,9 +14,11 @@ const props = withDefaults(defineProps<{
   label?: string;
   /** Layout of the top-level links and groups. */
   orientation?: "horizontal" | "vertical";
+  /** Animate the indicator when the active item changes. */
+  animatedIndicator?: boolean;
   /** Attributes of the landmark, lists, items, links and disclosures. */
   pt?: WlPt<"navigationMenu">;
-}>(), { orientation: "horizontal" });
+}>(), { orientation: "horizontal", animatedIndicator: false });
 
 defineSlots<{
   /** Customize the content of a navigation link. */
@@ -24,6 +27,12 @@ defineSlots<{
 
 const locale = useWlLocale();
 const section = useWlPt("navigationMenu", computed(() => props.pt));
+
+const list = shallowRef<HTMLElement | null>(null);
+const indicator = useActiveIndicator(
+  list, () => props.animatedIndicator, '.wl-navigation-menu__link[aria-current="page"]',
+  (link, root) => link.parentElement?.parentElement === root
+);
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key !== "Escape" || !(event.target instanceof Element)) return;
@@ -47,7 +56,14 @@ function onKeydown(event: KeyboardEvent): void {
     @keydown="onKeydown"
   >
     <!-- eslint-disable-next-line vuejs-accessibility/no-redundant-roles -->
-    <ul v-bind="section('list')" class="wl-navigation-menu__list" role="list">
+    <ul
+      ref="list"
+      v-bind="section('list')"
+      :data-wl-indicator="indicator?.state"
+      :style="indicator?.style"
+      class="wl-navigation-menu__list"
+      role="list"
+    >
       <li
         v-for="item in items"
         :key="item.key"

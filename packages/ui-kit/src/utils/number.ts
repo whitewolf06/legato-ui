@@ -18,6 +18,22 @@ export function toPercent(value: number, min: number, max: number): number {
   return clamp(share * 100, 0, 100);
 }
 
+/**
+ * Map a percentage to a bounded value without snapping to a step.
+ * A non-finite percentage or an invalid range falls back to the finite minimum, or zero.
+ * @example
+ * fromPercent(25, -40, 120); // 0
+ */
+export function fromPercent(percent: number, min: number, max: number): number {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return finiteOr(min, 0);
+  const fraction = clamp(percent, 0, 100) / 100;
+  if (fraction === 0) return min;
+  if (fraction === 1) return max;
+  const span = max - min;
+  // Opposite finite endpoints can overflow subtraction even when their midpoint is finite.
+  return Number.isFinite(span) ? min + fraction * span : min * (1 - fraction) + max * fraction;
+}
+
 export function roundToStep(value: number, step: number, min = 0): number {
   const increment = finiteOr(step, 1);
   if (increment <= 0) return finiteOr(value, min);
