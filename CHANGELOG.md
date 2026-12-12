@@ -9,6 +9,8 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## 1.6.0 — prepared
 
+- Increased the hit area of field actions and range slider handles to at least 24 pixels. The visible track keeps its original thickness.
+
 - Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors and tabs. Field values and placeholders now share the same baseline.
 
 - Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.

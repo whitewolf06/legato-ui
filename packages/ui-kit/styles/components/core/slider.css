@@ -69,7 +69,7 @@
   .wl-slider__zones {
     position: relative;
     height: var(--wl-space-xs);
-    margin-inline: calc(var(--wl-slider-thumb) / 2);
+    margin-inline: calc(var(--wl-slider-handle-size, var(--wl-slider-thumb)) / 2);
     border-radius: var(--wl-radius-full);
     overflow: hidden;
     pointer-events: none;

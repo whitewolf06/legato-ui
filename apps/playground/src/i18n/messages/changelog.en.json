@@ -1,4 +1,5 @@
 {
+  "changelog.actionTargetSize": "Increased the hit area of field actions and range slider handles to at least 24 pixels. The visible track keeps its original thickness.",
   "changelog.controlAlignment": "Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors and tabs. Field values and placeholders now share the same baseline.",
   "changelog.meterZones": "Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.",
   "changelog.responsiveLayout": "WlTable can stack cells inside narrow containers. WlTabs, WlSegmented and WlNavigationMenu support an optional moving selection indicator. Both features are opt-in.",
