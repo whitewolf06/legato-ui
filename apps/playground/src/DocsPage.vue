@@ -32,7 +32,7 @@ const ComponentDocumentation = asyncContent(componentGuideLoaders.standard);
 const FoundationPage = asyncContent(() => import("./documentation/foundations/FoundationPage.vue"));
 const DocumentationQualityPage = asyncContent(() => import("./documentation/quality/DocumentationQualityPage.vue"));
 const GuidePage = asyncContent(() => import("./documentation/GuidePage.vue"));
-import { documentationGuide, documentationGuideHeadingId, documentationGuideSections } from "./documentation/guides";
+import guideMetadata from "./documentation/guide-metadata.json";
 import InstallationCommand from "./documentation/InstallationCommand.vue";
 import PageOutline from "./documentation/PageOutline.vue";
 import { documentationQualityPage } from "./documentation/quality/quality";
@@ -49,9 +49,12 @@ const foundationSection = computed(() => isDocumentationFoundationSection(props.
 const assetSection = computed(() => isDocumentationAssetSection(props.section) ? props.section : undefined);
 const qualitySection = computed(() => isDocumentationQualitySection(props.section) ? props.section : undefined);
 const guideSection = computed(() => isDocumentationGuideSection(props.section) ? props.section : undefined);
-const guide = computed(() => guideSection.value ? documentationGuide(guideSection.value, playgroundLocale.value) : undefined);
-const guideLinks = computed(() => documentationGuideSections.filter((key) => key !== "installation")
-  .map((key) => ({ key, ...documentationGuide(key, playgroundLocale.value) })));
+// Full guide content is only needed when the async GuidePage is displayed.
+const guides = computed(() => guideMetadata[playgroundLocale.value]);
+const guide = computed(() => guideSection.value ? guides.value[guideSection.value] : undefined);
+const guideLinks = computed(() => Object.keys(guides.value)
+  .filter(isDocumentationGuideSection).filter((key) => key !== "installation")
+  .map((key) => ({ key, title: guides.value[key].title })));
 const pageElement = ref<HTMLElement | null>(null);
 const contentElement = ref<HTMLElement | null>(null);
 const catalogGroups = computed(() => documentationCategories.map((category) => ({
@@ -67,10 +70,7 @@ const entry = computed(() => wlManifest.find((item) => item.name === selectedCom
 const inCatalog = computed(() => props.section === "components" || !!entry.value);
 const sidebarLabel = computed(() => t(inCatalog.value ? "documentation.strings.s0840" : "documentation.strings.s0833"));
 const headingIds = computed(() => guideSection.value
-  ? [
-      ...(guideSection.value === "recipes" ? ["recipe-applications", "recipe-simple"] : []),
-      ...(guide.value?.sections.map((item, index) => documentationGuideHeadingId(guideSection.value!, item, index)) ?? [])
-    ]
+  ? undefined
   : qualitySection.value
     ? documentationQualityPage.headings.map((heading) => heading.id)
     : foundationSection.value
@@ -86,6 +86,10 @@ const headingIds = computed(() => guideSection.value
 const { activeId, headings: currentHeadings } = useDocumentationScrollspy({
   root: contentElement,
   key: () => [props.component, props.section],
+  // A guide can embed entire examples with their own headings. Only include its direct sections.
+  get headingSelector() {
+    return guideSection.value ? "[data-guide] > section > h2[id]" : "h2[id]";
+  },
   headingIds: () => headingIds.value
 });
 usePageAnchor(pageElement);

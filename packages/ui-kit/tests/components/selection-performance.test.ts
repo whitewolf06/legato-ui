@@ -2,8 +2,9 @@ import { expect, it } from "vitest";
 import { createApp, h, nextTick, ref, version } from "vue";
 import { WlMultiSelect } from "../../src";
 
-// Opt in on both revisions with WL_SELECTION_BENCH=1. Timings are diagnostic only.
-it.runIf(process.env.WL_SELECTION_BENCH)("measures virtual select-all through the parent model", async () => {
+// CI verifies the parent model and bounded DOM. Only the opt-in benchmark repeats timings.
+const benchmark = process.env.WL_SELECTION_BENCH === "1";
+it("selects all virtual options through the parent model without rendering the whole list", async () => {
   async function measure(count: number) {
     const options = Array.from({ length: count }, (_, id) => ({ id, label: String(id) }));
     const selected = ref<number[]>([]);
@@ -27,12 +28,18 @@ it.runIf(process.env.WL_SELECTION_BENCH)("measures virtual select-all through th
       await nextTick();
       const elapsed = performance.now() - start;
       expect(selected.value).toHaveLength(count);
-      expect(document.querySelectorAll('[role="option"]').length).toBeLessThan(30);
+      const rendered = document.querySelectorAll('[role="option"]').length;
+      expect(rendered).toBeGreaterThan(0);
+      expect(rendered).toBeLessThan(30);
       return elapsed;
     } finally {
       app.unmount();
       root.remove();
     }
+  }
+  if (!benchmark) {
+    await measure(10_000);
+    return;
   }
   await measure(100);
   await measure(500);
@@ -40,4 +47,4 @@ it.runIf(process.env.WL_SELECTION_BENCH)("measures virtual select-all through th
     const times = [await measure(count), await measure(count), await measure(count)];
     process.stdout.write(["Vue", version, count, "median (ms)", times.sort((a, b) => a - b)[1]!.toFixed(2)].join(" ") + "\n");
   }
-}, 600000);
+}, benchmark ? 600_000 : 10_000);
