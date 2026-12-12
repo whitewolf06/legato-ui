@@ -48,27 +48,27 @@
     "vue34/button": 27840,
     "vue34/select": 43873,
     "vue34/form": 52995,
-    "vue34/all": 170903,
+    "vue34/all": 183837,
     "vue35/button": 30374,
     "vue35/select": 47531,
     "vue35/form": 56424,
-    "vue35/all": 174311
+    "vue35/all": 187231
   },
   "fullCatalogReview": {
-    "version": "1.4.0",
-    "reason": "The full import includes twelve new components and their shared behavior.",
-    "measuredAt": "2026-11-29T14:43:24.561Z",
-    "librarySha256": "495a0b2d34beb6608ebf0c4f7c8f622e7172c9f0da958066c43a825d6a58a087",
+    "version": "1.5.0",
+    "reason": "The full import adds eight components (72 to 80), the time picker panel and shared collection utilities. See docs/maintainers/quality.md for the comparison with 0a21a4e.",
+    "measuredAt": "2026-12-12T16:14:34.681Z",
+    "librarySha256": "fe0ead9f9c53767776b4d6b2566cda96311dbdbd00b5797526b6b249e16fd48b",
     "measurements": [
       {
         "name": "vue34/all",
-        "bytes": 689553,
-        "gzip": 162764
+        "bytes": 734280,
+        "gzip": 175082
       },
       {
         "name": "vue35/all",
-        "bytes": 698661,
-        "gzip": 166010
+        "bytes": 743388,
+        "gzip": 178315
       }
     ]
   }

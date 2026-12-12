@@ -18,6 +18,10 @@ function searchSingle(event: { query: string }) {
 function searchMultiple(event: { query: string }) {
   multipleSuggestions.value = filter(event.query);
 }
+function updateParticipants(next: Person[] | null) {
+  if (next && next.length > (participants.value?.length ?? 0)) multipleSuggestions.value = [...people];
+  participants.value = next;
+}
 function label(value: unknown): string {
   return typeof value === "object" && value !== null && "label" in value ? String(value.label) : String(value ?? "");
 }
@@ -32,7 +36,9 @@ const largeOptions = computed(() => Array.from({ length: 5000 }, (_, index) =>
   [t("documentation.strings.virtualRecord"), index + 1].join(" ")
 ));
 const virtualQuery = ref("");
-const results = computed(() => largeOptions.value.filter((option) => option.toLocaleLowerCase().includes(virtualQuery.value.toLocaleLowerCase())));
+const results = computed(() => largeOptions.value.filter((option) =>
+  option.toLocaleLowerCase().includes(virtualQuery.value.toLocaleLowerCase())
+));
 
 </script>
 
@@ -58,7 +64,7 @@ const results = computed(() => largeOptions.value.filter((option) => option.toLo
         /></WlField>
         <WlField id="docs-auto-multiple" v-slot="{ id }" :label="t('examples.members_0543')"><WlAutocomplete
           :id="id"
-          v-model="participants"
+          :model-value="participants"
           :suggestions="multipleSuggestions"
           :option-label="label"
           multiple
@@ -66,6 +72,7 @@ const results = computed(() => largeOptions.value.filter((option) => option.toLo
           :dropdown-label="t('examples.show_members_0627')"
           :min-length="0"
           @complete="searchMultiple"
+          @update:model-value="updateParticipants"
         /></WlField>
       </div>
       <p class="wl-text-small wl-text-muted">{{ t("examples.the_button_opens_the_current_suggestions_the_initial_list_is_p_0628") }}</p>

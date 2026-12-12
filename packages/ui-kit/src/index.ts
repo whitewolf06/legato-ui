@@ -40,4 +40,5 @@ export type { WlFieldSlotProps } from "./field-types";
 
 export type { WlOptionGroupChildrenResolver, WlOptionLeaf, WlSelectionExpose } from "./selection-types";
 export type { WlMenuCheckEvent, WlMenuTriggerSlotProps } from "./navigation-types";
-export type { WlCalendarDaySlotProps, WlCalendarModel, WlDateFormatOptions, WlDateRangePreset, WlDisabledDates, WlTimeInterval, WlTimePickerHourFormat } from "./picker-types";
+export type { WlCalendarDaySlotProps, WlCalendarModel, WlDateFormatOptions, WlDatePickerPanelOptions, WlDateRangePreset, WlDisabledDates, WlTimeInterval, WlTimePickerHourFormat } from "./picker-types";
+export type { WlTreeTableChildren, WlTreeTableColumn, WlTreeTableSlots } from "./tree-table-types";

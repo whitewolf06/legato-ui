@@ -2,9 +2,13 @@
 import { usePlaygroundI18n } from "../../i18n";
 defineProps<{ preview?: Record<string, unknown> }>();
 const { t } = usePlaygroundI18n();
-import { WlMultiSelect } from "legato-ui";
+import { WlButton, WlMultiSelect } from "legato-ui";
 import { computed, ref } from "vue";
 const value = ref(["design", "code"]);
+const submitted = ref<string[]>();
+function readForm(event: Event) {
+  submitted.value = new FormData(event.currentTarget as HTMLFormElement).getAll("areas").map(String);
+}
 const options = computed(() => [{
   label: t("examples.areas_0082"),
   items: [
@@ -16,9 +20,11 @@ const options = computed(() => [{
 </script>
 
 <template>
-  <div class="wl-stack" data-space="md">
+  <form class="wl-stack" data-space="md" @submit.prevent="readForm">
     <WlMultiSelect
       v-model="value"
+      name="areas"
+      form-value-mode="values"
       :options="options"
       option-group-label="label"
       option-group-children="items"
@@ -31,5 +37,7 @@ const options = computed(() => [{
       :aria-label="t('examples.areas_0082')"
       v-bind="preview"
     />
-  </div>
+    <WlButton type="submit" size="sm">{{ t("documentation.strings.readSelection") }}</WlButton>
+    <output v-if="submitted" :aria-label="t('examples.areas_0082')">FormData.getAll("areas") = {{ JSON.stringify(submitted) }}</output>
+  </form>
 </template>

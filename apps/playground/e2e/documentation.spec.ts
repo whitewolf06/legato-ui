@@ -180,9 +180,25 @@ test("home opens WlButton documentation and controls update the live button, con
   await expect(sidebar.locator("#docs-component-search")).toHaveAttribute("type", "search");
   await expect(sidebar.getByText(/Найдено:/)).toHaveCount(0);
   await expect(catalog.getByRole("link")).toHaveCount(wlManifest.length);
-  await expect(catalog.getByRole("heading", { level: 3 })).toHaveText([
-    "Действия", "Ввод данных", "Данные", "Контейнеры", "Составные элементы", "Навигация", "Обратная связь", "Дополнительно"
-  ]);
+  const categories = {
+    actions: "Действия",
+    inputs: "Ввод данных",
+    data: "Данные",
+    containers: "Контейнеры",
+    composites: "Составные элементы",
+    navigation: "Навигация",
+    feedback: "Обратная связь",
+    misc: "Дополнительно"
+  };
+  const headings = catalog.getByRole("heading", { level: 3 });
+  await expect(headings).toHaveCount(Object.keys(categories).length);
+  for (const [index, [category, label]] of Object.entries(categories).entries()) {
+    const count = wlManifest.filter((entry) => entry.category === category).length;
+    const heading = headings.nth(index);
+    await expect(heading).toHaveText(`${label} ${count}`);
+    await expect(heading).toHaveAccessibleName(label);
+    await expect(heading).toHaveAccessibleDescription(String(count));
+  }
   await catalog.getByRole("link", { name: "WlButton", exact: true }).click();
   await expect(catalog.getByRole("navigation")).toHaveCount(0);
   await expect(sidebar.getByRole("navigation", { name: "На этой странице", exact: true })).toHaveCount(0);

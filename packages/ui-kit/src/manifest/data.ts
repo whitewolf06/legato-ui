@@ -10,6 +10,48 @@ import {
 
 export const dataManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlTreeTable",
+    category: "data",
+    description: "A typed table of expandable rows with independent selection.",
+    props: [
+      { name: "value", type: "array", required: true, description: "Root rows in application-defined order." },
+      { name: "columns", type: "array", required: true, description: "Field or computed columns. The first column contains disclosure controls." },
+      { name: "rowKey", type: "union", required: true, description: "Globally unique, stable key across all branches." },
+      { name: "children", type: "union", description: "Field or callback for nested rows. Defaults to children." },
+      { name: "selectionMode", type: "enum", values: ["single", "multiple"], description: "Independent selection by key. No implicit descendant selection." },
+      { name: "virtual", type: "union", default: false, description: "Render fixed-height rows in a bounded window." }
+    ],
+    slots: [
+      { name: "cell-${string}", description: "Content of a virtual column. Narrow unknown values before formatting." },
+      { name: "cell-${Key}", description: "A field cell with the row and its inferred value type." }
+    ],
+    emits: [],
+    model: { name: "expandedKeys", type: "readonly PropertyKey[]", description: "Keys of open branches, including hidden descendants." }
+  },
+  {
+    name: "WlRelativeTime",
+    category: "data",
+    description: "A localized time relative to a reference instant.",
+    props: [
+      { name: "value", type: "union", required: true, description: "Date or Unix timestamp in milliseconds." },
+      { name: "interval", type: "number", default: 60000, description: "Automatic refresh interval in milliseconds. Set to zero for a single reading." }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
+    name: "WlList",
+    category: "data",
+    description: "A semantic list with typed item slots.",
+    props: [
+      { name: "items", type: "array", required: true, description: "Source records in display order." },
+      { name: "ordered", type: "boolean", default: false, description: "Render an ordered list with native numbering." },
+      { name: "divided", type: "boolean", default: false, description: "Separate adjacent rows with a border." }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
     name: "WlVirtualList",
     category: "data",
     description: "Render a large list with fixed-height items.",

@@ -1,4 +1,11 @@
 {
+  "changelog.eightComponents": "Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter, WlDateTimePicker and WlTreeTable with live English and Russian examples.",
+  "changelog.collectionUtilities": "Added getWlVirtualRange, createWlSelectionIndex and toggleWlSelection to `legato-ui/utils`. See the [collection guide](docs/guide/utilities.md).",
+  "changelog.selectionPerformance": "Optimized bulk selection, flat virtual lists and table details. Selection now recognizes Vue proxies of the same option. Development builds diagnose unstable row keys. The [measurement notes](docs/guide/collection-performance.md) explain the scenario and its limitations.",
+  "changelog.autocompleteField": "WlAutocomplete now anchors suggestions to the whole field. The dropdown button toggles the list and Backspace removes the last chip when the search is empty.",
+  "changelog.timePanel": "WlTimePicker and WlDateTimePicker share a keyboard-accessible time panel with step-aware columns, optional seconds and explicit confirmation. Manual input remains available.",
+  "changelog.calendarPanel": "WlDatePicker and WlDateTimePicker now center the calendar and fit the day grid to the panel. Use `panelOptions` to set width limits and alignment.",
+  "changelog.multiSelectFields": "WlMultiSelect can submit repeated primitive fields with `formValueMode=\"values\"`. Existing forms keep the displayed label by default.",
   "changelog.release141FontUpgrade": "See the [1.4.1 upgrade guide](docs/migration-1.4.1.md) for updating the font assets.",
   "changelog.release141VariableFour": "Fix the shape of the numeral 4 at weights between 600 and 700 in variable Legato Sans and Gavia Sans.",
   "changelog.otpFocusEditing": "Keep the OTP focus ring on the active cell and preserve trailing digits when editing a full code.",
@@ -283,5 +290,14 @@
   "changelog.websiteSidebar": "Open the first live example when entering Components. The catalog sidebar lists every component, and the documentation sidebar links to the catalog. Both sections share the landing page width and Font link.",
   "changelog.websiteCatalogFont": "Clarify the WlNumberInput manifest description so the catalog loads only the core font subset on first visit.",
   "changelog.selectTypography": "Connect text sizes in `WlSelect` and `WlMultiSelect` to the opt-in `wl-type-scale`. Medium fields and options use the control role. Chips and list messages use the small role.",
-  "changelog.componentSizing": "Scale component text with semantic roles and adjust component spacing and width limits. The `wl-fluid` class also removes the width caps on checkboxes, progress bars, calendars and color swatches."
+  "changelog.componentSizing": "Scale component text with semantic roles and adjust component spacing and width limits. The `wl-fluid` class also removes the width caps on checkboxes, progress bars, calendars and color swatches.",
+  "changelog.v150NewComponents": "Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter, WlDateTimePicker and WlTreeTable with live English and Russian examples.",
+  "changelog.v150CollectionHelpers": "Added getWlVirtualRange, createWlSelectionIndex and toggleWlSelection to `legato-ui/utils`. See the [collection guide](docs/guide/utilities.md).",
+  "changelog.v150CollectionPerformance": "Optimized bulk selection, flat virtual lists and table details. Selection now recognizes Vue proxies of the same option. Development builds diagnose unstable row keys. The [measurement notes](docs/guide/collection-performance.md) explain the scenario and its limitations.",
+  "changelog.v150AutocompletePanel": "WlAutocomplete now anchors suggestions to the whole field. The dropdown button toggles the list and Backspace removes the last chip when the search is empty.",
+  "changelog.v150TimePanel": "WlTimePicker and WlDateTimePicker share a keyboard-accessible time panel with step-aware columns, optional seconds and explicit confirmation. Manual input remains available.",
+  "changelog.v150CalendarPanel": "WlDatePicker and WlDateTimePicker now center the calendar and fit the day grid to the panel. Use `panelOptions` to set width limits and alignment.",
+  "changelog.v150FormValues": "WlMultiSelect can submit repeated primitive fields with `formValueMode=\"values\"`. By default it submits the label. Empty and disabled controls submit nothing.",
+  "changelog.v150FilterEscape": "Escape in the WlSelect and WlMultiSelect search field returns focus to the control.",
+  "changelog.v150Upgrade": "See the [upgrade guide](docs/migration-1.5.0.md) for form behavior and imports."
 }

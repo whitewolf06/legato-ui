@@ -1,6 +1,14 @@
 import { localizeDocumentation } from "../localize";
 
 export const releaseComponentDescriptions: Readonly<Record<string, string>> = localizeDocumentation({
+  WlList: "documentation.strings.collectionsListGuide",
+  WlKbd: "documentation.strings.collectionsKbdGuide",
+  WlSkipLink: "documentation.strings.collectionsSkipLinkGuide",
+  WlVisuallyHidden: "documentation.strings.collectionsVisuallyHiddenGuide",
+  WlRelativeTime: "documentation.strings.collectionsRelativeTimeGuide",
+  WlSplitter: "documentation.strings.collectionsSplitterGuide",
+  WlDateTimePicker: "documentation.strings.collectionsDateTimePickerGuide",
+  WlTreeTable: "documentation.strings.collectionsTreeTableGuide",
   WlDescriptions: "documentation.strings.release14WlDescriptionsGuide",
   WlCopyButton: "documentation.strings.release14WlCopyButtonGuide",
   WlAvatarGroup: "documentation.strings.release14WlAvatarGroupGuide",
@@ -16,6 +24,48 @@ export const releaseComponentDescriptions: Readonly<Record<string, string>> = lo
 });
 
 export const releaseComponentAccessibility: Readonly<Record<string, readonly string[]>> = localizeDocumentation({
+  WlList: [
+    "documentation.strings.collectionsListGuide",
+    "documentation.strings.collectionsListKeyboard",
+    "documentation.strings.collectionsListAdvice"
+  ],
+  WlKbd: [
+    "documentation.strings.collectionsKbdGuide",
+    "documentation.strings.collectionsKbdKeyboard",
+    "documentation.strings.collectionsKbdAdvice"
+  ],
+  WlSkipLink: [
+    "documentation.strings.collectionsSkipLinkGuide",
+    "documentation.strings.collectionsSkipLinkKeyboard",
+    "documentation.strings.collectionsSkipLinkAdvice"
+  ],
+  WlVisuallyHidden: [
+    "documentation.strings.collectionsVisuallyHiddenGuide",
+    "documentation.strings.collectionsVisuallyHiddenKeyboard",
+    "documentation.strings.collectionsVisuallyHiddenAdvice"
+  ],
+  WlRelativeTime: [
+    "documentation.strings.collectionsRelativeTimeGuide",
+    "documentation.strings.collectionsRelativeTimeKeyboard",
+    "documentation.strings.collectionsRelativeTimeAdvice"
+  ],
+  WlSplitter: [
+    "documentation.strings.collectionsSplitterGuide",
+    "documentation.strings.collectionsSplitterKeyboard",
+    "documentation.strings.collectionsSplitterAdvice"
+  ],
+  WlDateTimePicker: [
+    "documentation.strings.collectionsDateTimePickerGuide",
+    "documentation.strings.datePickerPanelGuide",
+    "documentation.strings.timePanelKeyboard",
+    "documentation.strings.collectionsDateTimePickerKeyboard",
+    "documentation.strings.collectionsDateTimePickerAdvice"
+  ],
+  WlTreeTable: [
+    "documentation.strings.collectionsTreeTableGuide",
+    "documentation.strings.collectionsTreeTableKeyboard",
+    "documentation.strings.collectionsTreeTableAdvice"
+  ],
   WlDescriptions: [
     "documentation.strings.release14WlDescriptionsGuide",
     "documentation.strings.release14DescriptionsTerms",

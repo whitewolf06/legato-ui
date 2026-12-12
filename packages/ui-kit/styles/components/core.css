@@ -55,6 +55,7 @@
 @import "./core/reduced-motion.css";
 @import "./core/control-focus.css";
 @import "./core/native-controls.css";
+@import "./core/time-picker.css";
 @import "./core/joined-field-focus.css";
 @import "./core/listbox-controls.css";
 @import "./core/link-and-toast.css";

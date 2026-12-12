@@ -3,6 +3,27 @@ import { WL_ICON_NAMES } from "./values";
 
 export const miscManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlVisuallyHidden",
+    category: "misc",
+    description: "Text for assistive technology with an optional focus reveal.",
+    props: [
+      { name: "focusable", type: "boolean", default: false, description: "Reveal the content while a descendant has keyboard focus." }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
+    name: "WlKbd",
+    category: "misc",
+    description: "A key or a combination of keys.",
+    props: [
+      { name: "keys", type: "union", description: "A single key or a chord in reading order." },
+      { name: "separator", type: "string", default: "+", description: "Visual delimiter between keys." }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
     name: "WlField",
     category: "misc",
     description:

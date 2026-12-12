@@ -1,7 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSSRApp, h, nextTick } from "vue";
-import { renderToString } from "vue/server-renderer";
+import { nextTick } from "vue";
 import {
   WlAvatarGroup, WlCopyButton, WlDescriptions, WlFieldGroup, WlInputOtp, WlNavigationMenu,
   WlStepper, WlTimeline, WlTree, type WlTreeNode, WlTreeSelect
@@ -189,27 +188,6 @@ describe("Legato UI 1.4 components", () => {
     await wrapper.get(".wl-tree-select__clear").trigger("click");
     expect(wrapper.emitted("update:modelValue")).toEqual([[null]]);
     wrapper.unmount();
-  });
-
-  it("hydrates multiple pickers and preserves each server marker in the related panel ID", async () => {
-    const view = { render: () => h("div", [
-      h(WlTreeSelect, { nodes, id: "source", modelValue: "draft" }),
-      h(WlTreeSelect, { nodes, id: "destination", modelValue: "design" })
-    ]) };
-    const host = document.createElement("div");
-    host.innerHTML = await renderToString(createSSRApp(view));
-    document.body.append(host);
-    const markers = [...host.querySelectorAll("[data-wl-uid]")].map((element) => element.getAttribute("data-wl-uid"));
-    expect(markers).toHaveLength(2);
-    expect(new Set(markers).size).toBe(2);
-    const app = createSSRApp(view);
-    app.mount(host);
-    const destination = host.querySelector<HTMLButtonElement>("#destination")!;
-    destination.click();
-    await nextTick();
-    expect(destination.getAttribute("aria-controls")).toBe(`wl-tree-select-${markers[1]}-panel`);
-    expect(document.getElementById(destination.getAttribute("aria-controls")!)?.getAttribute("role")).toBe("tree");
-    app.unmount();
   });
 
   it("renders custom empty states and preview values when record data changes", async () => {

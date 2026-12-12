@@ -1,0 +1,6 @@
+@layer wl.components {
+  .wl-date-time-picker { display: flex; flex-wrap: wrap; gap: var(--wl-space-sm); align-items: start; }
+  .wl-date-time-picker__date { flex: 3 1 10rem; min-width: 0; }
+  .wl-date-time-picker__time { flex: 2 1 8rem; min-width: 0; }
+  .wl-date-time-picker__time:where([data-seconds]) { flex-basis: 10rem; }
+}

@@ -3,16 +3,18 @@ import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderSiteHeader } from "../../apps/playground/src/site/header.ts";
+import { syncCatalogCounts } from "./catalog.mjs";
 
 const { renderToString } = createRequire(new URL("../../apps/playground/package.json", import.meta.url))("vue/server-renderer");
 const source = new URL("../../apps/playground/src/", import.meta.url);
+
 const start = "<!-- legato-header:start -->";
 const end = "<!-- legato-header:end -->";
 
 /** Refresh the standalone landing's static copy of the shared navigation. */
 export async function syncLandingHeader(directory) {
   const file = resolve(directory, "index.html");
-  const html = readFileSync(file, "utf8");
+  const html = syncCatalogCounts(readFileSync(file, "utf8"));
   const before = html.split(start);
   const after = before[1]?.split(end);
   if (before.length !== 2 || after?.length !== 2) throw new Error("Missing or repeated landing header markers");

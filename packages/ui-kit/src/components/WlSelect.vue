@@ -5,6 +5,12 @@
     TResolver extends WlOptionValueResolver<NoInfer<WlOptionLeaf<TOption, TGroupChildren>>> | undefined = undefined,
     TGroupChildren extends WlOptionGroupChildrenResolver<NoInfer<TOption>> | undefined = undefined"
 >
+import { computed, nextTick, ref, type Ref, useAttrs, watch } from "vue";
+import type { WlNoModelModifiers } from "../model-types";
+import type { WlPt } from "../pt-types";
+import type { WlOptionDisabled, WlOptionGroupChildrenResolver, WlOptionKeyResolver, WlOptionLabel, WlOptionLeaf, WlOptionValue, WlOptionValueResolver, WlSelectionExpose, WlSelectModel } from "../selection-types";
+import type { WlVirtualOptions } from "../selection-types";
+import type { WlDensity, WlSizeSm } from "../types";
 /** WlSelect public component contract.
  * @since 0.1.0
  * @slot value - Selected value scope: { option, placeholder }.
@@ -15,21 +21,17 @@
  * @slot empty - Content shown when no options match.
  * @slot footer - Content after the option list.
  */
-import { computed, nextTick, ref, type Ref, useAttrs, watch } from "vue";
-import type { WlNoModelModifiers } from "../model-types";
-import type { WlPt } from "../pt-types";
-import type { WlOptionDisabled, WlOptionGroupChildrenResolver, WlOptionKeyResolver, WlOptionLabel, WlOptionLeaf, WlOptionValue, WlOptionValueResolver, WlSelectionExpose, WlSelectModel } from "../selection-types";
-import type { WlVirtualOptions } from "../selection-types";
-import type { WlDensity, WlSizeSm } from "../types";
+import { sameOption } from "../composables/optionSelection";
+import { useOptionGroups } from "../composables/useOptionGroups";
+import { useVirtualOptions } from "../composables/useVirtualOptions";
 import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncement";
 import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
 import { useAnchoredOverlay } from "../utils/anchoredOverlay";
 import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
-import { createOptionGroupKey, optionSections } from "../utils/optionGroups";
+import { createOptionGroupKey } from "../utils/optionGroups";
 import { optionDisabled as resolveOptionDisabled, optionKey as resolveOptionKey, optionLabel as resolveOptionLabel, optionValue as resolveOptionValue, useWlListbox } from "../utils/options";
 import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
 import { useWlHydrationId } from "../utils/useWlId";
-import { useVirtualOptions } from "../utils/virtualOptions";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
@@ -129,9 +131,10 @@ const list = ref<HTMLElement | null>(null);
 const filterInput = ref<HTMLInputElement | null>(null);
 const query = ref("");
 const groupKey = createOptionGroupKey();
-const allOptions = computed(() => optionSections(props.options, props.optionGroupChildren as TGroupChildren, props.optionGroupLabel, props.optionLabel, "").flatMap((group) => group.options.map((item) => item.option)));
-const groups = computed(() => optionSections(props.options, props.optionGroupChildren as TGroupChildren, props.optionGroupLabel, props.optionLabel, props.filter ? query.value : ""));
-const filtered = computed(() => groups.value.flatMap((group) => group.options.map((item) => item.option)));
+const { allOptions, groups, filtered } = useOptionGroups<TOption, TGroupChildren>(
+  () => props.options, () => props.optionGroupChildren as TGroupChildren,
+  () => props.optionGroupLabel, () => props.optionLabel, () => props.filter ? query.value : ""
+);
 const section = useWlPt("select", computed(() => props.pt));
 const motion = useWlMotion(computed(() => props.motion));
 const uid = useWlHydrationId();
@@ -153,34 +156,36 @@ function isDisabled(option: Option): boolean {
 function keyOf(option: Option, index: number): PropertyKey {
   return resolveOptionKey(option, props.optionKey, index, valueOf(option));
 }
-const selected = computed(() => allOptions.value.find((option) => Object.is(valueOf(option), model.value)));
+const selected = computed(() => allOptions.value.find((option) => sameOption(valueOf(option), model.value)));
 const display = computed(() => selected.value === undefined ? props.placeholder ?? "" : resolveOptionLabel(selected.value, props.optionLabel));
+function closeAndFocus(event?: KeyboardEvent): void {
+  hide(event);
+  nextTick(() => root.value?.focus({ preventScroll: true }));
+}
 function choose(index: number): void {
   if (props.disabled || props.loading || index < 0 || index >= filtered.value.length) return;
   const option = filtered.value[index] as Option;
   if (isDisabled(option)) return;
   model.value = valueOf(option);
-  hide();
-  nextTick(() => root.value?.focus({ preventScroll: true }));
+  closeAndFocus();
 }
-const virtualOptions = useVirtualOptions(() => props.virtual, list, () => groups.value);
+const virtualOptions = useVirtualOptions(() => props.virtual, list, () => filtered.value, () => groups.value);
 const { enabled: virtualEnabled, visibleGroups, itemHeight: optionHeight, before, after } = virtualOptions;
 const { active, optionId, activeDescendant, onKeydown: navigate } = useWlListbox({
   listId: () => String(listAttrs.value.id), count: () => filtered.value.length,
   isDisabled: (index) => props.loading || isDisabled(filtered.value[index] as Option),
   label: (index) => resolveOptionLabel(filtered.value[index] as Option, props.optionLabel),
-  onSelect: choose, onClose: hide, list,
+  onSelect: choose, onClose: closeAndFocus, list,
   scrollToOption: virtualOptions.scrollToOption, isRendered: virtualOptions.isRendered
 });
 function clear(): void {
   if (props.disabled) return;
   model.value = null;
-  hide();
-  nextTick(() => root.value?.focus({ preventScroll: true }));
+  closeAndFocus();
 }
 function open(_event?: Event): void {
   if (props.disabled) return;
-  active.value = Math.max(0, filtered.value.findIndex((option) => Object.is(valueOf(option), model.value)));
+  active.value = Math.max(0, filtered.value.findIndex((option) => sameOption(valueOf(option), model.value)));
   anchor.value = root.value;
   show();
   if (props.filter) nextTick(() => filterInput.value?.focus({ preventScroll: true }));
@@ -327,18 +332,18 @@ function onKeydown(event: KeyboardEvent): void {
               <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
               <div
                 v-for="({ option, index }) in group.options"
-                v-bind="section('option', { focused: active === index, selected: Object.is(valueOf(option), model) })"
+                v-bind="section('option', { focused: active === index, selected: sameOption(valueOf(option), model) })"
                 :id="optionId(index)"
                 :key="keyOf(option, index)"
                 class="wl-select__option wl-select-panel__option"
                 role="option"
                 :aria-posinset="virtualEnabled ? index + 1 : undefined"
                 :aria-setsize="virtualEnabled ? filtered.length : undefined"
-                :aria-selected="Object.is(valueOf(option), model)"
+                :aria-selected="sameOption(valueOf(option), model)"
                 :aria-disabled="isDisabled(option) || undefined"
                 tabindex="-1"
                 :data-active="active === index"
-                :data-selected="Object.is(valueOf(option), model)"
+                :data-selected="sameOption(valueOf(option), model)"
                 @mousedown.prevent
                 @click="choose(index)"
               >
@@ -346,7 +351,7 @@ function onKeydown(event: KeyboardEvent): void {
                   name="option"
                   :option="option"
                   :index="index"
-                  :selected="Object.is(valueOf(option), model)"
+                  :selected="sameOption(valueOf(option), model)"
                   :active="active === index"
                 >
                   <span

@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from "vue";
 import type { WlPt } from "../pt-types";
 import type { WlTreeExpose, WlTreeKey, WlTreeNode, WlTreeNodeSlotProps } from "../tree-types";
 import { useWlLocale, useWlPt } from "../config";
-import { indexWlTree } from "../utils/tree";
+import { indexWlTree, nearestVisibleAncestor, treePositions, visibleTreeRows } from "../utils/tree";
 import WlIcon from "./WlIcon.vue";
 
 const props = defineProps<{
@@ -37,19 +37,13 @@ const focused = ref<WlTreeKey>();
 const elements = new Map<WlTreeKey, HTMLElement>();
 const index = computed(() => indexWlTree(props.nodes));
 const expanded = computed(() => new Set(expandedKeys.value));
-const rows = computed(() => {
-  const open = new Set<WlTreeKey>();
-  return [...index.value.values()].filter((row) => {
-    if (row.parent !== undefined && !open.has(row.parent)) return false;
-    if (expanded.value.has(row.node.key)) open.add(row.node.key);
-    return true;
-  });
-});
+const rows = computed(() => visibleTreeRows(index.value, expanded.value));
 const enabled = computed(() => props.disabled ? [] : rows.value.filter(({ node }) => !node.disabled));
-const selectedRow = computed(() => enabled.value.find(({ node }) => node.key === selected.value));
-const focusKey = computed(() => enabled.value.some(({ node }) => node.key === focused.value)
+const positions = computed(() => treePositions(enabled.value));
+const selectedKey = computed(() => selected.value !== null && positions.value.has(selected.value) ? selected.value : undefined);
+const focusKey = computed(() => focused.value !== undefined && positions.value.has(focused.value)
   ? focused.value
-  : selectedRow.value?.node.key ?? enabled.value[0]?.node.key);
+  : selectedKey.value ?? enabled.value[0]?.key);
 
 function saveElement(key: WlTreeKey, element: unknown): void {
   if (element instanceof HTMLElement) elements.set(key, element);
@@ -61,20 +55,16 @@ function move(key: WlTreeKey | undefined): void {
   target?.focus();
 }
 function focus(preferSelected = false): void {
-  move((preferSelected ? selectedRow.value?.node.key : undefined) ?? focusKey.value);
+  move((preferSelected ? selectedKey.value : undefined) ?? focusKey.value);
 }
 
 // Collapse or removal may unmount the focused item. Prefer a surviving ancestor
 // and keep focus in the tree if it was already there.
-watch(enabled, (next, previous) => {
+watch(enabled, (_, previous) => {
   const key = focused.value;
-  if (key === undefined || next.some(({ node }) => node.key === key)) return;
+  if (key === undefined || positions.value.has(key)) return;
   const hadFocus = root.value?.contains(root.value.ownerDocument.activeElement);
-  let parent = previous.find(({ node }) => node.key === key)?.parent;
-  while (parent !== undefined && !next.some(({ node }) => node.key === parent)) {
-    parent = previous.find(({ node }) => node.key === parent)?.parent;
-  }
-  focused.value = parent;
+  focused.value = nearestVisibleAncestor(key, previous, positions.value);
   if (hadFocus && !props.disabled) void nextTick(() => move(focusKey.value));
 });
 
@@ -101,7 +91,8 @@ function onClick(event: MouseEvent, node: WlTreeNode): void {
 
 function onKeydown(event: KeyboardEvent, node: WlTreeNode): void {
   if (props.disabled || node.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
-  const position = enabled.value.findIndex((row) => row.node.key === node.key);
+  const position = positions.value.get(node.key);
+  if (position === undefined) return;
   const row = enabled.value[position];
   if (!row) return;
   switch (event.key) {
@@ -130,10 +121,7 @@ function onKeydown(event: KeyboardEvent, node: WlTreeNode): void {
       break;
     case "ArrowLeft":
       if (expanded.value.has(node.key)) expand(node, false);
-      else {
-        const parent = enabled.value.find((candidate) => candidate.node.key === row.parent);
-        if (parent) move(parent.node.key);
-      }
+      else if (row.parent !== undefined && positions.value.has(row.parent)) move(row.parent);
       break;
     default: return;
   }

@@ -5,6 +5,24 @@
     TResolver extends WlOptionValueResolver<NoInfer<WlOptionLeaf<TOption, TGroupChildren>>> | undefined = undefined,
     TGroupChildren extends WlOptionGroupChildrenResolver<NoInfer<TOption>> | undefined = undefined"
 >
+import { computed, nextTick, ref, toRaw, useAttrs, watch } from "vue";
+import type { WlNoModelModifiers } from "../model-types";
+import type { WlPt } from "../pt-types";
+import type { WlMultiSelectModel, WlOptionDisabled, WlOptionGroupChildrenResolver, WlOptionKeyResolver, WlOptionLabel, WlOptionLeaf, WlOptionValue, WlOptionValueResolver, WlSelectionExpose } from "../selection-types";
+import type { WlVirtualOptions } from "../selection-types";
+import type { WlDensity, WlMultiSelectDisplay, WlSizeSm } from "../types";
+import { sameOption, useOptionSelection } from "../composables/optionSelection";
+import { useOptionGroups } from "../composables/useOptionGroups";
+import { useVirtualOptions } from "../composables/useVirtualOptions";
+import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncement";
+import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
+import { formatWlLocaleText } from "../locale";
+import { useAnchoredOverlay } from "../utils/anchoredOverlay";
+import { wlPlural } from "../utils/format";
+import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
+import { createOptionGroupKey } from "../utils/optionGroups";
+import { optionDisabled as resolveOptionDisabled, optionKey as resolveOptionKey, optionLabel as resolveOptionLabel, optionValue as resolveOptionValue, useWlListbox } from "../utils/options";
+import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
 /** WlMultiSelect public component contract.
  * @since 0.2.0
  * @slot chip - Selected chip scope: { option, remove }.
@@ -17,23 +35,8 @@
  * @slot empty - Content shown when no options match.
  * @slot footer - Content after the option list.
  */
-import { computed, nextTick, ref, useAttrs, watch } from "vue";
-import type { WlNoModelModifiers } from "../model-types";
-import type { WlPt } from "../pt-types";
-import type { WlMultiSelectModel, WlOptionDisabled, WlOptionGroupChildrenResolver, WlOptionKeyResolver, WlOptionLabel, WlOptionLeaf, WlOptionValue, WlOptionValueResolver, WlSelectionExpose } from "../selection-types";
-import type { WlVirtualOptions } from "../selection-types";
-import type { WlDensity, WlMultiSelectDisplay, WlSizeSm } from "../types";
-import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncement";
-import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
-import { formatWlLocaleText } from "../locale";
-import { useAnchoredOverlay } from "../utils/anchoredOverlay";
-import { wlPlural } from "../utils/format";
-import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
-import { createOptionGroupKey, optionSections } from "../utils/optionGroups";
-import { optionDisabled as resolveOptionDisabled, optionKey as resolveOptionKey, optionLabel as resolveOptionLabel, optionValue as resolveOptionValue, useWlListbox } from "../utils/options";
-import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
+import { toggleWlSelection, uniqueSelection } from "../utils/selection";
 import { useWlHydrationId } from "../utils/useWlId";
-import { useVirtualOptions } from "../utils/virtualOptions";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 const props = withDefaults(defineProps<{
@@ -61,6 +64,8 @@ const props = withDefaults(defineProps<{
    * @default false
    */
   showSelectAll?: boolean;
+  /** Submit one label or repeat the field name for primitive model values. */
+  formValueMode?: "label" | "values";
   /**
    * Indicate pending work supplied by the application.
    * @default false
@@ -108,7 +113,7 @@ const props = withDefaults(defineProps<{
   pt?: WlPt<"multiselect">;
 }>(), {
   options: () => [], invalid: false, disabled: false, size: "md", density: "default",
-  filter: false, loading: false, showSelectAll: false, display: "comma", motion: undefined
+  filter: false, loading: false, showSelectAll: false, formValueMode: "label", display: "comma", motion: undefined
 });
 
 /** Selected options or resolved values; an empty array clears the selection.
@@ -145,6 +150,15 @@ const locale = useWlLocale();
 const attrs = useAttrs();
 const attrGroups = computed(() => splitInputAttrs(attrs));
 const root = ref<HTMLElement | null>(null);
+const inputAttrs = computed(() => mergeWlAttrs(attrGroups.value.inputAttrs, section("hiddenInput")));
+const formId = computed(() => inputAttrs.value.form as string | undefined);
+const fieldName = computed(() => inputAttrs.value.name as string | undefined);
+const formValues = computed(() => {
+  if (props.formValueMode !== "values" || !fieldName.value || props.disabled) return [];
+  return model.value
+    .filter((value) => typeof value === "string" || typeof value === "number" || typeof value === "boolean" || typeof value === "bigint")
+    .map(String);
+});
 const control = ref<HTMLInputElement | null>(null);
 const filterInput = ref<HTMLInputElement | null>(null);
 const list = ref<HTMLElement | null>(null);
@@ -168,27 +182,25 @@ function valueOf(option: Option): WlOptionValue<Option, TResolver> {
 function isDisabled(option: Option): boolean {
   return resolveOptionDisabled(option, props.optionDisabled);
 }
+const selection = useOptionSelection(() => model.value);
 function isSelected(option: Option): boolean {
-  const optionValue = valueOf(option);
-  return model.value.some((value) => Object.is(value, optionValue));
+  return selection.value.has(valueOf(option));
 }
 function keyOf(option: Option, index: number): PropertyKey {
   return resolveOptionKey(option, props.optionKey, index, valueOf(option));
 }
-const allOptions = computed(() => optionSections(props.options, props.optionGroupChildren as TGroupChildren, props.optionGroupLabel, props.optionLabel, "").flatMap((group) => group.options.map((item) => item.option)));
-const groups = computed(() => optionSections(props.options, props.optionGroupChildren as TGroupChildren, props.optionGroupLabel, props.optionLabel, props.filter ? query.value : ""));
-const filtered = computed(() => groups.value.flatMap((group) => group.options.map((item) => item.option)));
+const { allOptions, groups, filtered } = useOptionGroups<TOption, TGroupChildren>(
+  () => props.options, () => props.optionGroupChildren as TGroupChildren,
+  () => props.optionGroupLabel, () => props.optionLabel, () => props.filter ? query.value : ""
+);
 const selectedOptions = computed(() => allOptions.value.filter(isSelected));
-const selectable = computed(() => filtered.value.filter((option) => !isDisabled(option)).map(valueOf)
-  .filter((value, index, values) => values.findIndex((current) => Object.is(current, value)) === index));
-const selectedCount = computed(() => selectable.value.filter((value) => model.value.some((current) => Object.is(current, value))).length);
+const selectable = computed(() => uniqueSelection(filtered.value.filter((option) => !isDisabled(option)).map(valueOf), toRaw));
+const selectedCount = computed(() => selectable.value.filter(selection.value.has).length);
 const allSelected = computed(() => selectable.value.length > 0 && selectedCount.value === selectable.value.length);
 const partiallySelected = computed(() => selectedCount.value > 0 && !allSelected.value);
 function toggleAll(): void {
   if (props.disabled || props.loading || !selectable.value.length) return;
-  model.value = allSelected.value
-    ? model.value.filter((value) => !selectable.value.some((current) => Object.is(current, value)))
-    : [...model.value, ...selectable.value.filter((value) => !model.value.some((current) => Object.is(current, value)))];
+  model.value = toggleWlSelection(model.value, selectable.value, toRaw);
 }
 const labels = computed(() => selectedOptions.value.map((option) => resolveOptionLabel(option, props.optionLabel)));
 const label = computed(() => {
@@ -198,27 +210,31 @@ const label = computed(() => {
     : wlPlural(locale.value.localeCode, labels.value.length, locale.value.selectedItems);
   return labels.value.join(", ");
 });
+function closeAndFocus(event?: KeyboardEvent): void {
+  hide(event);
+  nextTick(() => control.value?.focus({ preventScroll: true }));
+}
 function choose(index: number): void {
   if (props.disabled || props.loading) return;
   const option = filtered.value[index];
   if (option === undefined || isDisabled(option)) return;
   const value = valueOf(option);
-  model.value = model.value.some((current) => Object.is(current, value))
-    ? model.value.filter((current) => !Object.is(current, value))
+  model.value = selection.value.has(value)
+    ? model.value.filter((current) => !sameOption(current, value))
     : [...model.value, value];
   nextTick(() => control.value?.focus({ preventScroll: true }));
 }
 function remove(value: WlOptionValue<Option, TResolver>): void {
   if (props.disabled) return;
-  model.value = model.value.filter((current) => !Object.is(current, value));
+  model.value = model.value.filter((current) => !sameOption(current, value));
 }
-const virtualOptions = useVirtualOptions(() => props.virtual, list, () => groups.value);
+const virtualOptions = useVirtualOptions(() => props.virtual, list, () => filtered.value, () => groups.value);
 const { enabled: virtualEnabled, visibleGroups, itemHeight: optionHeight, before, after } = virtualOptions;
 const { active, optionId, activeDescendant, onKeydown: navigate } = useWlListbox({
   listId: () => String(listAttrs.value.id), count: () => filtered.value.length,
   isDisabled: (index) => props.loading || isDisabled(filtered.value[index] as Option),
   label: (index) => resolveOptionLabel(filtered.value[index] as Option, props.optionLabel),
-  onSelect: choose, onClose: hide, list,
+  onSelect: choose, onClose: closeAndFocus, list,
   scrollToOption: virtualOptions.scrollToOption, isRendered: virtualOptions.isRendered
 });
 function open(_event?: Event): void {
@@ -293,8 +309,17 @@ useWlResultsAnnouncement({
         :data-placeholder="!labels.length || undefined"
       ><slot name="value" :options="selectedOptions" :placeholder="placeholder">{{ label }}</slot></span>
       <input
+        v-for="(value, index) in formValues"
+        :key="index"
+        type="hidden"
+        :form="formId"
+        :name="fieldName"
+        :value="value"
+      />
+      <input
         ref="control"
-        v-bind="mergeWlAttrs(attrGroups.inputAttrs, section('hiddenInput'))"
+        v-bind="inputAttrs"
+        :name="formValueMode === 'label' && model.length ? fieldName : undefined"
         class="wl-multiselect__focus"
         type="text"
         readonly

@@ -10,14 +10,12 @@
     border-radius: var(--wl-input-radius);
     color: var(--wl-text);
     background: var(--wl-bg);
-    transition: border-color var(--wl-dur-2), box-shadow var(--wl-dur-2);
+    transition: border-color var(--wl-dur-2);
   }
-  .wl-dp:hover {
+  .wl-dp:where(:hover:not(:focus-within, .is-disabled)) {
     border-color: var(--wl-border-2);
   }
   .wl-dp:focus-within {
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
     outline: 2px solid var(--wl-focus-color);
     outline-offset: 2px;
   }
@@ -25,7 +23,6 @@
     border-color: var(--wl-danger);
   }
   .wl-dp.is-invalid:focus-within {
-    box-shadow: var(--wl-focus-ring-danger);
     outline-color: var(--wl-focus-invalid-color);
   }
   .wl-dp.is-disabled {
@@ -116,8 +113,15 @@
     height: 16px;
   }
   .wl-dp__panel {
-    margin-top: var(--wl-space-xs);
+    box-sizing: border-box;
+    max-height: calc(100dvh - 8px);
     padding: var(--wl-dp-panel-pad);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
+  }
+  .wl-dp__calendar {
+    container-type: inline-size;
   }
   .wl-dp__range-hint {
     max-width: var(--wl-date-picker-hint-max-width);
@@ -151,8 +155,8 @@
     background: var(--wl-bg-soft);
   }
   .wl-dp__nav {
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -172,13 +176,15 @@
     height: 15px;
   }
   .wl-dp__table {
+    width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
   }
   .wl-dp__choices {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--wl-space-xs);
-    width: 238px;
+    width: 100%;
   }
   .wl-dp__choice {
     min-width: 0;
@@ -218,9 +224,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--wl-dp-day-size);
-    min-width: 2ch;
-    height: var(--wl-dp-day-size);
+    width: min(100%, clamp(var(--wl-dp-day-size), 12cqi, 40px));
+    aspect-ratio: 1;
     min-height: calc(1lh + 2px);
     border-radius: 50%;
     font-size: var(--wl-component-control-font-size, 12.5px);

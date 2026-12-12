@@ -1,18 +1,14 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { readFileSync } from "node:fs";
 import { playgroundRouteParams, russianPlaygroundUrl } from "./playground-url";
 import { chooseDropdownOption, copyCodePanel, expectMainViewCurrent, navigateDocumentationComponent, navigateMainView, openDocumentationMenu } from "./select-helpers";
 
 const pickerNames = ["WlTimePicker", "WlFilePicker"] as const;
-const { version: sourceVersion } = JSON.parse(
-  readFileSync(new URL("../../../packages/ui-kit/package.json", import.meta.url), "utf8")
-) as { version: string };
 type PickerName = (typeof pickerNames)[number];
 const pageErrors = new WeakMap<Page, string[]>();
 
 function pickerPreview(page: Page, name: PickerName): Locator {
   return page.getByTestId("docs-page").locator('[data-docs-component="' + name + '"]')
-    .getByTestId("ds-explorer").getByTestId("ds-example-preview");
+    .getByTestId("ds-explorer").first().getByTestId("ds-example-preview");
 }
 
 async function setDocumentationViewport(page: Page, viewport: { width: number; height: number }): Promise<void> {
@@ -42,7 +38,7 @@ async function expectPickerDestination(page: Page, name: PickerName): Promise<Lo
   }).toEqual({ view: "docs", component: name });
   const workspace = docs.locator('[data-docs-component="' + name + '"]');
   await expect(workspace).toHaveCount(1);
-  await expect(workspace.getByTestId("ds-explorer")).toHaveAttribute("data-component", name);
+  await expect(workspace.getByTestId("ds-explorer").first()).toHaveAttribute("data-component", name);
   const preview = pickerPreview(page, name);
   await expect(preview.locator(":scope > .wl-stack")).toBeVisible();
   if (name === "WlTimePicker") {
@@ -96,17 +92,27 @@ test("legacy component input resolves to a canonical hosted route without losing
   await expect(page.locator("#docs-wltabs-props")).toBeInViewport();
 });
 
-test("Docs catalog keeps release badges current and opens the real button example", async ({ page }) => {
+test("Docs catalog shows introduction versions and filtered counts and opens the real button example", async ({ page }) => {
   const docs = await openDocumentationMenu(page);
   const catalog = docs.getByRole("navigation", { name: "Каталог компонентов", exact: true });
   const item = catalog.getByRole("link", { name: "WlButton", exact: true });
-  await expect(item.locator(".docs-component-version")).toHaveCount(0);
-  await expect(item).not.toHaveAttribute("aria-describedby");
+  const links = catalog.getByRole("link");
+  const total = await links.count();
+  const count = docs.locator("#docs-catalog-count");
+  await expect(count).toHaveText(String(total));
+  await expect(catalog.locator(".docs-component-version")).toHaveCount(total);
+  await expect(item.locator(".docs-component-version")).toHaveText("v0.1.0");
+  await expect(item).toHaveAccessibleDescription("С версии 0.1.0");
   const linkItem = catalog.getByRole("link", { name: "WlLink", exact: true });
-  // WlLink was introduced in 1.0.0-rc.1; later numeric releases retire its badge.
-  const linkIsNew = sourceVersion.split(/[+-]/, 1)[0] === "1.0.0";
-  await expect(linkItem.locator(".docs-component-version")).toHaveText(linkIsNew ? ["Новое"] : []);
-  await expect(linkItem).toHaveAccessibleDescription(linkIsNew ? "Новое" : "");
+  await expect(linkItem.locator(".docs-component-version")).toHaveText("v1.0.0-rc.1");
+  await expect(linkItem).toHaveAccessibleDescription("С версии 1.0.0-rc.1");
+  const search = docs.locator("#docs-component-search");
+  await search.fill("WlDateTimePicker");
+  await expect(count).toHaveText("1 / " + total);
+  await expect(catalog.locator(".docs-category-count")).toHaveText("1");
+  await expect(catalog.locator(".docs-component-version")).toHaveText("v1.5.0");
+  await search.press("Escape");
+  await expect(count).toHaveText(String(total));
 
   // Header controls also use WlButton; catalog navigation must reach its actual example.
   const buttonWorkspace = await navigateDocumentationComponent(page, "WlButton");

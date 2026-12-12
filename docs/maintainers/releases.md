@@ -4,6 +4,11 @@ Release history is in [GitHub Releases](https://github.com/whitewolf06/legato-ui
 and the preserved [release evidence ledger](../archive/release-history.md). Historical
 counts, hashes and deployment statements are not current verification.
 
+Legato UI 1.4.1 was published to npm `latest` on 2026-12-04.
+The downloaded archive matches the registry integrity and has SHA-256
+`e7a07a104413392b38501d38a58b58ae5385b41fa997b96fe8de3dc3e597f310`.
+[Release job](https://github.com/whitewolf06/legato-ui/actions/runs/47379498394) · [Font upgrade](../migration-1.4.1.md)
+
 Legato UI 1.4.0 was published to npm `latest` on 2026-11-30.
 The downloaded `legato-ui-1.4.0.tgz` matched the archive tested in the release job
 byte for byte. Its SHA-256 is `4d1010d66ffd9191758c2ef93329635107bafdc08d6cb717ec56276c67bcd908`.

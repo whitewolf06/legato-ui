@@ -941,6 +941,7 @@
       "selectionMode": "Mode",
       "startLabel": "string",
       "endLabel": "string",
+      "panelOptions": "WlDatePickerPanelOptions",
       "motion": "boolean",
       "pt": "WlPt<\"datepicker\">"
     },
@@ -976,8 +977,62 @@
       "selectionMode": "single: ISO string/null; range: [start, end|null]/null. The first selection sets the start, the second\ncompletes and sorts the range, and the next starts a new one.",
       "startLabel": "Visible range start label.\nDefaults to WlConfig.locale.dateFrom (English when unconfigured).",
       "endLabel": "Visible range end label.\nDefaults to WlConfig.locale.dateTo (English when unconfigured).",
+      "panelOptions": "Calendar width limits in pixels and alignment relative to the date field.",
       "motion": "Calendar animation; defaults to WlConfig.motion (true).",
       "pt": "Attributes of internal Legato UI elements."
+    },
+    "slotDescriptions": {},
+    "eventDescriptions": {}
+  },
+  "WlDateTimePicker": {
+    "props": {
+      "min": "string",
+      "max": "string",
+      "disabledDates": "WlDisabledDates",
+      "panelOptions": "WlDatePickerPanelOptions",
+      "step": "number | string",
+      "hourFormat": "WlTimePickerHourFormat",
+      "name": "string",
+      "form": "string",
+      "dateLabel": "string",
+      "timeLabel": "string",
+      "size": "WlSizeSm",
+      "density": "WlDensity",
+      "disabled": "boolean",
+      "invalid": "boolean",
+      "pt": "WlPt<\"dateTimePicker\">",
+      "modelModifiers": "WlNoModelModifiers"
+    },
+    "slots": {},
+    "emits": {},
+    "models": {
+      "modelValue": "string | null"
+    },
+    "defaults": {
+      "step": 60,
+      "hourFormat": "auto",
+      "size": "md",
+      "density": "default",
+      "modelValue": null
+    },
+    "required": [],
+    "descriptions": {
+      "min": "Earliest local date and time, inclusive.",
+      "max": "Latest local date and time, inclusive.",
+      "disabledDates": "ISO dates to exclude or a predicate returning true for excluded dates.",
+      "panelOptions": "Calendar width limits in pixels and alignment relative to the date field.",
+      "step": "Increment in seconds or \"any\" for second precision.",
+      "hourFormat": "Time input presentation.",
+      "name": "Field name for the combined ISO value.",
+      "form": "Optional associated form ID.",
+      "dateLabel": "Accessible name for the date input.",
+      "timeLabel": "Accessible name for the time input.",
+      "size": "Control size.",
+      "density": "Control density.",
+      "disabled": "Disable both controls and omit the value from FormData.",
+      "invalid": "Mark both controls invalid.",
+      "pt": "Attributes of the group and wrappers.",
+      "modelModifiers": "Model modifiers are unsupported."
     },
     "slotDescriptions": {},
     "eventDescriptions": {}
@@ -1553,6 +1608,31 @@
       "complete": "Emitted after user input completes the required number of digits."
     }
   },
+  "WlKbd": {
+    "props": {
+      "keys": "string | readonly string[]",
+      "separator": "string",
+      "pt": "WlPt<\"kbd\">"
+    },
+    "slots": {
+      "default": "default?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "separator": "+"
+    },
+    "required": [],
+    "descriptions": {
+      "keys": "A single key or a chord in reading order.",
+      "separator": "Visual delimiter between keys.",
+      "pt": "Attributes of internal elements."
+    },
+    "slotDescriptions": {
+      "default": "Custom notation for a single key."
+    },
+    "eventDescriptions": {}
+  },
   "WlLink": {
     "props": {
       "to": "unknown",
@@ -1591,6 +1671,37 @@
     "eventDescriptions": {
       "click": "Emitted for an enabled activation; receives the native MouseEvent."
     }
+  },
+  "WlList": {
+    "props": {
+      "items": "readonly Item[]",
+      "itemKey": "keyof NoInfer<Item> | ((item: NoInfer<Item>, index: number) => PropertyKey)",
+      "ordered": "boolean",
+      "divided": "boolean",
+      "pt": "WlPt<\"list\">"
+    },
+    "slots": {
+      "default": "default?(props: { item: Item; index: number }): unknown;",
+      "empty": "empty?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {},
+    "required": [
+      "items"
+    ],
+    "descriptions": {
+      "items": "Source records in display order.",
+      "itemKey": "Stable key field or resolver for reordered records.",
+      "ordered": "Render an ordered list with native numbering.",
+      "divided": "Separate adjacent rows with a border.",
+      "pt": "Attributes of internal elements."
+    },
+    "slotDescriptions": {
+      "default": "Render one record.",
+      "empty": "Content for an empty list."
+    },
+    "eventDescriptions": {}
   },
   "WlMenu": {
     "props": {
@@ -1649,6 +1760,7 @@
       "optionGroupLabel": "WlOptionLabel<NoInfer<TOption>>",
       "optionGroupChildren": "TGroupChildren",
       "showSelectAll": "boolean",
+      "formValueMode": "\"label\" | \"values\"",
       "loading": "boolean",
       "placeholder": "string",
       "invalid": "boolean",
@@ -1686,6 +1798,7 @@
       "filter": false,
       "loading": false,
       "showSelectAll": false,
+      "formValueMode": "label",
       "display": "comma",
       "modelValue": []
     },
@@ -1700,6 +1813,7 @@
       "optionGroupLabel": "Resolve the visible label of an option group.",
       "optionGroupChildren": "Resolve the readonly child options of a group descriptor.",
       "showSelectAll": "Show the action for toggling all eligible filtered options.",
+      "formValueMode": "Submit one label or repeat the field name for primitive model values.",
       "loading": "Indicate pending work supplied by the application.",
       "placeholder": "Placeholder.",
       "invalid": "Error state.",
@@ -2209,6 +2323,37 @@
     },
     "eventDescriptions": {}
   },
+  "WlRelativeTime": {
+    "props": {
+      "value": "Date | number",
+      "now": "Date | number",
+      "interval": "number",
+      "locale": "string",
+      "pt": "WlPt<\"relativeTime\">"
+    },
+    "slots": {
+      "default": "default?(props: { text: string; datetime?: string }): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "interval": 60000
+    },
+    "required": [
+      "value"
+    ],
+    "descriptions": {
+      "value": "Date or Unix timestamp in milliseconds.",
+      "now": "Supplying a reference instant fixes the clock, including during SSR.",
+      "interval": "Automatic refresh interval in milliseconds. Set to zero for a single reading.",
+      "locale": "Locale used by Intl.RelativeTimeFormat.",
+      "pt": "Attributes of the time element."
+    },
+    "slotDescriptions": {
+      "default": "Formatted text and the corresponding machine-readable date."
+    },
+    "eventDescriptions": {}
+  },
   "WlSegmented": {
     "props": {
       "modelModifiers": "WlNoModelModifiers",
@@ -2429,6 +2574,31 @@
     "slotDescriptions": {},
     "eventDescriptions": {}
   },
+  "WlSkipLink": {
+    "props": {
+      "target": "string",
+      "label": "string",
+      "pt": "WlPt<\"skipLink\">"
+    },
+    "slots": {
+      "default": "default?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {},
+    "required": [
+      "target"
+    ],
+    "descriptions": {
+      "target": "Destination element ID, with or without a leading hash.",
+      "label": "Accessible link text when no slot is supplied.",
+      "pt": "Attributes of the native link."
+    },
+    "slotDescriptions": {
+      "default": "Text describing the destination."
+    },
+    "eventDescriptions": {}
+  },
   "WlSlider": {
     "props": {
       "modelModifiers": "WlNoModelModifiers",
@@ -2505,6 +2675,51 @@
       "label": "aria-label; uses locale.loading when omitted or undefined (English: Loading)."
     },
     "slotDescriptions": {},
+    "eventDescriptions": {}
+  },
+  "WlSplitter": {
+    "props": {
+      "orientation": "\"horizontal\" | \"vertical\"",
+      "min": "number",
+      "max": "number",
+      "step": "number",
+      "label": "string",
+      "disabled": "boolean",
+      "pt": "WlPt<\"splitter\">",
+      "modelModifiers": "WlNoModelModifiers"
+    },
+    "slots": {
+      "first": "first?(props: { size: number }): unknown;",
+      "second": "second?(props: { size: number }): unknown;",
+      "separator": "separator?(props: { size: number }): unknown;"
+    },
+    "emits": {},
+    "models": {
+      "modelValue": "number"
+    },
+    "defaults": {
+      "orientation": "horizontal",
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "modelValue": 50
+    },
+    "required": [],
+    "descriptions": {
+      "orientation": "Direction in which the panels are laid out.",
+      "min": "Minimum percentage of the available space for the first panel.",
+      "max": "Maximum percentage for the first panel.",
+      "step": "Percentage moved per arrow key press.",
+      "label": "Name of the adjustable divider.",
+      "disabled": "Keep the current ratio and disable resizing.",
+      "pt": "Attributes of the panels and divider.",
+      "modelModifiers": "Model modifiers are unsupported."
+    },
+    "slotDescriptions": {
+      "first": "First panel, before the separator.",
+      "second": "Second panel, after the separator.",
+      "separator": "Decorative grip inside the interactive divider."
+    },
     "eventDescriptions": {}
   },
   "WlStatCard": {
@@ -2958,6 +3173,7 @@
       "density": "WlDensity",
       "disabled": "boolean",
       "invalid": "boolean",
+      "motion": "boolean",
       "pt": "WlPt<\"timepicker\">"
     },
     "slots": {},
@@ -2980,13 +3196,14 @@
       "minTime": "Lower HH:mm boundary; minTime > maxTime defines an overnight range.",
       "maxTime": "Upper HH:mm boundary.",
       "step": "Increment in seconds, or any for unrestricted step precision.",
-      "hourFormat": "Choose native, twelve-hour or twenty-four-hour time presentation.",
+      "hourFormat": "System, twelve-hour or twenty-four-hour presentation. All three use the same time panel.",
       "allowedIntervals": "Allowed time intervals; values outside them cannot be selected.",
       "size": "Field size.",
       "density": "Density.",
       "disabled": "Disables selection.",
       "invalid": "External error state.",
-      "pt": "Root and input attributes."
+      "motion": "Animate the time panel according to WlConfig.motion unless overridden.",
+      "pt": "Attributes for the field, trigger and time panel."
     },
     "slotDescriptions": {},
     "eventDescriptions": {}
@@ -3213,6 +3430,63 @@
     },
     "eventDescriptions": {}
   },
+  "WlTreeTable": {
+    "props": {
+      "value": "readonly Row[]",
+      "columns": "readonly WlTreeTableColumn<NoInfer<Row>>[]",
+      "rowKey": "WlTableRowKey<NoInfer<Row>>",
+      "children": "WlTreeTableChildren<NoInfer<Row>>",
+      "selectionMode": "WlTableSelectionMode",
+      "virtual": "boolean | { rowHeight?: number; overscan?: number }",
+      "height": "string | number",
+      "loading": "boolean",
+      "ariaLabel": "string",
+      "pt": "WlPt<\"treeTable\">",
+      "selectionModifiers": "WlNoModelModifiers",
+      "expandedKeysModifiers": "WlNoModelModifiers"
+    },
+    "slots": {
+      "expansion": "expansion?: (props: { row: Row; expanded: boolean; level: number }) => unknown;",
+      "empty": "empty?: () => unknown;",
+      "loading": "loading?: () => unknown;",
+      "cell-${string}": "[name: `cell-${string}`]: DynamicCell<Row> | undefined;",
+      "cell-${Key}": "{ [Key in WlTableFieldKey<Row> as `cell-${Key}`]?: (props: WlTableCellSlotProps<Row, Key>) => unknown; }"
+    },
+    "emits": {},
+    "models": {
+      "expandedKeys": "readonly PropertyKey[]",
+      "selection": "readonly PropertyKey[]"
+    },
+    "defaults": {
+      "expandedKeys": [],
+      "selection": []
+    },
+    "required": [
+      "value",
+      "columns",
+      "rowKey"
+    ],
+    "descriptions": {
+      "value": "Root rows in application-defined order.",
+      "columns": "Field or computed columns. The first column contains disclosure controls.",
+      "rowKey": "Globally unique, stable key across all branches.",
+      "children": "Field or callback for nested rows. Defaults to children.",
+      "selectionMode": "Independent selection by key. No implicit descendant selection.",
+      "virtual": "Render fixed-height rows in a bounded window.",
+      "height": "Viewport height in pixels or as a CSS length.",
+      "loading": "Replace the body with the loading message.",
+      "ariaLabel": "Accessible name of the tree grid.",
+      "pt": "Pass-through attributes for the table and its controls.",
+      "selectionModifiers": "Model modifiers are unsupported.",
+      "expandedKeysModifiers": "Model modifiers are unsupported."
+    },
+    "slotDescriptions": {
+      "expansion": "Custom disclosure indicator inside the labelled button.",
+      "empty": "Empty body content.",
+      "loading": "Loading message."
+    },
+    "eventDescriptions": {}
+  },
   "WlVirtualList": {
     "props": {
       "items": "readonly Item[]",
@@ -3253,6 +3527,27 @@
     "slotDescriptions": {
       "default": "Visible record and its position within the full list.",
       "empty": "Custom empty state."
+    },
+    "eventDescriptions": {}
+  },
+  "WlVisuallyHidden": {
+    "props": {
+      "focusable": "boolean",
+      "pt": "WlPt<\"visuallyHidden\">"
+    },
+    "slots": {
+      "default": "default?(): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {},
+    "required": [],
+    "descriptions": {
+      "focusable": "Reveal the content while a descendant has keyboard focus.",
+      "pt": "Attributes of the wrapper."
+    },
+    "slotDescriptions": {
+      "default": "Text or a focusable control for assistive navigation."
     },
     "eventDescriptions": {}
   }

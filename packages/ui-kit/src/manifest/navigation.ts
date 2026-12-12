@@ -2,6 +2,16 @@ import { defineComponentManifest } from "./types";
 
 export const navigationManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlSkipLink",
+    category: "navigation",
+    description: "A keyboard shortcut to a page landmark.",
+    props: [
+      { name: "target", type: "string", required: true, description: "Destination element ID, with or without a leading hash." }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
     name: "WlStepper",
     category: "navigation",
     description: "A step list and current panel with application-controlled transitions.",

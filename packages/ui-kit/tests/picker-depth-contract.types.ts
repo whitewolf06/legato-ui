@@ -1,4 +1,4 @@
-import type { WlCalendar, WlColorPicker, WlDatePicker, WlTimePicker } from "../src";
+import type { WlCalendar, WlColorPicker, WlDatePicker, WlDatePickerPanelOptions, WlDateTimePicker, WlTimePicker } from "../src";
 type Calendar = Parameters<typeof WlCalendar<true>>[0];
 type SingleCalendar = InstanceType<typeof WlCalendar>["$props"];
 type Range = Parameters<typeof WlDatePicker<"range">>[0];
@@ -8,6 +8,14 @@ export function pickerDepthTypes(): void {
   const calendar: Calendar = { multiple: true, modelValue: ["2026-10-17"], month: "2026-10" };
   const single: SingleCalendar = { modelValue: "2026-10-17" };
   const range: Range = { selectionMode: "range", rangePresets: [{ label: "Week", value: ["2026-10-17", "2026-10-24"] }], disabledDates: (iso) => iso.endsWith("17"), displayFormat: "locale", formatOptions: { month: "long" } };
+  const panelOptions: WlDatePickerPanelOptions = { minWidth: 280, maxWidth: "none", align: "end" };
+  const ranged: Range = { selectionMode: "range", panelOptions };
+  const meeting: InstanceType<typeof WlDateTimePicker>["$props"] = { panelOptions };
+  // @ts-expect-error Use pixel numbers for the panel minimum.
+  const badWidth: Range = { selectionMode: "range", panelOptions: { minWidth: "50%" } };
+  // @ts-expect-error Calendar alignment is horizontal.
+  const badAlign: WlDatePickerPanelOptions = { align: "bottom" };
+  void [ranged, meeting, badWidth, badAlign];
   const color: Color = { alpha: true, custom: true, modelValue: "#ff000080" };
   const time: Time = { hourFormat: 12, step: "900", allowedIntervals: [{ start: "22:00", end: "02:00" }] };
   // @ts-expect-error Multiple Calendar emits an array rather than its single default model.

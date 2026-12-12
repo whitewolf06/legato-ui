@@ -24,26 +24,33 @@ export function createOptionGroupKey(): (group: unknown, index: number) => Prope
   };
 }
 
-/** Resolve groups and filtering once, retaining a flat option index for listbox navigation. */
-export function optionSections<TSource, TChildren extends WlOptionGroupChildrenResolver<TSource> | undefined>(
-  sources: readonly TSource[], children: TChildren, groupLabel: WlOptionLabel<TSource> | undefined,
-  label: WlOptionLabel<WlOptionLeaf<TSource, TChildren>> | undefined, query: string
-): WlOptionSection<TSource, WlOptionLeaf<TSource, TChildren>>[] {
-  let index = 0;
-  const normalized = query.toLocaleLowerCase();
-  const groups = children === undefined
-    ? [{ group: undefined, options: sources, label: "" }]
-    : sources.map((group) => {
-        const value = typeof children === "function"
-          ? children(group)
-          : group && typeof group === "object" ? (group as Record<string, unknown>)[String(children)] : undefined;
-        return { group, options: Array.isArray(value) ? value : [], label: optionLabel(group, groupLabel) };
-      });
-  return groups.map((group) => ({
-    group: group.group, label: group.label,
-    // This cast follows the public conditional type and the runtime resolver above.
-    options: (group.options as readonly WlOptionLeaf<TSource, TChildren>[])
-      .filter((option) => !normalized || optionLabel(option, label).toLocaleLowerCase().includes(normalized))
-      .map((option) => ({ option, index: index++ }))
-  })).filter((group) => group.options.length > 0);
+/** Keep original references for unfiltered flat lists. Index group children in display order. */
+export function prepareOptions<Source, Children extends WlOptionGroupChildrenResolver<Source> | undefined>(
+  sources: readonly Source[], children: Children, groupLabel: WlOptionLabel<Source> | undefined,
+  label: WlOptionLabel<WlOptionLeaf<Source, Children>> | undefined, query: string
+) {
+  type Option = WlOptionLeaf<Source, Children>;
+  const needle = query.toLocaleLowerCase();
+  const matches = (item: Option) => optionLabel(item, label).toLocaleLowerCase().includes(needle);
+  if (children === undefined) {
+    // Without a children resolver, the source and leaf types coincide.
+    const flat = sources as readonly Option[];
+    return { options: needle ? flat.filter(matches) : flat, groups: undefined };
+  }
+  const options: Option[] = [];
+  const groups: WlOptionSection<Source, Option>[] = [];
+  for (const group of sources) {
+    const items = typeof children === "function"
+      ? children(group)
+      : group && typeof group === "object" ? (group as Record<string, unknown>)[String(children)] : undefined;
+    if (!Array.isArray(items)) continue;
+    const entries: { option: Option; index: number }[] = [];
+    for (const option of items as Option[]) {
+      if (needle && !matches(option)) continue;
+      entries.push({ option, index: options.length });
+      options.push(option);
+    }
+    if (entries.length) groups.push({ group, label: optionLabel(group, groupLabel), options: entries });
+  }
+  return { options, groups };
 }

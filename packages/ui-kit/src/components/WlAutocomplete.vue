@@ -1,4 +1,10 @@
 <script setup lang="ts" generic="TOption = unknown, TMultiple extends boolean = false">
+import { computed, nextTick, onBeforeUnmount, ref, type Ref, useAttrs, watch } from "vue";
+import type { WlNoModelModifiers } from "../model-types";
+import type { WlPt } from "../pt-types";
+import type { WlAutocompleteCompleteEvent, WlAutocompleteModel, WlAutocompleteOptionLabel, WlOptionDisabled, WlOptionKeyResolver } from "../selection-types";
+import type { WlVirtualOptions } from "../selection-types";
+import type { WlDensity, WlSizeSm } from "../types";
 /** WlAutocomplete public component contract.
  * @since 0.2.0
  * @slot chip - Selected chip scope: { option, remove }.
@@ -6,12 +12,8 @@
  * @slot option - Option scope: { option, index, selected, active }.
  * @slot empty - Content shown when no options match.
  */
-import { computed, nextTick, onBeforeUnmount, ref, type Ref, useAttrs, watch } from "vue";
-import type { WlNoModelModifiers } from "../model-types";
-import type { WlPt } from "../pt-types";
-import type { WlAutocompleteCompleteEvent, WlAutocompleteModel, WlAutocompleteOptionLabel, WlOptionDisabled, WlOptionKeyResolver } from "../selection-types";
-import type { WlVirtualOptions } from "../selection-types";
-import type { WlDensity, WlSizeSm } from "../types";
+import { sameOption, useOptionSelection } from "../composables/optionSelection";
+import { useVirtualOptions } from "../composables/useVirtualOptions";
 import { useWlResultsAnnouncement } from "../composables/useWlResultsAnnouncement";
 import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
 import { formatWlLocaleText } from "../locale";
@@ -22,7 +24,6 @@ import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTran
 import Teleport from "../utils/templateTeleport.vue";
 import Transition from "../utils/templateTransition.vue";
 import { useWlHydrationId } from "../utils/useWlId";
-import { useVirtualOptions } from "../utils/virtualOptions";
 import WlIcon from "./WlIcon.vue";
 defineOptions({ inheritAttrs: false });
 // Read props.* in the template; Volar 2.x cannot reliably project this generic Boolean default into its generated instance.
@@ -142,7 +143,7 @@ const control = ref<HTMLInputElement | null>(null);
 const list = ref<HTMLElement | null>(null);
 const query = ref("");
 let timer: ReturnType<typeof setTimeout> | undefined;
-const { visible, panel, style, show, hide } = useAnchoredOverlay();
+const { visible, anchor, panel, style, show, hide, toggle } = useAnchoredOverlay({ width: "anchor", offset: 8 });
 watch(() => props.disabled, (disabled) => {
   if (!disabled) return;
   hide();
@@ -155,8 +156,9 @@ function isDisabled(option: TOption): boolean {
 function keyOf(option: TOption, index: number): PropertyKey {
   return resolveOptionKey(option, props.optionKey, index);
 }
+const selection = useOptionSelection(() => selected.value);
 function isSelected(option: TOption): boolean {
-  return props.multiple ? selected.value.some((item) => Object.is(item, option)) : Object.is(model.value, option);
+  return props.multiple ? selection.value.has(option) : sameOption(model.value, option);
 }
 watch(() => model.value, (value) => {
   if (props.multiple) return;
@@ -183,7 +185,8 @@ function complete(event: Event): void {
     timer = undefined;
     emit("complete", { originalEvent: event, query: query.value });
   }, delay);
-  if (control.value) show(event);
+  active.value = 0;
+  if (!visible.value) show();
 }
 function choose(index: number): void {
   if (props.disabled || props.loading) return;
@@ -192,18 +195,22 @@ function choose(index: number): void {
   if (timer) clearTimeout(timer);
   timer = undefined;
   if (props.multiple) {
-    model.value = [...selected.value, option] as WlAutocompleteModel<TOption, TMultiple>;
-    query.value = "";
+    // Keep the search text in sync with the consumer's filtered suggestions on a repeat pick.
+    if (!selection.value.has(option)) {
+      model.value = [...selected.value, option] as WlAutocompleteModel<TOption, TMultiple>;
+      query.value = "";
+    }
   } else {
     model.value = option as WlAutocompleteModel<TOption, TMultiple>;
     query.value = resolveOptionLabel(option, props.optionLabel);
   }
   hide();
-  nextTick(() => control.value?.focus());
+  void nextTick(focusInput);
 }
 function remove(index: number): void {
   if (props.disabled) return;
   model.value = selected.value.filter((_, itemIndex) => itemIndex !== index) as WlAutocompleteModel<TOption, TMultiple>;
+  void nextTick(focusInput);
 }
 function clear(): void {
   if (props.disabled || props.multiple) return;
@@ -211,17 +218,14 @@ function clear(): void {
   query.value = "";
   model.value = null;
   hide();
-  nextTick(() => control.value?.focus());
+  void nextTick(focusInput);
 }
 function onInput(event: Event): void {
   if (props.disabled) return;
   model.value = query.value as WlAutocompleteModel<TOption, TMultiple>;
   complete(event);
 }
-const virtualOptions = useVirtualOptions(() => props.virtual, list, () => [{
-  group: undefined, label: "",
-  options: props.suggestions.map((option, index) => ({ option, index }))
-}]);
+const virtualOptions = useVirtualOptions(() => props.virtual, list, () => props.suggestions);
 const { enabled: virtualEnabled, visibleGroups, itemHeight: optionHeight, before, after } = virtualOptions;
 const { active, optionId, activeDescendant, onKeydown: navigate } = useWlListbox({
   listId: () => String(listAttrs.value.id), count: () => props.suggestions.length,
@@ -230,18 +234,29 @@ const { active, optionId, activeDescendant, onKeydown: navigate } = useWlListbox
   onSelect: choose, onClose: hide, list,
   scrollToOption: virtualOptions.scrollToOption, isRendered: virtualOptions.isRendered
 });
+function focusInput(): void {
+  control.value?.focus({ preventScroll: true });
+}
 function onKeydown(event: KeyboardEvent): void {
-  if (props.disabled) return;
+  if (props.disabled || event.isComposing) return;
+  if (event.key === "Backspace" && props.multiple && !query.value && selected.value.length) {
+    if (!event.repeat && !control.value?.readOnly) remove(selected.value.length - 1);
+    return;
+  }
   if (!visible.value && event.key === "ArrowDown") {
     event.preventDefault();
     active.value = 0;
-    show(event);
+    show();
     return;
   }
-  if (visible.value) navigate(event);
+  if (event.key === "Tab") hide();
+  else if (visible.value) navigate(event);
 }
-function open(event: Event): void {
-  if (!props.disabled) show(event);
+function toggleDropdown(): void {
+  if (props.disabled) return;
+  focusInput();
+  if (!visible.value) active.value = 0;
+  toggle();
 }
 onBeforeUnmount(() => {
   if (timer) clearTimeout(timer);
@@ -256,6 +271,7 @@ useWlResultsAnnouncement({
 
 <template>
   <div
+    ref="anchor"
     v-bind="mergeWlAttrs(attrGroups.rootAttrs, section('root'))"
     class="wl-autocomplete"
     :class="[
@@ -263,12 +279,18 @@ useWlResultsAnnouncement({
       { 'is-invalid': props.invalid, 'is-disabled': props.disabled, 'is-compact': props.density === 'compact' }
     ]"
     data-wl="autocomplete"
+    :data-multiple="props.multiple || undefined"
     :data-wl-uid="uid"
     :data-size="props.size"
     :data-density="props.density"
     :aria-busy="props.loading || undefined"
   >
-    <div v-if="props.multiple" v-bind="section('inputMultiple')" class="wl-autocomplete__multiple">
+    <div
+      v-if="props.multiple"
+      v-bind="section('inputMultiple')"
+      class="wl-autocomplete__multiple"
+      @pointerdown.self.left.prevent="focusInput"
+    >
       <span
         v-for="(item, index) in selected"
         :key="keyOf(item, index)"
@@ -276,13 +298,18 @@ useWlResultsAnnouncement({
         class="wl-multiselect__chip"
       >
         <slot name="chip" :option="item" :remove="() => remove(index)">
-          <span v-bind="section('chip.label')" class="wl-multiselect__chip-label">{{ resolveOptionLabel(item, props.optionLabel) }}</span>
+          <span
+            v-bind="section('chip.label')"
+            class="wl-multiselect__chip-label"
+            @pointerdown.left.prevent="focusInput"
+          >{{ resolveOptionLabel(item, props.optionLabel) }}</span>
           <button
             v-bind="section('chip.removeIcon')"
             type="button"
             class="wl-multiselect__chip-remove"
             :aria-label="formatWlLocaleText(locale.removeItem, { label: resolveOptionLabel(item, props.optionLabel) })"
             :disabled="props.disabled"
+            @mousedown.prevent
             @click="remove(index)"
           ><WlIcon name="x" :size="11" /></button>
         </slot>
@@ -297,6 +324,7 @@ useWlResultsAnnouncement({
         :aria-invalid="props.invalid || undefined"
         :aria-busy="props.loading || undefined"
         role="combobox"
+        aria-autocomplete="list"
         aria-haspopup="listbox"
         :aria-expanded="visible"
         :aria-controls="visible ? String(listAttrs.id) : undefined"
@@ -317,6 +345,7 @@ useWlResultsAnnouncement({
       :aria-invalid="props.invalid || undefined"
       :aria-busy="props.loading || undefined"
       role="combobox"
+      aria-autocomplete="list"
       aria-haspopup="listbox"
       :aria-expanded="visible"
       :aria-controls="visible ? String(listAttrs.id) : undefined"
@@ -340,12 +369,16 @@ useWlResultsAnnouncement({
       class="wl-autocomplete__dropdown"
       :aria-label="props.dropdownLabel ?? locale.showOptions"
       :disabled="props.disabled"
-      @click="open"
+      aria-haspopup="listbox"
+      :aria-expanded="visible"
+      :aria-controls="visible ? String(listAttrs.id) : undefined"
+      @mousedown.prevent
+      @click="toggleDropdown"
     >
       <WlIcon
         v-bind="section('dropdownIcon')"
         class="wl-autocomplete__dropdown-icon"
-        :name="props.loading ? 'refresh' : 'chevron-down'"
+        :name="props.loading ? 'refresh' : visible ? 'chevron-up' : 'chevron-down'"
         :size="14"
       />
     </button>
@@ -373,6 +406,7 @@ useWlResultsAnnouncement({
             :class="{ 'wl-select__list--virtual': virtualEnabled && !props.loading }"
             :style="virtualEnabled ? { '--wl-virtual-option-height': `${optionHeight}px` } : undefined"
             role="listbox"
+            :aria-multiselectable="props.multiple || undefined"
             :aria-busy="props.loading || undefined"
           >
             <div
@@ -410,6 +444,12 @@ useWlResultsAnnouncement({
                 :active="active === index"
               >
                 {{ resolveOptionLabel(option, props.optionLabel) }}
+                <WlIcon
+                  v-if="props.multiple && isSelected(option)"
+                  name="check"
+                  class="wl-multiselect__option-check"
+                  :size="14"
+                />
               </slot>
             </div>
             <div

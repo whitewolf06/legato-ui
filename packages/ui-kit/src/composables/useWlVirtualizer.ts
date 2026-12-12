@@ -1,6 +1,8 @@
 import type { ComputedRef, MaybeRefOrGetter } from "vue";
 import { computed, onBeforeUnmount, onMounted, ref, toValue, watch } from "vue";
 
+import { getWlVirtualRange } from "../utils/virtualRange";
+
 export interface WlVirtualItem {
   index: number;
   start: number;
@@ -46,13 +48,10 @@ export function useWlVirtualizer(options: WlVirtualizerOptions): WlVirtualizerRe
     : size.value * Math.max(1, Math.floor(finite(toValue(options.initialVisibleCount), 8))));
   const totalSize = computed(() => count.value * size.value);
   const maxOffset = computed(() => Math.max(0, totalSize.value - viewport.value));
-  const range = computed(() => {
-    const startOffset = Math.min(offset.value, maxOffset.value);
-    return {
-      start: Math.max(0, Math.floor(startOffset / size.value) - overscan.value),
-      end: Math.min(count.value, Math.ceil((startOffset + viewport.value) / size.value) + overscan.value)
-    };
-  });
+  const range = computed(() => getWlVirtualRange({
+    count: count.value, itemHeight: size.value, viewportHeight: viewport.value,
+    offset: offset.value, overscan: overscan.value
+  }));
   const virtualItems = computed(() => Array.from({ length: range.value.end - range.value.start }, (_, position) => {
     const index = range.value.start + position;
     return { index, start: index * size.value, size: size.value };

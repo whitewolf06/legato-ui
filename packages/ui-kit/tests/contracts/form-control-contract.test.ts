@@ -67,11 +67,11 @@ describe("form control native attribute routing", () => {
     }
   });
 
-  it("routes MultiSelect, Autocomplete and DatePicker attrs to their inputs", () => {
+  it("routes MultiSelect, Autocomplete and DatePicker attrs to their inputs", async () => {
     const multi = mount(WlMultiSelect<string>, {
       global,
       attrs: sharedAttrs,
-      props: { options: ["One"], modelValue: [] }
+      props: { options: ["One"], modelValue: ["One"] }
     });
     const autocomplete = mount(WlAutocomplete<string, false>, {
       global,
@@ -92,6 +92,13 @@ describe("form control native attribute routing", () => {
       expect(input.attributes("aria-describedby")).toBe("control-help");
       expect(wrapper.find(".consumer-root").exists()).toBe(true);
     }
+    await multi.setProps({ modelValue: [] });
+    const empty = multi.get('[role="combobox"]');
+    expect(empty.attributes("name")).toBeUndefined();
+    expect(empty.attributes("id")).toBe("control-id");
+    expect(empty.attributes("aria-label")).toBe("Control label");
+    expect(empty.attributes("aria-describedby")).toBe("control-help");
+
     expect(date.find("input").attributes("required")).toBeDefined();
     expect(date.find("input").attributes("readonly")).toBeDefined();
   });

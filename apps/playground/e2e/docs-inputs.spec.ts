@@ -201,3 +201,84 @@ test("autocomplete object examples preserve typed text, update complete suggesti
   await expect(example.getByRole("status")).toHaveText("Ответственный: не выбран. Участники: не выбраны.");
   await expect(example.getByRole("button", { name: "Удалить Елена", exact: true })).toHaveCount(0);
 });
+
+test("autocomplete keeps one focus ring and anchors suggestions to the full chip field", async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(russianPlaygroundUrl(docsUrl(baseURL, "WlAutocomplete")), { waitUntil: "domcontentloaded" });
+  const input = page.locator("#docs-auto-multiple");
+  const field = page.locator(".wl-autocomplete").filter({ has: input });
+  const button = field.locator(".wl-autocomplete__dropdown");
+  const popup = page.locator(".wl-autocomplete-overlay:not([inert])");
+  await button.click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveCSS("outline-style", "none");
+  await expect(field).toHaveCSS("outline-style", "solid");
+
+  async function expectAligned() {
+    await expect(popup).toBeVisible();
+    await expect.poll(async () => {
+      const [anchor, panel] = await Promise.all([field.boundingBox(), popup.boundingBox()]);
+      if (!anchor || !panel) return Infinity;
+      return Math.max(Math.abs(anchor.x - panel.x), Math.abs(anchor.width - panel.width));
+    }).toBeLessThan(1);
+  }
+  await expectAligned();
+  await button.click();
+  await expect(popup).toHaveCount(0);
+  await input.fill("Ел");
+  await expect(popup.getByRole("option")).toHaveCount(1);
+  await expectAligned();
+  await input.press("Enter");
+  await expect(field.locator(".wl-multiselect__chip")).toHaveCount(2);
+  await expect(input).toBeFocused();
+  await input.press("ArrowDown");
+  await expect(popup.getByRole("option")).toHaveCount(4);
+  await expectAligned();
+  await input.press("Escape");
+  await expect(popup).toHaveCount(0);
+  await input.press("Backspace");
+  await expect(field.locator(".wl-multiselect__chip")).toHaveCount(1);
+  await input.fill("Ел");
+  await expect(popup.getByRole("option")).toHaveCount(1);
+  await field.locator(".wl-multiselect__chip-remove").click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("Ел");
+  await expect(popup.getByRole("option")).toHaveCount(1);
+});
+
+test("date picker fits and centers its grid as the field and viewport resize", async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(russianPlaygroundUrl(docsUrl(baseURL, "WlDatePicker")), { waitUntil: "domcontentloaded" });
+  const field = page.locator(".docs-content .docs-example-stage").first().locator(".wl-dp");
+  const panel = page.locator(".wl-dp__panel:not([inert])");
+  await field.getByRole("button").click();
+  await expect(field).toHaveCSS("outline-style", "solid");
+  await expect(field).toHaveCSS("box-shadow", "none");
+  await expect(field.getByRole("button")).toHaveCSS("outline-style", "none");
+  const resizeField = (width: number) => field.evaluate((node, pixels) => {
+    node.style.width = pixels + "px";
+  }, width);
+  await resizeField(460);
+  await expect(panel).toHaveCSS("width", "360px");
+  const center = (node: Element) => {
+    const rect = node.getBoundingClientRect();
+    return rect.x + rect.width / 2;
+  };
+  await expect.poll(async () => Math.abs(await field.evaluate(center) - await panel.evaluate(center))).toBeLessThan(1);
+  async function expectFullGrid(view: string) {
+    await expect(panel.locator(view)).toBeVisible();
+    const header = await panel.locator(".wl-dp__header").boundingBox();
+    const grid = await panel.locator(view).boundingBox();
+    expect(grid?.width).toBe(header?.width);
+    expect(grid?.x).toBe(header?.x);
+  }
+  await expectFullGrid(".wl-dp__table");
+  await panel.locator(".wl-dp__view-btn").first().click();
+  await expectFullGrid(".wl-dp__choices");
+  await resizeField(180);
+  await expect(panel).toHaveCSS("width", "280px");
+  await page.setViewportSize({ width: 272, height: 640 });
+  await expect(panel).toHaveCSS("width", "264px");
+  await expect(panel).toHaveCSS("left", "4px");
+  expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+});

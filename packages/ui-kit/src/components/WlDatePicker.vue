@@ -4,7 +4,7 @@
  */
 import { computed, nextTick, ref, useAttrs, watch } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
-import type { WlDateFormatOptions, WlDateRangePreset, WlDisabledDates } from "../picker-types";
+import type { WlDateFormatOptions, WlDatePickerPanelOptions, WlDateRangePreset, WlDisabledDates } from "../picker-types";
 import type { WlPt } from "../pt-types";
 import type { WlDatePickerModel, WlDatePickerSelectionMode, WlDateRange, WlDensity, WlSizeSm } from "../types";
 import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
@@ -85,6 +85,8 @@ const props = withDefaults(defineProps<{
    * @default undefined
    */
   endLabel?: string;
+  /** Calendar width limits in pixels and alignment relative to the date field. */
+  panelOptions?: WlDatePickerPanelOptions;
   /** Calendar animation; defaults to WlConfig.motion (true). */
   motion?: boolean;
   /** Attributes of internal Legato UI elements. */
@@ -145,7 +147,18 @@ const viewMonth = ref(initial.getMonth());
 const viewMode = ref<"days" | "months" | "years">("days");
 const focusedDate = ref(toIso(initial));
 const firstVisibleYear = computed(() => Math.floor(viewYear.value / 12) * 12);
-const { visible, panel, style, show, hide } = useAnchoredOverlay();
+function positiveWidth(value: number | undefined, fallback: number): number {
+  return value !== undefined && Number.isFinite(value) && value > 0 ? value : fallback;
+}
+function panelBounds(): { min: number; max: number } {
+  const { minWidth, maxWidth } = props.panelOptions ?? {};
+  const max = maxWidth === "none" ? Infinity : positiveWidth(maxWidth, 360);
+  const min = positiveWidth(minWidth, Math.min(280, max));
+  return { min, max: Math.max(min, max) };
+}
+const { visible, panel, style, show, hide } = useAnchoredOverlay({
+  width: panelBounds, align: () => props.panelOptions?.align ?? "center", offset: 8
+});
 const minimum = computed(() => parseIso(props.minDate) ? props.minDate : undefined);
 const maximum = computed(() => parseIso(props.maxDate) ? props.maxDate : undefined);
 const localizedFormat = computed(() => createDateInputFormat(locale.value.localeCode, props.formatOptions));

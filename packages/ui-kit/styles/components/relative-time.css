@@ -1,0 +1,3 @@
+@layer wl.components {
+  .wl-relative-time { font-variant-numeric: tabular-nums; }
+}

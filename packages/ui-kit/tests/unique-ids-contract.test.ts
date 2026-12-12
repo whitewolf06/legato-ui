@@ -33,6 +33,11 @@ const fixtures: Record<string, Record<string, unknown>> = {
   WlNavigationMenu: { items: [] },
   WlTree: { nodes: [{ key: "one", label: "One" }] },
   WlTreeSelect: { nodes: [{ key: "one", label: "One" }] },
+  WlList: { items: ["One"] },
+  WlCopyButton: { text: "Copy this" },
+  WlSkipLink: { target: "main" },
+  WlRelativeTime: { value: 0, now: 1 },
+  WlTreeTable: { value: [{ id: 1 }], columns: [{ key: "id", label: "ID" }], rowKey: "id" },
   WlVirtualList: { items: ["One"], itemHeight: 36 },
   WlDataTable: { value: [{ title: "One" }], columns: [{ key: "title", label: "Title" }] }
 };

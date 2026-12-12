@@ -36,6 +36,13 @@ it("resolves component entry points inside the component cascade layer", () => {
   expect(button).toContain(".wl-btn");
   expect(button).not.toMatch(/\.wl-(calendar|table|sidebar)\b/);
 
+  const dateTime = stylesheet(join(components, "date-time-picker.css"));
+  expect(dateTime).toContain(".wl-date-time-picker");
+  expect(dateTime).toContain(".wl-dp");
+  expect(dateTime).toContain(".wl-time-picker");
+  expect(stylesheet(join(components, "tree-table.css"))).toContain(".wl-icon");
+  expect(button).toContain(".wl-visually-hidden");
+
   const treeSelect = stylesheet(join(components, "tree-select.css"));
   expect(treeSelect).toContain(".wl-pop-motion-enter-active");
   expect(treeSelect).toContain(".wl-pop-motion-leave-active");

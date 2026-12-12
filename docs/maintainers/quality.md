@@ -182,6 +182,23 @@ comparable with a complete shared-chunk graph. Unused component/editor-catalog
 assertions remain active. A budget change needs a measured reason. Full CSS is
 explicitly imported; per-component CSS tree-shaking is not promised.
 
+### Full import review for 1.5.0
+
+The catalog grew from 72 to 80 components and now includes a time picker panel
+and shared collection utilities. On Node 24.15.0 and Vite 8.3.4, the same
+`pnpm size` fixtures measured the following gzipped JavaScript sizes in bytes.
+
+| Full import | 1.4.1 (`0a21a4e`) | 1.5.0 | Growth | Limit with 5% headroom |
+| --- | ---: | ---: | ---: | ---: |
+| Vue 3.4.38 | 164,339 | 175,082 | 6.54% | 183,837 |
+| Vue 3.5.40 | 167,579 | 178,315 | 6.41% | 187,231 |
+
+Only the two full-import limits changed. Deriving locale keys from the complete
+English dictionary removed a duplicate list from the shared code. The Button
+fixture fell from 27,535 to 27,368 bytes on Vue 3.4 and from 27,210 to 27,042
+bytes on Vue 3.5. The Button, Select, form and installed-consumer limits stay
+unchanged.
+
 ## Running checks
 
 Use targeted commands in [AGENTS.md](../../AGENTS.md#4-daily-checks-and-recipes)
@@ -194,3 +211,25 @@ heavy matrix on a resource-constrained workstation.
 [CI maintenance](ci.md) owns workflow/provenance rules and
 [visual maintenance](visual-baselines.md) owns screenshot acceptance. A build,
 passing check, owner acceptance and publication remain separate states.
+
+## Collection and accessibility review
+
+Record the tested revision, OS, browser, assistive technology and version,
+language, theme, input method, observed announcement, focus destination and
+outcome per scenario. Mark a result pending until someone runs it. Retain
+separate records for NVDA with Firefox, VoiceOver with Safari on macOS and
+VoiceOver with Safari on iOS.
+
+| Scenario | Expected observation |
+| --- | --- |
+| Skip link and hidden label | Tab exposes the link. Activation reaches the destination and the next Tab continues there. Focusable hidden content becomes visible. |
+| Select and MultiSelect | Move across a virtual boundary, filter, select and clear. The active option is mounted and its position, selection and disabled state are announced. |
+| Dialog and Menu | Open by keyboard, traverse controls, dismiss with Escape and return focus to the trigger. |
+| DatePicker and DateTimePicker | Check separate field names, excluded dates, boundary times, partial input and clearing. |
+| Splitter | Announce the named separator and value. Arrows and Home/End respect bounds. Check nested panels and touch. |
+| TreeTable | Arrow navigation reaches a child. Space selects it independently. Collapse restores focus, reopening preserves selection. End reaches the final virtual row. |
+| Relative time, List and Kbd | Inspect time and list semantics and verify updates do not interrupt reading. |
+
+Repeat the visual review at desktop and mobile widths in Legato, Legato Dark,
+Classic and Classic Dark, including zoom and reduced motion. The three frozen
+themes retain their existing compatibility checks.

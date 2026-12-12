@@ -11,9 +11,9 @@ import { flattenCatalog } from "../src/i18n/catalog";
 import english from "../src/i18n/messages/documentation.en.json";
 import russian from "../src/i18n/messages/documentation.ru.json";
 
-it("renders a description for each 1.4.0 API row in both locales", async () => {
-  const entries = getLocalizedManifest().filter((entry) => entry.introducedIn === "1.4.0");
-  expect(entries).toHaveLength(12);
+it("renders a description for each 1.4 and 1.5 API row in both locales", async () => {
+  const entries = getLocalizedManifest().filter((entry) => ["1.4.0", "1.5.0"].includes(entry.introducedIn));
+  expect(entries).toHaveLength(20);
   const previousLocale = playgroundI18n.global.locale.value;
   const missing: string[] = [];
   try {
@@ -51,7 +51,7 @@ it("translates all source API prose and new component manifest prose through pai
   const sourceProse = Object.values(apiMetadata).flatMap((api) => [
     ...Object.values(api.descriptions), ...Object.values(api.slotDescriptions), ...Object.values(api.eventDescriptions)
   ]);
-  for (const entry of wlManifest.filter((component) => component.introducedIn === "1.4.0" || newComponents.has(component.name))) {
+  for (const entry of wlManifest.filter((component) => ["1.4.0", "1.5.0"].includes(component.introducedIn) || newComponents.has(component.name))) {
     sourceProse.push(...[
       entry.description, entry.model?.description,
       ...entry.props.map((prop) => prop.description), ...entry.slots.map((slot) => slot.description),

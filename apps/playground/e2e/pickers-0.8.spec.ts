@@ -128,6 +128,40 @@ test("time picker accepts exact bounds, restores out-of-range drafts on Enter or
   await expect(input).toHaveValue("");
 });
 
+test.describe("time picker panel", () => {
+  test.use({ locale: "en-US" });
+
+  test("preserves drafts until confirmed and restores focus on Escape", async ({ page }) => {
+    const { preview } = await selectPicker(page, "WlTimePicker");
+    const input = preview.getByLabel("Время встречи", { exact: true });
+    const panel = page.getByRole("dialog", { name: "Выбрать время" });
+    const hours = panel.getByRole("listbox", { name: "Часы" });
+    const minutes = panel.getByRole("listbox", { name: "Минуты" });
+    await input.click();
+    await expect(panel).toBeVisible();
+    await expect(hours.getByRole("option", { name: "07", exact: true })).toHaveCount(0);
+    await minutes.getByRole("option", { name: "45", exact: true }).click();
+    await expect(input).toHaveValue("09:30");
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(input).toBeFocused();
+    await input.press("Alt+ArrowDown");
+    await expect(hours).toBeFocused();
+    await hours.press("ArrowDown");
+    await hours.press("ArrowRight");
+    await expect(minutes).toBeFocused();
+    await minutes.press("ArrowDown");
+    await minutes.press("Enter");
+    await expect(input).toHaveValue("10:31");
+    await preview.getByRole("button", { name: "Выбрать время" }).click();
+    await panel.getByRole("button", { name: "PM", exact: true }).click();
+    await hours.press("End");
+    await expect(minutes.getByRole("option")).toHaveCount(1);
+    await panel.getByRole("button", { name: "Готово" }).click();
+    await expect(input).toHaveValue("18:00");
+  });
+});
+
 test("disabled time picker stays out of keyboard focus and resumes without losing its model", async ({ page }) => {
   const { explorer, preview } = await selectPicker(page, "WlTimePicker");
   const input = preview.getByLabel("Время встречи", { exact: true });

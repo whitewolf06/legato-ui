@@ -1,3 +1,4 @@
+import type { WlPopoverAlign } from "./overlay-types";
 import type { WlCalendarEvent } from "./types";
 
 export type WlDateFormatOptions = {
@@ -10,6 +11,14 @@ export type WlDateFormatOptions = {
   day?: "numeric" | "2-digit";
 };
 export type WlDisabledDates = readonly string[] | ((iso: string) => boolean);
+export interface WlDatePickerPanelOptions {
+  /** Preferred minimum width in pixels (280 by default). The viewport always takes precedence. */
+  minWidth?: number;
+  /** Maximum width in pixels (360 by default). Use "none" to follow wider fields. */
+  maxWidth?: number | "none";
+  /** Horizontal alignment relative to the date field. Defaults to "center". */
+  align?: WlPopoverAlign;
+}
 export interface WlDateRangePreset {
   label: string;
   value: readonly [start: string, end: string] | (() => readonly [start: string, end: string]);

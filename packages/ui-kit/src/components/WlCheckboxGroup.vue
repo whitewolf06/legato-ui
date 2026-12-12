@@ -1,13 +1,14 @@
 <script setup lang="ts" generic="TOption = unknown, TResolver extends WlOptionValueResolver<NoInfer<TOption>> | undefined = undefined">
-/** WlCheckboxGroup public component contract.
- * @slot legend - Custom legend content.
- * @slot option - Custom option content.
- */
 import { computed, type Ref } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlMultiSelectModel, WlOptionDisabled, WlOptionKeyResolver, WlOptionLabel, WlOptionValue, WlOptionValueResolver } from "../selection-types";
 import type { WlDensity, WlSizeSm } from "../types";
+/** WlCheckboxGroup public component contract.
+ * @slot legend - Custom legend content.
+ * @slot option - Custom option content.
+ */
+import { sameOption, useOptionSelection } from "../composables/optionSelection";
 import { mergeWlAttrs, useWlPt } from "../config";
 import { optionDisabled as resolveDisabled, optionLabel as resolveLabel, optionKey as resolveOptionKey, optionValue as resolveValue } from "../utils/options";
 import { useWlHydrationId } from "../utils/useWlId";
@@ -95,8 +96,9 @@ function valueOf(option: TOption): WlOptionValue<TOption, TResolver> {
 function isDisabled(option: TOption): boolean {
   return props.disabled || props.loading || resolveDisabled(option, props.optionDisabled);
 }
+const selection = useOptionSelection(() => model.value);
 function checked(option: TOption): boolean {
-  return model.value.some((value) => Object.is(value, valueOf(option)));
+  return selection.value.has(valueOf(option));
 }
 function inputPt(option: TOption): WlPt<"checkbox"> {
   const context = { checked: checked(option), disabled: isDisabled(option) };
@@ -106,7 +108,7 @@ function change(option: TOption, next: boolean | unknown[]): void {
   if (typeof next !== "boolean") return;
   if (isDisabled(option) || next === checked(option)) return;
   const value = valueOf(option);
-  model.value = next ? [...model.value, value] : model.value.filter((item) => !Object.is(item, value));
+  model.value = next ? [...model.value, value] : model.value.filter((item) => !sameOption(item, value));
 }
 </script>
 
