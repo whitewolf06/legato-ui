@@ -17,8 +17,7 @@ import type { WlTableColumn, WlTableRow, WlTableRowClass, WlTableRowClick, WlTab
 import type { WlDensity } from "../types";
 import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { formatWlLocaleText } from "../locale";
-import { isWlDevelopment } from "../utils/development";
-import { isTableControlClick, isTableKey, tableRowKey, tableStickyStyles, tableWidth } from "../utils/table";
+import { createTableKeyResolver, isTableControlClick, tableStickyStyles, tableWidth } from "../utils/table";
 import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 
@@ -100,36 +99,23 @@ const locale = useWlLocale();
 const section = useWlPt("table", computed(() => props.pt));
 const uid = useWlHydrationId();
 const selectionName = `wl-table-selection-${uid}`;
-let warnedMissingKey = false;
-let warnedInvalidKey = false;
+const resolveKeys = createTableKeyResolver("WlTable");
 
 const rows = computed(() => props.sortFn && sort.value ? props.sortFn(props.value, sort.value) : props.value);
 const entries = computed(() => {
-  if (isWlDevelopment() && props.selectionMode && props.rowKey === undefined && !warnedMissingKey) {
-    warnedMissingKey = true;
-    console.warn("WlTable: provide rowKey to preserve row selection when rows are reordered or removed.");
-  }
+  const keyOf = resolveKeys<Row>(props.rowKey, Boolean(props.selectionMode || props.expandable));
   return rows.value.map((row, index) => ({ row, index, key: keyOf(row, index) }));
 });
 const selectedKeys = computed(() => new Set(selection.value));
-const currentKeys = computed(() => [...new Set(entries.value.map((entry) => entry.key))]);
-const selectedCount = computed(() => currentKeys.value.filter((key) => selectedKeys.value.has(key)).length);
-const allSelected = computed(() => currentKeys.value.length > 0 && selectedCount.value === currentKeys.value.length);
+const currentKeys = computed(() => new Set(entries.value.map((entry) => entry.key)));
+const selectedCount = computed(() => [...currentKeys.value].filter((key) => selectedKeys.value.has(key)).length);
+const allSelected = computed(() => currentKeys.value.size > 0 && selectedCount.value === currentKeys.value.size);
 const partlySelected = computed(() => selectedCount.value > 0 && !allSelected.value);
 const expandedKeys = computed(() => new Set(expanded.value));
 const columnCount = computed(() => (props.columns?.length ?? 0) + Number(Boolean(props.selectionMode)) + Number(Boolean(props.expandable)));
 const stickyStyles = computed(() => tableStickyStyles(props.columns ?? [], (column) => column.sticky, (column) => column.width,
   `${(Number(Boolean(props.selectionMode)) + Number(Boolean(props.expandable))) * 2.75}rem`));
 
-function keyOf(row: Row, index: number): PropertyKey {
-  const key = tableRowKey(props.rowKey, row, index);
-  if (isTableKey(key)) return key;
-  if (isWlDevelopment() && !warnedInvalidKey) {
-    warnedInvalidKey = true;
-    console.warn("WlTable: rowKey must resolve to a string, number or symbol; using the row index for invalid keys.");
-  }
-  return index;
-}
 function widthOf(col: WlTableColumn): string | undefined {
   return tableWidth(col.width) ?? (col.sticky ? "10rem" : undefined);
 }
@@ -164,7 +150,7 @@ function selectRow(key: PropertyKey): void {
 function selectAll(): void {
   if (props.loading || props.selectionMode !== "multiple") return;
   selection.value = allSelected.value
-    ? selection.value.filter((key) => !currentKeys.value.includes(key))
+    ? selection.value.filter((key) => !currentKeys.value.has(key))
     : [...new Set([...selection.value, ...currentKeys.value])];
 }
 function toggleExpanded(key: PropertyKey): void {
@@ -233,7 +219,8 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
             v-bind="section('headerCell')"
             class="wl-table__th"
             :class="{ 'wl-table__cell--num': col.numeric }"
-            :style="{ width: widthOf(col), minWidth: col.sticky ? widthOf(col) : undefined, textAlign: col.align, ...stickyStyles.get(col.key) }"
+            :style="{ width: widthOf(col), minWidth: col.sticky ? widthOf(col) : undefined,
+                      textAlign: col.align, ...stickyStyles.get(col.key) }"
             :data-sticky="col.sticky"
             :aria-sort="directionOf(col) === 'asc' ? 'ascending' : directionOf(col) === 'desc' ? 'descending' : undefined"
             scope="col"
@@ -285,7 +272,10 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
                 :name="selectionMode === 'single' ? selectionName : undefined"
                 :checked="selectedKeys.has(entry.key)"
                 :disabled="loading"
-                :aria-label="formatWlLocaleText(locale.selectRow, { row: entry.index + 1 })"
+                :aria-label="formatWlLocaleText(
+                  locale.selectRow,
+                  { row: entry.index + 1 }
+                )"
                 @change="selectRow(entry.key)"
               />
             </td>
@@ -294,7 +284,10 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
                 v-bind="section('expansionToggle')"
                 type="button"
                 class="wl-table__expand"
-                :aria-label="formatWlLocaleText(expandedKeys.has(entry.key) ? locale.collapseRow : locale.expandRow, { row: entry.index + 1 })"
+                :aria-label="formatWlLocaleText(
+                  expandedKeys.has(entry.key) ? locale.collapseRow : locale.expandRow,
+                  { row: entry.index + 1 }
+                )"
                 :aria-expanded="expandedKeys.has(entry.key)"
                 :aria-controls="expandedKeys.has(entry.key) ? expansionId(entry.index) : undefined"
                 :disabled="loading"

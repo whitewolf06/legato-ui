@@ -1,4 +1,11 @@
 {
+  "changelog.eightComponents": "Добавили WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter, WlDateTimePicker и WlTreeTable. У каждого компонента есть интерактивный пример на русском и английском.",
+  "changelog.collectionUtilities": "В `legato-ui/utils` появились getWlVirtualRange, createWlSelectionIndex и toggleWlSelection. Собрали [примеры работы с коллекциями](docs/guide/utilities.md).",
+  "changelog.selectionPerformance": "Ускорили массовый выбор, прокрутку плоских списков и подготовку строк с деталями. Компоненты выбора распознают один объект и его Vue Proxy. В режиме разработки таблицы предупреждают о проблемах с ключами строк. В [разборе замеров](docs/guide/collection-performance.md) описали условия и ограничения эксперимента.",
+  "changelog.autocompleteField": "Подсказки WlAutocomplete открываются на всю ширину поля. Кнопка со стрелкой открывает и закрывает список. Если строка поиска пуста, Backspace удаляет последнее выбранное значение.",
+  "changelog.timePanel": "В WlTimePicker и WlDateTimePicker время можно выбрать в общей панели и подтвердить кнопкой «Готово». Столбцы учитывают шаг и ограничения. Ручной ввод сохранился.",
+  "changelog.calendarPanel": "В WlDatePicker и WlDateTimePicker календарь открывается по центру поля, дни занимают всю ширину сетки. В `panelOptions` можно задать границы ширины и выравнивание.",
+  "changelog.multiSelectFields": "В WlMultiSelect можно передать в форму каждое выбранное значение отдельным полем с общим именем. Для этого укажите `formValueMode=\"values\"`. По умолчанию форма по-прежнему отправляет текст поля.",
   "changelog.release141FontUpgrade": "Как обновить файлы шрифта, описано в [руководстве по переходу на 1.4.1](docs/migration-1.4.1.md).",
   "changelog.release141VariableFour": "Исправили форму цифры «4» на весах между 600 и 700 в вариативных Legato Sans и Gavia Sans.",
   "changelog.otpFocusEditing": "Рамка фокуса OTP выделяет текущую ячейку. При замене цифры в заполненном коде следующие цифры остаются на своих местах.",
@@ -283,5 +290,14 @@
   "changelog.websiteSidebar": "В «Компонентах» сразу открывается первый пример. Слева можно выбрать другой компонент или найти его по названию. В документации остались руководства и ссылка на каталог. Оба раздела выровнены по ширине лендинга, а «Шрифт» доступен из общей шапки.",
   "changelog.websiteCatalogFont": "Уточнили описание WlNumberInput в манифесте. Теперь при первом открытии каталогу хватает базового набора символов шрифта.",
   "changelog.selectTypography": "В `WlSelect` и `WlMultiSelect` можно включить `wl-type-scale`. Размер текста в полях md и пунктах списка задаёт роль control, а в чипах и сообщениях списка — роль small.",
-  "changelog.componentSizing": "Размер текста в компонентах теперь можно задать через семантические роли, а отступы и ширину — через токены. Класс `wl-fluid` снимает ограничение ширины у подписей флажков, индикаторов прогресса, календаря и палитры цветов."
+  "changelog.componentSizing": "Размер текста в компонентах теперь можно задать через семантические роли, а отступы и ширину — через токены. Класс `wl-fluid` снимает ограничение ширины у подписей флажков, индикаторов прогресса, календаря и палитры цветов.",
+  "changelog.v150NewComponents": "Добавили WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter, WlDateTimePicker и WlTreeTable. Примеры можно попробовать на русском и английском языках.",
+  "changelog.v150CollectionHelpers": "В `legato-ui/utils` появились getWlVirtualRange, createWlSelectionIndex и toggleWlSelection. В [руководстве](docs/guide/utilities.md) показано, как использовать их в своих компонентах.",
+  "changelog.v150CollectionPerformance": "Ускорили массовый выбор, виртуальные списки и вывод подробностей в таблицах. При выборе можно передать и исходный объект, и его Vue Proxy. В режиме разработки библиотека предупредит о нестабильных ключах строк. Посмотрите, [как мы измеряли производительность](docs/guide/collection-performance.md).",
+  "changelog.v150AutocompletePanel": "WlAutocomplete открывает подсказки под всем полем. Кнопка со стрелкой открывает и закрывает список. Если строка поиска пустая, Backspace удаляет последний выбранный элемент.",
+  "changelog.v150TimePanel": "В WlTimePicker и WlDateTimePicker время можно выбрать с клавиатуры или ввести вручную. Панель учитывает шаг, при необходимости показывает секунды и позволяет подтвердить выбор.",
+  "changelog.v150CalendarPanel": "В WlDatePicker и WlDateTimePicker календарь открывается по центру поля, а сетка дней занимает всю ширину панели. Ширину и выравнивание можно настроить через `panelOptions`.",
+  "changelog.v150FormValues": "В режиме `formValueMode=\"values\"` WlMultiSelect отправляет каждое простое значение отдельным полем с одинаковым именем. По умолчанию в форму попадает подпись. Пустое или отключённое поле ничего не отправляет.",
+  "changelog.v150FilterEscape": "Если нажать Escape в строке поиска WlSelect или WlMultiSelect, фокус вернётся в поле выбора.",
+  "changelog.v150Upgrade": "В [руководстве по обновлению](docs/migration-1.5.0.md) разобрали отправку формы и подключение компонентов."
 }

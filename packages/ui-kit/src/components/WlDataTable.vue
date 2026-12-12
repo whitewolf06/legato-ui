@@ -20,7 +20,7 @@ import type { WlDensity } from "../types";
 import { useWlVirtualizer } from "../composables/useWlVirtualizer";
 import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { formatWlLocaleText } from "../locale";
-import { isTableControlClick, isTableKey, tableRowKey, tableStickyStyles, tableWidth } from "../utils/table";
+import { createTableKeyResolver, isTableControlClick, tableStickyStyles, tableWidth } from "../utils/table";
 import { useWlHydrationId } from "../utils/useWlId";
 import WlIcon from "./WlIcon.vue";
 
@@ -83,7 +83,7 @@ const columnWidths = defineModel<Record<string, number>, never>("columnWidths", 
 const slots = defineSlots<WlDataTableSlots<Row>>();
 
 type Column = WlDataTableColumn<NoInfer<Row>>;
-type Entry = { row: Row; index: number; key: PropertyKey; expansionKey: symbol };
+type Entry = { row: Row; index: number; key: PropertyKey; expansionKey?: symbol };
 type Line = { entry: Entry; kind: "row" | "expansion"; position: number };
 const locale = useWlLocale();
 const section = useWlPt("dataTable", computed(() => props.pt));
@@ -115,22 +115,26 @@ const visibleColumns = computed(() => {
     ...visible.filter((column) => sideOf(column) === "end")
   ];
 });
-const columnCount = computed(() => Math.max(1, visibleColumns.value.length + Number(Boolean(props.selectionMode)) + Number(expandable.value)));
 const fixedLayout = computed(() => Boolean(props.resizableColumns || visibleColumns.value.some((column) => sideOf(column))));
 const startPinned = computed(() => visibleColumns.value.some((column) => sideOf(column) === "start"));
 const controlCount = computed(() => Number(Boolean(props.selectionMode)) + Number(expandable.value));
+const columnCount = computed(() => Math.max(1, visibleColumns.value.length + controlCount.value));
 const tableSize = computed(() => fixedLayout.value
   ? `calc(${[`${controlCount.value * 2.75}rem`, ...visibleColumns.value.map(widthOf)].join(" + ")})`
   : undefined);
 const sticky = computed(() => tableStickyStyles(visibleColumns.value, sideOf, widthOf, `${controlCount.value * 2.75}rem`));
 
 const sortEntries = computed<readonly WlTableSort[]>(() => !sort.value ? [] : "key" in sort.value ? [sort.value] : sort.value);
-const sortedRows = computed(() => props.sortFn && sort.value && sortEntries.value.length ? props.sortFn(props.value, sort.value) : props.value);
+const sortedRows = computed(() => props.sortFn && sort.value && sortEntries.value.length
+  ? props.sortFn(props.value, sort.value)
+  : props.value);
+const resolveKeys = createTableKeyResolver("WlDataTable");
 const entries = computed<Entry[]>((previous) => {
-  const expansionKeys = new Map(previous?.map(({ key, expansionKey }) => [key, expansionKey]));
+  const keyOf = resolveKeys<Row>(props.rowKey, Boolean(props.selectionMode || expandable.value));
+  const expansionKeys = expandable.value ? new Map(previous?.map(({ key, expansionKey }) => [key, expansionKey])) : undefined;
   return sortedRows.value.map((row, index) => {
-    const candidateKey = tableRowKey(props.rowKey, row, index);
-    const key = isTableKey(candidateKey) ? candidateKey : index;
+    const key = keyOf(row, index);
+    if (!expansionKeys) return { row, index, key };
     return { row, index, key, expansionKey: expansionKeys.get(key) ?? Symbol() };
   });
 });
@@ -141,6 +145,7 @@ const allSelected = computed(() => availableKeys.value.size > 0 && selectedCount
 const partlySelected = computed(() => selectedCount.value > 0 && !allSelected.value);
 const expandedKeys = computed(() => new Set(expanded.value));
 const lineIndex = computed(() => {
+  if (!expandable.value || !expandedKeys.value.size) return undefined;
   const lines: Line[] = [];
   const rows: number[] = [];
   for (const entry of entries.value) {
@@ -150,6 +155,7 @@ const lineIndex = computed(() => {
   }
   return { lines, rows };
 });
+const lineCount = computed(() => lineIndex.value?.lines.length ?? entries.value.length);
 const virtual = computed(() => Boolean(props.virtual));
 const virtualSettings = computed(() => typeof props.virtual === "object" ? props.virtual : undefined);
 const rowHeight = computed(() => {
@@ -158,17 +164,22 @@ const rowHeight = computed(() => {
 });
 const viewportHeight = computed(() => tableWidth(props.height ?? (virtual.value ? 360 : undefined)));
 const { range, totalSize, scrollToIndex } = useWlVirtualizer({
-  count: () => lineIndex.value.lines.length,
+  count: lineCount,
   container: () => virtual.value ? viewport.value : null,
   itemHeight: rowHeight,
   overscan: () => virtualSettings.value?.overscan,
   initialVisibleCount: () => Math.ceil((typeof props.height === "number" ? props.height : 360) / rowHeight.value),
   viewportInset: headerHeight
 });
-const visibleLines = computed(() => virtual.value ? lineIndex.value.lines.slice(range.value.start, range.value.end) : lineIndex.value.lines);
+const visibleLines = computed<Line[]>(() => {
+  const detail = lineIndex.value;
+  const { start, end } = virtual.value ? range.value : { start: 0, end: lineCount.value };
+  if (detail) return detail.lines.slice(start, end);
+  return entries.value.slice(start, end).map((entry) => ({ entry, kind: "row", position: entry.index }));
+});
 const paddingStart = computed(() => range.value.start * rowHeight.value);
 const paddingEnd = computed(() => totalSize.value - range.value.end * rowHeight.value);
-const accessibilityRowCount = computed(() => 1 + lineIndex.value.lines.length + Number(Boolean(slots.footer))
+const accessibilityRowCount = computed(() => 1 + lineCount.value + Number(Boolean(slots.footer))
   + Number(entries.value.length === 0 && !props.loading));
 
 function sideOf(column: Column) {
@@ -270,9 +281,9 @@ function resizeWithKeyboard(column: Column, event: KeyboardEvent): void {
   setWidth(column.key, event.key === "Home" ? minimumWidth : event.key === "End" ? maximumWidth : width + offset);
 }
 function scrollToRow(index: number, options?: WlVirtualScrollOptions): void {
-  if (lineIndex.value.rows.length === 0 || !Number.isFinite(index)) return;
-  const row = Math.max(0, Math.min(Math.floor(index), lineIndex.value.rows.length - 1));
-  if (virtual.value) scrollToIndex(lineIndex.value.rows[row]!, options);
+  if (entries.value.length === 0 || !Number.isFinite(index)) return;
+  const row = Math.max(0, Math.min(Math.floor(index), entries.value.length - 1));
+  if (virtual.value) scrollToIndex(lineIndex.value?.rows[row] ?? row, options);
   else viewport.value?.querySelector(`[data-row-index="${row}"]`)?.scrollIntoView({ block: "nearest" });
 }
 
@@ -360,7 +371,9 @@ defineExpose<{ scrollToRow(index: number, options?: WlVirtualScrollOptions): voi
               :class="{ 'wl-table__cell--num': column.numeric }"
               :data-sticky="sideOf(column)"
               :style="{ textAlign: column.align, ...sticky.get(column.key) }"
-              :aria-sort="sortEntries[0]?.key === column.key ? (sortEntries[0].direction === 'asc' ? 'ascending' : 'descending') : undefined"
+              :aria-sort="sortEntries[0]?.key === column.key
+                ? (sortEntries[0].direction === 'asc' ? 'ascending' : 'descending')
+                : undefined"
             >
               <button
                 v-if="column.sortable"
@@ -404,7 +417,9 @@ defineExpose<{ scrollToRow(index: number, options?: WlVirtualScrollOptions): voi
           </tr>
         </thead>
         <tbody v-bind="section('tbody')" class="wl-table__body">
-          <tr v-if="virtual && paddingStart > 0" aria-hidden="true"><td class="wl-data-table__spacer" :colspan="columnCount" :style="{ height: `${paddingStart}px` }"></td></tr>
+          <tr v-if="virtual && paddingStart > 0" aria-hidden="true">
+            <td class="wl-data-table__spacer" :colspan="columnCount" :style="{ height: `${paddingStart}px` }"></td>
+          </tr>
           <template v-for="line in visibleLines" :key="line.kind === 'row' ? line.entry.key : line.entry.expansionKey">
             <!-- Interactive cells supply keyboard access. Row click is a pointer convenience. -->
             <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
@@ -432,7 +447,10 @@ defineExpose<{ scrollToRow(index: number, options?: WlVirtualScrollOptions): voi
                   :name="selectionMode === 'single' ? `wl-data-table-selection-${uid}` : undefined"
                   :checked="selectedKeys.has(line.entry.key)"
                   :disabled="loading"
-                  :aria-label="formatWlLocaleText(locale.selectRow, { row: line.entry.index + 1 })"
+                  :aria-label="formatWlLocaleText(
+                    locale.selectRow,
+                    { row: line.entry.index + 1 }
+                  )"
                   @change="toggleSelection(line.entry.key)"
                 />
               </td>
@@ -447,7 +465,10 @@ defineExpose<{ scrollToRow(index: number, options?: WlVirtualScrollOptions): voi
                   v-bind="section('expansionToggle')"
                   type="button"
                   class="wl-table__expand"
-                  :aria-label="formatWlLocaleText(expandedKeys.has(line.entry.key) ? locale.collapseRow : locale.expandRow, { row: line.entry.index + 1 })"
+                  :aria-label="formatWlLocaleText(
+                    expandedKeys.has(line.entry.key) ? locale.collapseRow : locale.expandRow,
+                    { row: line.entry.index + 1 }
+                  )"
                   :aria-expanded="expandedKeys.has(line.entry.key)"
                   :aria-controls="renderedExpansion(line)"
                   :disabled="loading"
@@ -498,13 +519,21 @@ defineExpose<{ scrollToRow(index: number, options?: WlVirtualScrollOptions): voi
               </td>
             </tr>
           </template>
-          <tr v-if="virtual && paddingEnd > 0" aria-hidden="true"><td class="wl-data-table__spacer" :colspan="columnCount" :style="{ height: `${paddingEnd}px` }"></td></tr>
+          <tr v-if="virtual && paddingEnd > 0" aria-hidden="true">
+            <td class="wl-data-table__spacer" :colspan="columnCount" :style="{ height: `${paddingEnd}px` }"></td>
+          </tr>
           <tr v-if="entries.length === 0 && !loading" v-bind="section('emptyMessage')" :aria-rowindex="virtual ? 2 : undefined">
-            <td v-bind="section('emptyMessageCell')" class="wl-table__empty-cell" :colspan="columnCount"><slot name="empty">{{ emptyMessage ?? locale.noData }}</slot></td>
+            <td v-bind="section('emptyMessageCell')" class="wl-table__empty-cell" :colspan="columnCount">
+              <slot name="empty">{{ emptyMessage ?? locale.noData }}</slot>
+            </td>
           </tr>
         </tbody>
         <tfoot v-if="slots.footer" v-bind="section('footer')">
-          <tr :aria-rowindex="virtual ? accessibilityRowCount : undefined"><td class="wl-table__td" :colspan="columnCount"><slot name="footer"></slot></td></tr>
+          <tr :aria-rowindex="virtual ? accessibilityRowCount : undefined">
+            <td class="wl-table__td" :colspan="columnCount">
+              <slot name="footer"></slot>
+            </td>
+          </tr>
         </tfoot>
       </table>
     </div>

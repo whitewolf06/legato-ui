@@ -18,7 +18,21 @@ const selectedTab = ref<DocumentationTab>("examples");
 const prefix = computed(() => "docs-" + props.entry.name.toLowerCase());
 const anchors = computed(() => Object.fromEntries(["props", "events", "slots", "pt"].map((key) => [key, prefix.value + "-" + key])));
 const primary = computed(() => playgroundExample(props.entry.name));
-const topics = computed(() => componentExampleTopics(props.entry.name));
+const tableExamples: Record<string, readonly [variant: string | undefined, title: string, description: string]> = {
+  preview: ["Records", "tableRecords", "tableRecordsGuide"],
+  "example-selection": ["Selection", "tableSelection", "tableSelectionGuide"],
+  "example-states": ["Server", "tableServer", "tableServerGuide"],
+  "example-behavior": [undefined, "tableWindow", "virtualDataDescription"]
+};
+const topics = computed(() => componentExampleTopics(props.entry.name).map((topic, index) => {
+  const table = props.entry.name === "WlDataTable" ? tableExamples[topic.id] : undefined;
+  const example = table?.[0] ? playgroundExample(props.entry.name, table[0]) : primary.value;
+  return {
+    ...topic, ...example,
+    title: table ? "documentation.strings." + table[1] : topic.title,
+    description: table ? t("documentation.strings." + table[2]) : index === 0 ? releaseComponentDescriptions[props.entry.name] : undefined
+  };
+}));
 const extra = computed(() => documentationExample(props.entry.name));
 const centered = computed(() => [
   "WlAvatar", "WlBadge", "WlButtonGroup", "WlChip", "WlIcon", "WlIconButton",
@@ -82,9 +96,9 @@ defineExpose({ showHeading });
         :prefix="prefix"
         :entry="entry"
         :title="t(topic.title)"
-        :description="index === 0 ? releaseComponentDescriptions[entry.name] : undefined"
-        :component="primary.component"
-        :load-source="primary.loadSource"
+        :description="topic.description"
+        :component="topic.component"
+        :load-source="topic.loadSource"
         :topic="topic"
         :primary="index === 0"
         :centered="centered"

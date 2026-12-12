@@ -14,6 +14,7 @@ import RawChip from "./WlChip.vue";
 import RawColorPicker from "./WlColorPicker.vue";
 import RawConfirmDialog from "./WlConfirmDialog.vue";
 import RawCopyButton from "./WlCopyButton.vue";
+import RawDateTimePicker from "./WlDateTimePicker.vue";
 import RawDescriptions from "./WlDescriptions.vue";
 import RawDialog from "./WlDialog.vue";
 import RawDivider from "./WlDivider.vue";
@@ -28,6 +29,7 @@ import RawIcon from "./WlIcon.vue";
 import RawIconButton from "./WlIconButton.vue";
 import RawInput from "./WlInput.vue";
 import RawInputOtp from "./WlInputOtp.vue";
+import RawKbd from "./WlKbd.vue";
 import RawLink from "./WlLink.vue";
 import RawNavigationMenu from "./WlNavigationMenu.vue";
 import RawNavItem from "./WlNavItem.vue";
@@ -38,9 +40,12 @@ import RawPasswordInput from "./WlPasswordInput.vue";
 import RawPill from "./WlPill.vue";
 import RawPopover from "./WlPopover.vue";
 import RawProgress from "./WlProgress.vue";
+import RawRelativeTime from "./WlRelativeTime.vue";
 import RawSkeleton from "./WlSkeleton.vue";
+import RawSkipLink from "./WlSkipLink.vue";
 import RawSlider from "./WlSlider.vue";
 import RawSpinner from "./WlSpinner.vue";
+import RawSplitter from "./WlSplitter.vue";
 import RawStatCard from "./WlStatCard.vue";
 import RawStepper from "./WlStepper.vue";
 import RawSteps from "./WlSteps.vue";
@@ -55,6 +60,7 @@ import RawToolbar from "./WlToolbar.vue";
 import RawTooltip from "./WlTooltip.vue";
 import RawTree from "./WlTree.vue";
 import RawTreeSelect from "./WlTreeSelect.vue";
+import RawVisuallyHidden from "./WlVisuallyHidden.vue";
 
 /** Preserve the SFC's props, slots, events, exposed methods and static metadata. */
 type ComponentConstructor = abstract new (...args: never[]) => { $props: object };
@@ -204,3 +210,15 @@ export const WlToast = RawToast as unknown as WithNativeAttributes<typeof RawToa
 export const WlToolbar = RawToolbar as unknown as WithNativeAttributes<typeof RawToolbar, WlElementAttributes>;
 export const WlTagsInput = RawTagsInput as unknown as WithNativeAttributes<typeof RawTagsInput, WlInputAttributes>;
 export const WlTooltip = RawTooltip as unknown as WithNativeAttributes<typeof RawTooltip, WlElementAttributes>;
+
+export const WlKbd = RawKbd as unknown as WithNativeAttributes<typeof RawKbd, WlElementAttributes>;
+
+export const WlSkipLink = RawSkipLink as unknown as WithNativeAttributes<typeof RawSkipLink, WlElementAttributes>;
+
+export const WlVisuallyHidden = RawVisuallyHidden as unknown as WithNativeAttributes<typeof RawVisuallyHidden, WlElementAttributes>;
+
+export const WlRelativeTime = RawRelativeTime as unknown as WithNativeAttributes<typeof RawRelativeTime, WlElementAttributes>;
+
+export const WlSplitter = RawSplitter as unknown as WithNativeAttributes<typeof RawSplitter, WlElementAttributes>;
+
+export const WlDateTimePicker = RawDateTimePicker as unknown as WithNativeAttributes<typeof RawDateTimePicker, WlElementAttributes>;

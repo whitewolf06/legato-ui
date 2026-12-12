@@ -99,9 +99,31 @@ export interface WlPtMap<TOpen extends boolean = true> {
   timeline?: Sections<{ root: WlPtSection; item: WlPtSection; marker: WlPtSection; content: WlPtSection; date: WlPtSection }, TOpen>;
   inputOtp?: Sections<{ root: WlPtSection; input: WlPtSection; cell: WlPtSection }, TOpen>;
   stepper?: Sections<{ root: WlPtSection; steps: WlPtSection; panel: WlPtSection; actions: WlPtSection }, TOpen>;
-  navigationMenu?: Sections<{ root: WlPtSection; list: WlPtSection; item: WlPtSection; link: WlPtSection; disclosure: WlPtSection; group: WlPtSection }, TOpen>;
-  tree?: Sections<{ root: WlPtSection; item: WlPtSection; indent: WlPtSection; expander: WlPtSection; label: WlPtSection; empty: WlPtSection }, TOpen>;
-  treeSelect?: Sections<{ root: WlPtSection; trigger: WlPtSection; label: WlPtSection; indicator: WlPtSection; clear: WlPtSection; panel: WlPtSection; tree: WlPtSection }, TOpen>;
+  navigationMenu?: Sections<{
+    root: WlPtSection;
+    list: WlPtSection;
+    item: WlPtSection;
+    link: WlPtSection;
+    disclosure: WlPtSection;
+    group: WlPtSection;
+  }, TOpen>;
+  tree?: Sections<{
+    root: WlPtSection;
+    item: WlPtSection;
+    indent: WlPtSection;
+    expander: WlPtSection;
+    label: WlPtSection;
+    empty: WlPtSection;
+  }, TOpen>;
+  treeSelect?: Sections<{
+    root: WlPtSection;
+    trigger: WlPtSection;
+    label: WlPtSection;
+    indicator: WlPtSection;
+    clear: WlPtSection;
+    panel: WlPtSection;
+    tree: WlPtSection;
+  }, TOpen>;
   commandpalette?: Sections<{
     root: WlPtSection;
     panel: WlPtSection;
@@ -455,6 +477,47 @@ export interface WlPtMap<TOpen extends boolean = true> {
     closeButton: WlPtSection;
     closeIcon: WlPtSection;
   }, TOpen>;
+  list?: Sections<{
+    root: WlPtSection;
+    item: WlPtSection;
+    emptyMessage: WlPtSection;
+  }, TOpen>;
+  kbd?: Sections<{
+    root: WlPtSection;
+    key: WlPtSection;
+    separator: WlPtSection;
+  }, TOpen>;
+  skipLink?: Sections<{
+    root: WlPtSection;
+  }, TOpen>;
+  visuallyHidden?: Sections<{
+    root: WlPtSection;
+  }, TOpen>;
+  relativeTime?: Sections<{
+    root: WlPtSection;
+  }, TOpen>;
+  splitter?: Sections<{
+    root: WlPtSection;
+    first: WlPtSection;
+    separator: WlPtSection;
+    second: WlPtSection;
+  }, TOpen>;
+  dateTimePicker?: Sections<{
+    root: WlPtSection;
+    date: WlPtSection;
+    time: WlPtSection;
+  }, TOpen>;
+  treeTable?: Sections<{
+    root: WlPtSection;
+    table: WlPtSection;
+    header: WlPtSection;
+    row: WlPtSection;
+    cell: WlPtSection;
+    toggle: WlPtSection;
+    selection: WlPtSection;
+    emptyMessage: WlPtSection;
+    loading: WlPtSection;
+  }, TOpen>;
   virtualList?: Sections<{
     root: WlPtSection;
     content: WlPtSection;
@@ -533,7 +596,18 @@ export interface WlPtMap<TOpen extends boolean = true> {
   textarea: Sections<{ root: WlPtSection; counter: WlPtSection }, TOpen>;
   skeleton: Sections<{ root: WlPtSection; line: WlPtSection }, TOpen>;
   pagination: Root<TOpen>;
-  timepicker: Sections<{ root: WlPtSection; input: WlPtSection }, TOpen>;
+  timepicker: Sections<{
+    root: WlPtSection;
+    input: WlPtSection;
+    dropdown: WlPtSection;
+    panel: WlPtSection;
+    preview: WlPtSection;
+    period: WlPtSection;
+    column: WlPtSection;
+    option: WlPtSection;
+    clearButton: WlPtSection;
+    applyButton: WlPtSection;
+  }, TOpen>;
   filepicker: Sections<{ root: WlPtSection; input: WlPtSection; trigger: WlPtSection }, TOpen>;
 }
 

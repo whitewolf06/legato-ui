@@ -29,7 +29,9 @@ const manual = ref(false);
 let copyRevision = 0;
 let disposed = false;
 const runnable = computed(() => /<template[\s>]/.test(props.source) && /from ["']legato-ui["']/.test(props.source));
-const requiredVersion = computed(() => runnable.value ? stackBlitzRequiredVersion(props.source, gaviaProjectInfo.publishedVersion) : undefined);
+const requiredVersion = computed(() => runnable.value
+  ? stackBlitzRequiredVersion(props.source, gaviaProjectInfo.publishedVersion)
+  : undefined);
 const sandboxFields = computed(() => runnable.value && !requiredVersion.value
   ? stackBlitzFields(props.source, gaviaProjectInfo.publishedVersion, gaviaProjectInfo.publishedName)
   : {});
@@ -86,7 +88,7 @@ defineExpose({ copy });
         <template #icon><WlIcon name="arrow-up-right" :size="14" /></template>
       </WlButton>
     </form>
-    <p v-else-if="requiredVersion" class="wl-text-small wl-text-muted">
+    <p v-else-if="requiredVersion" class="ds-source-version wl-text-small wl-text-muted">
       {{ t('shell.design_system.CodePanel.stackBlitzRequiresVersion', { arg0: requiredVersion, arg1: gaviaProjectInfo.publishedVersion }) }}
     </p>
     <div class="ds-source-frame">
@@ -216,6 +218,11 @@ defineExpose({ copy });
   border-top: 1px solid var(--wl-border);
   border-radius: 0 0 var(--wl-corner-surface) var(--wl-corner-surface);
   background: color-mix(in srgb, var(--wl-bg-soft) 48%, var(--wl-bg));
+}
+.ds-source--embedded .ds-source-version {
+  margin: 0;
+  padding: var(--wl-space-sm) var(--wl-space-md) 0;
+  overflow-wrap: anywhere;
 }
 .ds-source--embedded .ds-source-frame { border: 0; border-radius: inherit; background: transparent; }
 .ds-source--embedded .ds-source-summary {

@@ -147,7 +147,7 @@ export function createDocumentationControls(entry: WlComponentManifest, source?:
     if (entry.name === "WlPageHeader" && prop.name === "headingLevel") return [{ ...prop, default: 2, values: [1, 2], editor: "select" }];
     if (entry.name === "WlDatePicker" && prop.name === "selectionMode") return [{ ...prop, values: ["single", "range"], editor: "select" }];
     if (entry.name === "WlInput" && prop.name === "type") return [{ ...prop, values: ["text", "email", "search", "tel", "url", "number"], editor: "select" }];
-    if (entry.name === "WlDataTable" && prop.name === "virtual") return [{ ...prop, editor: "checkbox" }];
+    if ((entry.name === "WlDataTable" || entry.name === "WlTreeTable") && prop.name === "virtual") return [{ ...prop, editor: "checkbox" }];
     if (entry.name === "WlVirtualList" && prop.name === "height") return [numericControl(entry, prop)];
     if (prop.type === "boolean") return [{ ...prop, editor: "checkbox" }];
     if (prop.type === "icon") return [{ ...prop, editor: "icon" }];

@@ -67,3 +67,36 @@ Fractional limits below 1024 bytes retain their released raw decimal text, such
 as `0.5 Б`, even when the locale requests a comma. This narrow compatibility
 adapter does not change the pure formatter's rounding. Locale keys are not
 removed by this consolidation.
+
+## Collection windows and selection
+
+```ts
+import { createWlSelectionIndex, getWlVirtualRange, toggleWlSelection } from "legato-ui/utils"
+
+const ids = Array.from({ length: 100_000 }, (_, i) => i)
+const window = getWlVirtualRange({
+  count: ids.length, itemHeight: 40, viewportHeight: 600, offset: 3200, overscan: 5
+})
+const visible = ids.slice(window.start, window.end)
+const selected = [1, 80]
+const index = createWlSelectionIndex(selected)
+const marked = visible.filter(index.has)
+const next = toggleWlSelection(selected, visible)
+```
+
+The half-open range includes overscan and clamps scroll offsets. The index is a snapshot. Rebuild it when the input changes. A key resolver such as `row => row.id` lets independent object instances represent the same record. Without a resolver, object identity matters. Numeric comparisons distinguish signed zero and match NaN. Toggle removes the group when every member is already selected, otherwise it appends missing members once, preserving previous selections. Supply only selectable rows for a filtered view. The functions accept readonly inputs and have no DOM or Vue dependency.
+
+For a reactive container, use the existing adapter. It measures the viewport after mounting, disconnects its observer on unmount and supplies the same initial range on the server and client.
+
+```ts
+import { ref } from "vue"
+import { useWlVirtualizer } from "legato-ui/composables"
+
+const viewport = ref<HTMLElement | null>(null)
+const rows = ref(Array.from({ length: 10_000 }, (_, id) => ({ id })))
+const { range, virtualItems, totalSize, scrollToIndex } = useWlVirtualizer({
+  container: viewport, count: () => rows.value.length, itemHeight: 40, overscan: 4
+})
+```
+
+Bind the viewport ref to the scrolling element. Give an inner spacer the total height and position each visible record at its start offset. A fixed-height item must reserve the same height as the configured size. See [measurements and limitations](collection-performance.md).

@@ -1,0 +1,24 @@
+@layer wl.components {
+  .wl-tree-table { overflow: auto; overflow-anchor: none; }
+  .wl-tree-table__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  .wl-tree-table__header {
+    position: sticky;
+    top: 0;
+    background: var(--wl-bg-soft);
+    height: 40px;
+    box-sizing: border-box;
+    padding-inline: var(--wl-space-sm);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .wl-tree-table__row[aria-selected="true"] { background: var(--wl-accent-soft); }
+  .wl-tree-table__row:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: -2px; }
+  .wl-tree-table__cell { padding: 0 var(--wl-space-sm); box-shadow: inset 0 -1px var(--wl-border); }
+  .wl-tree-table__pad { padding: 0; border: 0; }
+  .wl-tree-table__content { line-height: 1.5; align-content: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-height: 28px; }
+  .wl-tree-table__toggle, .wl-tree-table__indent { display: inline-grid; width: 1.75rem; height: 1.75rem; vertical-align: middle; place-items: center; }
+  .wl-tree-table__toggle { border: 0; padding: 0; color: inherit; cursor: pointer; background: transparent; border-radius: var(--wl-radius-sm); }
+  .wl-tree-table__toggle:hover { background: var(--wl-bg-hover); }
+  .wl-tree-table__empty-message, .wl-tree-table__loading { padding: var(--wl-space-md); color: var(--wl-text-muted); }
+}

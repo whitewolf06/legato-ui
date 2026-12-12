@@ -35,6 +35,7 @@ const range = ref<WlDateRange | null>(["2026-10-15", "2026-10-20"]);
       v-else
       v-model="range"
       selection-mode="range"
+      :panel-options="{ minWidth: 300, maxWidth: 400, align: 'start' }"
       show-icon
       :start-label="t('examples.from_0696')"
       :end-label="t('examples.to_0697')"

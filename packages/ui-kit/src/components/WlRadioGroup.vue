@@ -1,13 +1,14 @@
 <script setup lang="ts" generic="TOption = unknown, TResolver extends WlOptionValueResolver<NoInfer<TOption>> | undefined = undefined">
-/** WlRadioGroup public component contract.
- * @slot legend - Custom legend content.
- * @slot option - Custom option content.
- */
 import { computed, ref, type Ref, watch } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlOptionDisabled, WlOptionKeyResolver, WlOptionLabel, WlOptionValue, WlOptionValueResolver } from "../selection-types";
 import type { WlDensity, WlSizeSm } from "../types";
+/** WlRadioGroup public component contract.
+ * @slot legend - Custom legend content.
+ * @slot option - Custom option content.
+ */
+import { sameOption } from "../composables/optionSelection";
 import { useWlPt } from "../config";
 import { optionDisabled as resolveDisabled, optionKey as resolveKey, optionLabel as resolveLabel, optionValue as resolveValue } from "../utils/options";
 import { useWlRovingFocus } from "../utils/rovingFocus";
@@ -97,7 +98,7 @@ function isDisabled(option: TOption): boolean {
   return props.disabled || props.loading || resolveDisabled(option, props.optionDisabled);
 }
 function checked(option: TOption): boolean {
-  return Object.is(model.value, valueOf(option));
+  return sameOption(model.value, valueOf(option));
 }
 const roving = useWlRovingFocus({
   count: () => props.options.length,

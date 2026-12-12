@@ -1,0 +1,18 @@
+@layer wl.components {
+  .wl-splitter { display: grid; min-inline-size: 0; min-block-size: 0; block-size: 100%; }
+  .wl-splitter__first, .wl-splitter__second { min-inline-size: 0; min-block-size: 0; overflow: auto; }
+  .wl-splitter__separator {
+    display: grid;
+    place-items: center;
+    cursor: col-resize;
+    inline-size: 1.5rem;
+    touch-action: none;
+    user-select: none;
+    color: var(--wl-text-muted);
+    background: var(--wl-bg-soft);
+  }
+  .wl-splitter__separator[aria-orientation="horizontal"] { block-size: 1.5rem; inline-size: auto; cursor: row-resize; }
+  .wl-splitter__separator[aria-disabled="true"] { cursor: default; touch-action: auto; }
+  .wl-splitter__separator:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: -2px; }
+  .wl-splitter__grip { width: 0.25rem; height: 0.25rem; background: currentColor; border-radius: 50%; }
+}

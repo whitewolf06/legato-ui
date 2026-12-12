@@ -1,8 +1,8 @@
-import type { DocumentationGuideSection } from "../navigation";
+import type { DocumentationGuideSection, PlaygroundRoute } from "../navigation";
 import guideMetadata from "./guide-metadata.json";
 
 export const documentationGuideSections: readonly DocumentationGuideSection[] = ["installation", "why", "theming", "recipes", "accessibility", "how-it-is-built"];
-interface GuideSection { id?: string; title: string; text: string; code?: string }
+interface GuideSection { id?: string; title: string; text: string; code?: string; demo?: PlaygroundRoute; source?: string }
 export interface DocumentationGuide { title: string; description: string; sections: GuideSection[] }
 
 export function documentationGuideHeadingId(section: DocumentationGuideSection, entry: GuideSection, index: number): string {
@@ -120,10 +120,47 @@ const sources: Record<"en" | "ru", Record<DocumentationGuideSection, Documentati
       { title: "Manual acceptance", text: "Record browser, operating system, NVDA/VoiceOver versions, date and results in the maintainer protocol. Unit, browser and ARIA snapshot checks do not substitute for this manual acceptance." }
     ] },
     "how-it-is-built": { ...guideMetadata.en["how-it-is-built"], sections: [
-      { title: "Tokens become public assets", text: "tokens/source.json is the source for CSS, theme overrides, JSON catalogues and TypeScript tokens. The sync command generates them together and validates references and contrast." },
-      { title: "Components consume small behaviors", text: "Vue SFCs own props, DOM, slots and events. Shared composables own listbox navigation, overlay positioning, focus and cleanup. Toast and confirmation services are isolated by Vue application." },
-      { title: "Examples and API stay connected", text: "The component generator prepares source, contracts, examples, metadata and test scaffolds. API tables read generated TypeScript annotations from the same SFC declarations. Copyable examples use public package imports." },
-      { title: "Release evidence stays explicit", text: "Targeted checks support development. A release additionally verifies installed archives, Vue 3.4/3.5 consumers, SSR and hydration, browser interactions and Windows visual baselines. Publication is a separate authorized operation." }
+      {
+        title: "From a color choice to a CSS theme",
+        text: "Pick an accent in the theme builder, check it against the surface and export CSS. The token source connects the palette, semantic roles and component properties. The same source generates the TypeScript catalogue and theme overrides.",
+        demo: { view: "theme-builder" },
+        source: "packages/ui-kit/tokens/source.json"
+      },
+      {
+        title: "Why a virtual list can still be slow",
+        text: "The list mounted fewer than 30 options but still compared every value with the selection. Indexing the selected keys reduced the median for 10,000 options from 4,222 to 18 ms on Vue 3.5.40. This three-run jsdom experiment measures selection through two Vue ticks, excluding browser paint. The range helper also works outside Vue.",
+        demo: { view: "docs", component: "WlMultiSelect" },
+        source: "docs/guide/collection-performance.md",
+        code: `import { getWlVirtualRange, createWlSelectionIndex, toggleWlSelection } from "legato-ui/utils"
+
+const ids = Array.from({ length: 10_000 }, (_, id) => id)
+const range = getWlVirtualRange({
+  count: ids.length, itemHeight: 40, viewportHeight: 400, offset: 800, overscan: 2
+})
+const visible = ids.slice(range.start, range.end)
+const current = [1, 20]
+const marked = visible.filter(createWlSelectionIndex(current).has)
+const next = toggleWlSelection(current, visible)`
+      },
+      {
+        title: "How a column determines the slot type",
+        text: "In the project files example, size is a number. TypeScript follows the key into the cell-size slot, so formatting the value requires no cast. Select a file, then collapse the folder. Expansion and selection are separate models keyed by stable IDs.",
+        demo: { view: "docs", component: "WlTreeTable" },
+        source: "apps/playground/src/design-system/examples/WlTreeTable.vue",
+        code: "<template #cell-size=\"{ value }\">{{ value.toLocaleString() }}</template>"
+      },
+      {
+        title: "What a release report proves",
+        text: "Compare the tested revision and version before using its coverage numbers. Alongside component tests, the release workflow checks a packed consumer, Vue 3.4 and 3.5, hydration and browser interactions. Assistive technology sessions require separate observations.",
+        demo: { view: "docs", section: "quality" },
+        source: "docs/maintainers/quality.md"
+      },
+      {
+        title: "From a table to a sales dashboard",
+        text: "Start with a few orders, then sort by amount and keep the same ID selected. The server example aborts stale requests and leaves the last page visible on failure. The sales dashboard combines those controls with filters and summary cards. Data ownership stays with the application.",
+        demo: { view: "docs", component: "WlDataTable" },
+        source: "apps/playground/src/design-system/table-examples/Server.vue"
+      }
     ] }
   },
   ru: {
@@ -185,10 +222,47 @@ const sources: Record<"en" | "ru", Record<DocumentationGuideSection, Documentati
       { title: "Ручная приёмка", text: "Запишите браузер, ОС, версии NVDA или VoiceOver, дату и результаты в протокол мейнтейнера. Unit-тесты, браузерные проверки и ARIA-снимки дополняют эту приёмку." }
     ] },
     "how-it-is-built": { ...guideMetadata.ru["how-it-is-built"], sections: [
-      { title: "Токены становятся публичными файлами", text: "tokens/source.json задаёт CSS, темы, JSON-каталоги и TypeScript-токены. Команда синхронизации обновляет их вместе и проверяет ссылки и контраст." },
-      { title: "Компоненты используют общие механики", text: "Vue SFC отвечает за props, разметку, слоты и события. Небольшие composables — за навигацию в списках, позиционирование, фокус и очистку. Сервисы уведомлений и подтверждений изолированы по Vue-приложениям." },
-      { title: "Примеры связаны с API", text: "Генератор готовит исходник, контракты, примеры, метаданные и заготовки тестов. Таблицы API читают TypeScript-аннотации из деклараций SFC. Код для копирования использует публичные импорты пакета." },
-      { title: "Готовность к выпуску подтверждается отдельно", text: "Точечные проверки сопровождают разработку. Перед выпуском дополнительно проверяются установленный архив, Vue 3.4/3.5, SSR и гидрация, поведение в браузерах и визуальные эталоны Windows. Публикация выполняется по отдельной команде." }
+      {
+        title: "От цвета в конструкторе до CSS-темы",
+        text: "Выберите акцентный цвет в конструкторе, проверьте контраст с фоном и выгрузите CSS. В исходнике токенов видно, как цвет палитры связан с его назначением и свойствами компонентов. Из этого же файла получаются типы и темы.",
+        demo: { view: "theme-builder" },
+        source: "packages/ui-kit/tokens/source.json"
+      },
+      {
+        title: "Почему виртуальный список тормозил при выборе всех строк",
+        text: "В DOM было меньше 30 вариантов, а проверка выбора обходила массив для каждой строки. После индексации ключей медиана выбора 10 000 значений на Vue 3.5.40 снизилась с 4 222 до 18 мс. В каждом из трёх запусков в jsdom измеряли время от клика до двух циклов обновления Vue. Отрисовка в браузере в замер не входит. Диапазон видимых элементов можно рассчитать и без Vue.",
+        demo: { view: "docs", component: "WlMultiSelect" },
+        source: "docs/guide/collection-performance.md",
+        code: `import { getWlVirtualRange, createWlSelectionIndex, toggleWlSelection } from "legato-ui/utils"
+
+const ids = Array.from({ length: 10_000 }, (_, id) => id)
+const range = getWlVirtualRange({
+  count: ids.length, itemHeight: 40, viewportHeight: 400, offset: 800, overscan: 2
+})
+const visible = ids.slice(range.start, range.end)
+const current = [1, 20]
+const marked = visible.filter(createWlSelectionIndex(current).has)
+const next = toggleWlSelection(current, visible)`
+      },
+      {
+        title: "Как колонка определяет тип значения в слоте",
+        text: "В таблице файлов поле size имеет тип number. По ключу колонки TypeScript выводит тип value в слоте cell-size. Число можно отформатировать без приведения типа. Выберите файл и сверните папку. Выбор сохранится, потому что у раскрытия и выбора отдельные модели со стабильными ключами.",
+        demo: { view: "docs", component: "WlTreeTable" },
+        source: "apps/playground/src/design-system/examples/WlTreeTable.vue",
+        code: "<template #cell-size=\"{ value }\">{{ value.toLocaleString() }}</template>"
+      },
+      {
+        title: "Что подтверждает отчёт о выпуске",
+        text: "Сначала сверьте версию и ревизию отчёта. В процессе выпуска проверяются установка архива в приложение, Vue 3.4 и 3.5, гидратация и взаимодействие в браузере. Для проверки со скринридерами нужны отдельные результаты ручного прогона.",
+        demo: { view: "docs", section: "quality" },
+        source: "docs/maintainers/quality.md"
+      },
+      {
+        title: "От таблицы заказов до кабинета продаж",
+        text: "Откройте таблицу заказов, измените сортировку и проследите за выбранной строкой. В примере с загрузкой можно отменить запрос или повторить его после ошибки. Предыдущие данные останутся на экране. В кабинете продаж рядом с таблицей появляются фильтры и сводные показатели.",
+        demo: { view: "docs", component: "WlDataTable" },
+        source: "apps/playground/src/design-system/table-examples/Server.vue"
+      }
     ] }
   }
 };

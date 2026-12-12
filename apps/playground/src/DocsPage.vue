@@ -32,7 +32,7 @@ const ComponentDocumentation = asyncContent(componentGuideLoaders.standard);
 const FoundationPage = asyncContent(() => import("./documentation/foundations/FoundationPage.vue"));
 const DocumentationQualityPage = asyncContent(() => import("./documentation/quality/DocumentationQualityPage.vue"));
 const GuidePage = asyncContent(() => import("./documentation/GuidePage.vue"));
-import { documentationGuide, documentationGuideHeadingId, documentationGuideSections } from "./documentation/guides";
+import guideMetadata from "./documentation/guide-metadata.json";
 import InstallationCommand from "./documentation/InstallationCommand.vue";
 import PageOutline from "./documentation/PageOutline.vue";
 import { documentationQualityPage } from "./documentation/quality/quality";
@@ -49,9 +49,12 @@ const foundationSection = computed(() => isDocumentationFoundationSection(props.
 const assetSection = computed(() => isDocumentationAssetSection(props.section) ? props.section : undefined);
 const qualitySection = computed(() => isDocumentationQualitySection(props.section) ? props.section : undefined);
 const guideSection = computed(() => isDocumentationGuideSection(props.section) ? props.section : undefined);
-const guide = computed(() => guideSection.value ? documentationGuide(guideSection.value, playgroundLocale.value) : undefined);
-const guideLinks = computed(() => documentationGuideSections.filter((key) => key !== "installation")
-  .map((key) => ({ key, ...documentationGuide(key, playgroundLocale.value) })));
+// Full guide content is only needed when the async GuidePage is displayed.
+const guides = computed(() => guideMetadata[playgroundLocale.value]);
+const guide = computed(() => guideSection.value ? guides.value[guideSection.value] : undefined);
+const guideLinks = computed(() => Object.keys(guides.value)
+  .filter(isDocumentationGuideSection).filter((key) => key !== "installation")
+  .map((key) => ({ key, title: guides.value[key].title })));
 const pageElement = ref<HTMLElement | null>(null);
 const contentElement = ref<HTMLElement | null>(null);
 const catalogGroups = computed(() => documentationCategories.map((category) => ({
@@ -67,10 +70,7 @@ const entry = computed(() => wlManifest.find((item) => item.name === selectedCom
 const inCatalog = computed(() => props.section === "components" || !!entry.value);
 const sidebarLabel = computed(() => t(inCatalog.value ? "documentation.strings.s0840" : "documentation.strings.s0833"));
 const headingIds = computed(() => guideSection.value
-  ? [
-      ...(guideSection.value === "recipes" ? ["recipe-applications", "recipe-simple"] : []),
-      ...(guide.value?.sections.map((item, index) => documentationGuideHeadingId(guideSection.value!, item, index)) ?? [])
-    ]
+  ? undefined
   : qualitySection.value
     ? documentationQualityPage.headings.map((heading) => heading.id)
     : foundationSection.value
@@ -86,6 +86,10 @@ const headingIds = computed(() => guideSection.value
 const { activeId, headings: currentHeadings } = useDocumentationScrollspy({
   root: contentElement,
   key: () => [props.component, props.section],
+  // A guide can embed entire examples with their own headings. Only include its direct sections.
+  get headingSelector() {
+    return guideSection.value ? "[data-guide] > section > h2[id]" : "h2[id]";
+  },
   headingIds: () => headingIds.value
 });
 usePageAnchor(pageElement);
@@ -117,6 +121,11 @@ const groups = computed(() => {
     ...group,
     entries: group.entries.filter((item) => item.name.toLowerCase().includes(needle) || item.description?.toLowerCase().includes(needle))
   })).filter((group) => group.entries.length);
+});
+const catalogCount = computed(() => {
+  if (!componentQuery.value.trim()) return String(wlManifest.length);
+  const matches = groups.value.reduce((sum, group) => sum + group.entries.length, 0);
+  return matches + " / " + wlManifest.length;
 });
 async function clearComponentSearch(): Promise<void> {
   componentQuery.value = "";
@@ -235,7 +244,10 @@ onBeforeUnmount(() => {
           :open="!isMobile || mobileMenuOpen"
           @toggle="toggleMenu"
         >
-          <summary class="docs-menu-summary">{{ sidebarLabel }}</summary>
+          <summary class="docs-menu-summary">
+            {{ sidebarLabel }}
+            <span v-if="inCatalog && !mobileMenuOpen" class="docs-catalog-count" aria-hidden="true">{{ catalogCount }}</span>
+          </summary>
           <div v-if="!inCatalog" class="docs-menu-content wl-stack" data-space="lg">
             <nav class="docs-guide-nav" :aria-label="playgroundLocale === 'ru' ? 'Руководства' : 'Guides'">
               <a
@@ -301,13 +313,20 @@ onBeforeUnmount(() => {
             <a class="docs-sidebar-heading docs-catalog-entry" :href="guideHref('components')" @click="navigateGuide($event, 'components')">
               <span class="docs-sidebar-mark"><WlIcon name="box" :size="16" /></span>
               {{ t('documentation.strings.s0839') }}
+              <span class="docs-catalog-count" aria-hidden="true">{{ wlManifest.length }}</span>
               <WlIcon name="arrow-right" :size="14" />
             </a>
           </div>
           <section v-else class="docs-menu-content docs-nav-section wl-stack" data-space="md">
-            <h2 class="docs-sidebar-heading">
+            <h2 class="docs-sidebar-heading" :aria-label="t('documentation.strings.s0839')" aria-describedby="docs-catalog-count">
               <span class="docs-sidebar-mark"><WlIcon class="docs-sidebar-icon" name="box" :size="16" /></span>
               {{ t('documentation.strings.s0839') }}
+              <span
+                id="docs-catalog-count"
+                class="docs-catalog-count"
+                aria-live="polite"
+                aria-atomic="true"
+              >{{ catalogCount }}</span>
             </h2>
             <WlInput
               id="docs-component-search"
@@ -337,25 +356,27 @@ onBeforeUnmount(() => {
             </p>
             <nav id="docs-component-catalog" class="docs-catalog" :aria-label="t('documentation.strings.s0840')">
               <section v-for="group in groups" :key="group.key" class="docs-catalog-group">
-                <h3 class="docs-category-label">{{ group.label }}</h3>
+                <h3 class="docs-category-label" :aria-label="group.label" :aria-describedby="'docs-count-' + group.key">
+                  {{ group.label }}
+                  <span :id="'docs-count-' + group.key" class="docs-category-count">{{ group.entries.length }}</span>
+                </h3>
                 <ul class="docs-catalog-list">
                   <li v-for="item in group.entries" :key="item.name">
                     <a
                       :href="componentHref(item.name)"
                       class="docs-component-link"
                       :aria-label="item.name"
-                      :aria-describedby="isComponentNewInRelease(item.introducedIn, gaviaProjectInfo.version)
-                        ? 'docs-catalog-version-' + item.name : undefined"
+                      :aria-description="t('documentation.strings.s0841') + item.introducedIn"
                       :aria-current="selectedComponent === item.name ? 'page' : undefined"
                       @click="followComponent($event, item.name)"
                     >
                       <span class="docs-component-name">{{ item.name }}</span>
                       <span
-                        v-if="isComponentNewInRelease(item.introducedIn, gaviaProjectInfo.version)"
-                        :id="'docs-catalog-version-' + item.name"
                         class="docs-component-version"
+                        :class="{ 'is-new': isComponentNewInRelease(item.introducedIn, gaviaProjectInfo.version) }"
                         :title="t('documentation.strings.s0841') + item.introducedIn"
-                      >{{ playgroundLocale === 'ru' ? 'Новое' : 'New' }}</span>
+                        aria-hidden="true"
+                      >v{{ item.introducedIn }}</span>
                     </a>
                   </li>
                 </ul>
@@ -642,7 +663,26 @@ onBeforeUnmount(() => {
 .docs-catalog { min-width: 0; padding: var(--wl-space-xs); margin-inline: calc(-1 * var(--wl-space-xs)); }
 .docs-catalog-group { margin-bottom: var(--wl-space-md); }
 .docs-catalog-group + .docs-catalog-group { padding-block-start: var(--wl-space-md); border-block-start: 1px solid var(--wl-border); }
+.docs-catalog-count, .docs-category-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--wl-type-small-size);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.docs-catalog-count {
+  display: inline-block;
+  padding: 0 var(--wl-space-sm);
+  border-radius: var(--wl-corner-control);
+  background: var(--wl-accent-soft);
+  color: var(--wl-text-accent);
+}
+.docs-category-count { color: var(--wl-text-muted); }
 .docs-category-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wl-space-sm);
   margin: 0 0 var(--wl-space-sm);
   padding-inline: var(--wl-space-sm);
   color: var(--wl-text);
@@ -675,12 +715,17 @@ onBeforeUnmount(() => {
 .docs-component-name { min-width: 0; overflow-wrap: anywhere; }
 .docs-component-version {
   flex: none;
-  color: inherit;
+  padding-inline: var(--wl-space-xs);
+  border: 1px solid var(--wl-border);
+  border-radius: var(--wl-radius-sm);
+  color: var(--wl-text-muted);
+  line-height: 1.4;
   font-size: 11px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.docs-component-version.is-new { color: var(--wl-text-accent); background: var(--wl-accent-soft); }
 @media (pointer: coarse) { .docs-foundation-nav .docs-component-link, .docs-catalog-list .docs-component-link { min-height: 36px; } }
 .docs-quality-link { text-decoration: none; }
 .docs-component-link:hover { background: var(--wl-bg-soft); }

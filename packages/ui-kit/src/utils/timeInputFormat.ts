@@ -1,6 +1,13 @@
 import { localizedDigits, normalizeDateInput } from "./dateInputFormat";
 import { canonicalWlLocale } from "./format";
 
+export function timeStepSettings(value: number | string) {
+  const numeric = Number(value);
+  const step = Number.isFinite(numeric) && numeric > 0 ? Math.max(1, Math.round(numeric)) : 60;
+  const any = value === "any";
+  return { step, any, precision: any || step % 60 !== 0 };
+}
+
 export function timeSeconds(value: string): number | null {
   const match = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value);
   if (!match) return null;
@@ -17,6 +24,7 @@ export function timeInInterval(value: number, start: number, end: number): boole
   return start <= end ? value >= start && value <= end : value >= start || value <= end;
 }
 export function createTimeInputFormat(locale: string, hourFormat: 12 | 24, seconds: boolean): {
+  periods: readonly string[];
   format: (value: string) => string;
   parse: (value: string) => string | null;
 } {
@@ -37,6 +45,7 @@ export function createTimeInputFormat(locale: string, hourFormat: 12 | 24, secon
   }).join("");
   const expression = new RegExp(`^${pattern}$`, "iu");
   return {
+    periods,
     format: (value) => {
       const total = timeSeconds(value);
       if (total === null) return "";

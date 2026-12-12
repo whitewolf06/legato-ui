@@ -5,6 +5,14 @@ type Topic = "preview" | "appearance" | "size" | "states" | "content" | "selecti
 
 // These are the props that make sense to try together in the canonical live examples.
 const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly string[]>>>> = {
+  WlList: { appearance: ["ordered", "divided"] },
+  WlKbd: { content: ["separator"] },
+  WlSkipLink: { content: ["label"] },
+  WlVisuallyHidden: { behavior: ["focusable"] },
+  WlRelativeTime: { behavior: ["interval"] },
+  WlSplitter: { appearance: ["orientation", "disabled"], limits: ["min", "max", "step"] },
+  WlDateTimePicker: { format: ["hourFormat"], states: ["disabled", "invalid"] },
+  WlTreeTable: { behavior: ["virtual", "loading"], selection: ["selectionMode"] },
   WlAccordion: { selection: ["single"] },
   WlAlert: { appearance: ["tone", "closable"], content: ["title", "live"] },
   WlAutocomplete: { selection: ["minLength", "dropdown", "clearable"], states: ["loading", "invalid", "disabled"] },
@@ -35,7 +43,7 @@ const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly st
   WlInput: { size: ["size", "density"], states: ["invalid", "disabled", "loading"], content: ["type", "clearable", "showCount"] },
   WlLink: { appearance: ["tone", "active"], behavior: ["external", "disabled"] },
   WlMenu: { preview: [] },
-  WlMultiSelect: { appearance: ["display", "maxSelectedLabels"], selection: ["filter", "showSelectAll"], states: ["invalid", "loading", "disabled"] },
+  WlMultiSelect: { appearance: ["display", "maxSelectedLabels"], selection: ["filter", "showSelectAll", "formValueMode"], states: ["invalid", "loading", "disabled"] },
   WlNavItem: { appearance: ["icon", "badge", "collapsed"], states: ["active", "disabled"] },
   WlNumberInput: { limits: ["min", "max", "step"], format: ["format", "precision", "currency"], states: ["invalid", "disabled"] },
   WlPageHeader: { content: ["title", "description", "eyebrow"], size: ["size", "density", "headingLevel"] },
@@ -74,8 +82,8 @@ const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly st
   WlTree: { states: ["disabled"], content: ["label"], data: [] },
   WlTreeSelect: { selection: ["clearable", "placeholder"], states: ["invalid", "disabled"], behavior: ["motion"] },
   WlDataTable: {
-    behavior: ["virtual", "stickyHeader", "resizableColumns"], appearance: ["density", "striped"],
-    selection: ["selectionMode", "multiSort"], states: ["loading"]
+    appearance: ["density", "striped"], selection: ["selectionMode", "multiSort"],
+    states: ["loading"], behavior: ["virtual", "stickyHeader", "resizableColumns"]
   },
   WlVirtualList: { size: ["itemHeight", "height"], behavior: ["overscan"], data: ["emptyMessage"] }
 };

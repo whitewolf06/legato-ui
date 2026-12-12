@@ -1,3 +1,5 @@
+export { createWlSelectionIndex, toggleWlSelection } from "./selection";
+export type { WlSelectionIndex } from "./selection";
 export { mergeWlAttrs } from "./attrs";
 export { getWlColorFromString, getWlContrastRatio, meetsWlContrast, normalizeWlHex, WL_STRING_COLOR_PALETTE } from "./color";
 export type { WlColorPalette } from "./color";
@@ -8,3 +10,5 @@ export { getWlInitials } from "./initials";
 export { deepMerge } from "./merge";
 export { clamp, finiteOr, roundToStep, toPercent } from "./number";
 export { createWlLocaleFromIntl } from "../locale";
+export { getWlVirtualRange } from "./virtualRange";
+export type { WlVirtualRangeOptions } from "./virtualRange";

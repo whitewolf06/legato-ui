@@ -43,6 +43,20 @@ export function playgroundI18nPlugins(): Plugin[] {
         return virtualDirectory + file;
       }
     },
+    handleHotUpdate({ file, modules, server }) {
+      const path = file.replace(/\\/g, "/");
+      if (!path.startsWith(messagesDirectory)) return;
+      // A virtual catalogue also reads fallback strings and reverse aliases from the other locale.
+      const namespace = basename(path).split(".")[0];
+      const affected = new Set(modules);
+      for (const id of metadata.keys()) {
+        const resourceName = basename(id).split(".")[0];
+        if (resourceName !== namespace && !(namespace === "examples" && resourceName === "shell")) continue;
+        const resource = server.moduleGraph.getModuleById(id);
+        if (resource) affected.add(resource);
+      }
+      return [...affected];
+    },
     async load(id) {
       if (!id.startsWith(virtualDirectory)) return;
       const file = basename(id);

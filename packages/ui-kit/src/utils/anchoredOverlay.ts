@@ -21,6 +21,8 @@ export interface WlAnchoredOverlayOptions {
   placement?: OverlayValue<WlPopoverPlacement>;
   align?: OverlayValue<WlPopoverAlign>;
   offset?: OverlayValue<number>;
+  /** Size to the trigger, optionally clamped. Other overlays keep their intrinsic width. */
+  width?: OverlayValue<"anchor" | { min: number; max: number }>;
   /** Override geometry while retaining the real anchor for portal ownership and focus. */
   anchorRect?: () => Pick<DOMRect, "top" | "right" | "bottom" | "left" | "width" | "height"> | undefined;
   onOpen?: () => void;
@@ -93,7 +95,15 @@ export function useAnchoredOverlay(options: WlAnchoredOverlayOptions = {}): Anch
   function position(): void {
     if (!visible.value || !mounted || !anchor.value || !panel.value) return;
     const rect = options.anchorRect?.() ?? anchor.value.getBoundingClientRect();
-    const width = panel.value.offsetWidth || rect.width;
+    const sizing = valueOf(options.width, undefined);
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    const preferredWidth = !sizing || sizing === "anchor"
+      ? rect.width
+      : Math.max(sizing.min, Math.min(rect.width, sizing.max));
+    // Align against the final width on the first frame, before ResizeObserver runs.
+    const width = sizing
+      ? Math.min(preferredWidth, Math.max(0, viewportWidth - 8))
+      : panel.value.offsetWidth || rect.width;
     const height = panel.value.offsetHeight;
     const rawOffset = valueOf(options.offset, 4);
     const offset = Number.isFinite(rawOffset) ? Math.max(0, rawOffset) : 4;
@@ -110,13 +120,14 @@ export function useAnchoredOverlay(options: WlAnchoredOverlayOptions = {}): Anch
     const preferredTop = side === "bottom" ? rect.bottom + offset : side === "top" ? rect.top - height - offset : cross(rect.top, rect.height, height);
     const preferredLeft = side === "right" ? rect.right + offset : side === "left" ? rect.left - width - offset : cross(rect.left, rect.width, width);
     const top = Math.max(4, Math.min(preferredTop, window.innerHeight - height - 4));
-    const left = Math.max(4, Math.min(preferredLeft, window.innerWidth - width - 4));
+    const left = Math.max(4, Math.min(preferredLeft, viewportWidth - width - 4));
     placement.value = side;
     arrowStyle.value = side === "top" || side === "bottom"
       ? { left: `${Math.max(8, Math.min(rect.left + rect.width / 2 - left, width - 8))}px` }
       : { top: `${Math.max(8, Math.min(rect.top + rect.height / 2 - top, height - 8))}px` };
     style.value = {
-      position: "fixed", top: `${top}px`, left: `${left}px`, minWidth: `${rect.width}px`,
+      position: "fixed", top: `${top}px`, left: `${left}px`,
+      ...(sizing ? { width: `${width}px` } : { minWidth: `${rect.width}px` }),
       zIndex: String(Math.max(panelLayer, anchorLayer + 1))
     };
   }
@@ -250,7 +261,10 @@ export function useAnchoredOverlay(options: WlAnchoredOverlayOptions = {}): Anch
     else deactivate();
   }, { flush: "sync" });
   watch([visible, anchor, panel, refreshRequest], finishActivation, { flush: "post" });
-  watch(() => [valueOf(options.placement, "auto"), valueOf(options.align, "start"), valueOf(options.offset, 4)], () => {
+  watch(() => [
+    valueOf(options.placement, "auto"), valueOf(options.align, "start"),
+    valueOf(options.offset, 4), valueOf(options.width, undefined)
+  ], () => {
     if (visible.value) schedulePosition();
   });
   onMounted(() => {

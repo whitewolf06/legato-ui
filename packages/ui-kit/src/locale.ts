@@ -2,13 +2,13 @@ import type { WlControlLocale, WlLocaleInput, WlResolvedLocale } from "./locale-
 import { getWlFirstDayOfWeek, getWlMonthNames, getWlWeekdayNames } from "./utils/date";
 export type { WlLocale, WlLocaleInput, WlResolvedLocale } from "./locale-types";
 
-const addedControlTextKeys = [
-  "copy", "copied", "copyFailed", "avatarGroup", "avatarGroupMore", "previousStep", "nextStep",
-  "expandRow", "collapseRow", "expandRowColumn", "resizeColumn"
-] as const;
+type AddedControlTextKey
+  = | "copy" | "copied" | "copyFailed" | "avatarGroup" | "avatarGroupMore" | "previousStep" | "nextStep"
+    | "expandRow" | "collapseRow" | "expandRowColumn" | "resizeColumn" | "resizePanels" | "chooseTime" | "rowSelection"
+    | "timeHours" | "timeMinutes" | "timeSeconds" | "timeDone";
 
 /** Public locale objects keep their previous required fields. */
-type WlNormalizedLocale = WlResolvedLocale & Required<Omit<WlControlLocale, (typeof addedControlTextKeys)[number]>>;
+type WlNormalizedLocale = WlResolvedLocale & Required<Omit<WlControlLocale, AddedControlTextKey>>;
 type WlCompleteLocale = WlResolvedLocale & Required<WlControlLocale>;
 
 const completeLocaleRu: WlCompleteLocale = {
@@ -60,6 +60,10 @@ const completeLocaleRu: WlCompleteLocale = {
   clear: "Очистить",
   accept: "Подтвердить",
   reject: "Отмена",
+  resizePanels: "Изменить размер панелей",
+  chooseTime: "Выбрать время",
+  timeHours: "Часы", timeMinutes: "Минуты", timeSeconds: "Секунды", timeDone: "Готово",
+  rowSelection: "Выбор строк",
   chooseDate: "Выбрать дату",
   chooseMonth: "Выбрать месяц",
   chooseYear: "Выбрать год",
@@ -225,6 +229,10 @@ const completeLocaleEn: WlCompleteLocale = {
   clear: "Clear",
   accept: "Confirm",
   reject: "Cancel",
+  resizePanels: "Resize panels",
+  chooseTime: "Choose time",
+  timeHours: "Hours", timeMinutes: "Minutes", timeSeconds: "Seconds", timeDone: "Done",
+  rowSelection: "Row selection",
   chooseDate: "Choose date",
   chooseMonth: "Choose month",
   chooseYear: "Choose year",
@@ -333,83 +341,17 @@ export const wlLocaleRu: WlNormalizedLocale = completeLocaleRu;
 /** Default English fallback for Legato UI controls; WlConfig.locale overrides it per app. */
 export const wlLocaleEn: WlNormalizedLocale = completeLocaleEn;
 
-const controlTextKeys = [
-  "localeCode",
-  "close",
-  "remove",
-  "loading",
-  "options",
-  "noOptions",
-  "filter",
-  "removeItem",
-  "breadcrumbs",
-  "showOptions",
-  "password",
-  "showPassword",
-  "hidePassword",
-  "colorPalette",
-  "colorHex",
-  "searchPlaceholder",
-  "noResults",
-  "searching",
-  "commandPalette",
-  "confirmation",
-  "datePlaceholder",
-  "dateFrom",
-  "dateTo",
-  "chooseDateForLabel",
-  "newDateRange",
-  "chooseMonthCurrent",
-  "chooseYearCurrent",
-  "monthsOfYear",
-  "yearsRange",
-  "chooseFiles",
-  "fileDropLabel",
-  "dropFiles",
-  "fileByteUnit",
-  "fileKilobyteUnit",
-  "fileMegabyteUnit",
-  "decimalSeparator",
-  "fileUnsupportedType",
-  "fileTooLarge",
-  "fileSizeLimit",
-  "fileCountLimit",
-  "fileTooMany",
-  "filters",
-  "reset",
-  "apply",
-  "closeFilters",
-  "decrease",
-  "increase",
-  "pages",
-  "firstPage",
-  "prevPage",
-  "nextPage",
-  "lastPage",
-  "pageNumber",
-  "of",
-  "mainNavigation",
-  "pinSidebar",
-  "unpinSidebar",
-  "closeNavigation",
-  "noData",
-  "eventOne",
-  "eventFew",
-  "eventMany",
-  "stepCompleted",
-  "stepCurrent",
-  ...addedControlTextKeys,
-  "opensInNewTab", "rowsPerPage", "pageRange", "selectAll", "selectAllRows", "selectRow", "sortAscending", "sortDescending", "clearSort", "presenceOnline", "presenceBusy", "presenceOffline", "fileProgress", "optional", "stepError", "passwordStrength", "rangeStart", "rangeEnd", "slider", "showBreadcrumbs", "dateRangePresets", "colorHue", "colorSaturation", "colorValue", "colorAlpha", "badgeCount", "badgeDot"
-] as const;
-
-const textKeys = [
-  ...controlTextKeys,
-  "today", "clear", "accept", "reject", "chooseDate", "chooseMonth", "chooseYear",
-  "prevMonth", "nextMonth", "prevYear", "nextYear", "prevDecade", "nextDecade", "weekHeader"
-] as const;
 const dayKeys = ["dayNames", "dayNamesShort", "dayNamesMin"] as const;
 const monthKeys = ["monthNames", "monthNamesShort"] as const;
-const knownKeys = new Set<string>(["firstDayOfWeek", "selectedItems", "resultsFound", ...textKeys, ...dayKeys, ...monthKeys]);
+const pluralKeys = ["selectedItems", "resultsFound"] as const;
+
+// The complete locale is the built-in key registry. Plurals accept objects even
+// when the English default is a string, so they need their own validation.
+const defaultKeys = /* @__PURE__ */ Object.keys(completeLocaleEn);
+const knownKeys = /* @__PURE__ */ new Set(defaultKeys);
+const textKeys = /* @__PURE__ */ defaultKeys.filter((key) =>
+  typeof completeLocaleEn[key] === "string" && !pluralKeys.some((plural) => key === plural)
+);
 
 function isNames(value: unknown, count: number): value is readonly string[] {
   return Array.isArray(value) && value.length === count
@@ -432,11 +374,11 @@ export function normalizeWlLocale(input?: WlLocaleInput, base: WlResolvedLocale 
 export function normalizeWlFullLocale(input?: WlLocaleInput, base: WlResolvedLocale = wlLocaleEn): WlCompleteLocale {
   const source: WlLocaleInput = input && typeof input === "object" && !Array.isArray(input) ? input : {};
   const normalizedBase: WlCompleteLocale = { ...completeLocaleEn, ...base };
-  for (const key of controlTextKeys) {
+  for (const key of textKeys) {
     if (typeof normalizedBase[key] !== "string")
       normalizedBase[key] = completeLocaleEn[key];
   }
-  for (const key of ["selectedItems", "resultsFound"] as const) {
+  for (const key of pluralKeys) {
     if (!isPluralMessage(normalizedBase[key])) normalizedBase[key] = wlLocaleEn[key];
   }
   try {
@@ -448,7 +390,7 @@ export function normalizeWlFullLocale(input?: WlLocaleInput, base: WlResolvedLoc
     ...normalizedBase,
     ...Object.fromEntries(Object.entries(source).filter(([key, value]) => !knownKeys.has(key) && value !== undefined))
   };
-  for (const key of ["selectedItems", "resultsFound"] as const) {
+  for (const key of pluralKeys) {
     const value = source[key];
     if (isPluralMessage(value))
       result[key] = value;

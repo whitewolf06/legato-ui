@@ -7,7 +7,29 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
-## 1.4.1 — prepared
+## 1.5.0 — prepared
+
+- Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter,
+  WlDateTimePicker and WlTreeTable with live English and Russian examples.
+- Added getWlVirtualRange, createWlSelectionIndex and toggleWlSelection to
+  `legato-ui/utils`. See the [collection guide](docs/guide/utilities.md).
+- Optimized bulk selection, flat virtual lists and table details. Selection now
+  recognizes Vue proxies of the same option. Development builds diagnose unstable
+  row keys. The [measurement notes](docs/guide/collection-performance.md) explain
+  the scenario and its limitations.
+- WlAutocomplete now anchors suggestions to the whole field. The dropdown button
+  toggles the list and Backspace removes the last chip when the search is empty.
+- WlTimePicker and WlDateTimePicker share a keyboard-accessible time panel with
+  step-aware columns, optional seconds and explicit confirmation. Manual input
+  remains available.
+- WlDatePicker and WlDateTimePicker now center the calendar and fit the day grid
+  to the panel. Use `panelOptions` to set width limits and alignment.
+- WlMultiSelect can submit repeated primitive fields with
+  `formValueMode="values"`. By default it submits the label. Empty and disabled controls submit nothing.
+- Escape in the WlSelect and WlMultiSelect search field returns focus to the control.
+- See the [upgrade guide](docs/migration-1.5.0.md) for form behavior and imports.
+
+## 1.4.1 — 2026-12-04
 
 See the [1.4.1 upgrade guide](docs/migration-1.4.1.md) for updating the font assets.
 

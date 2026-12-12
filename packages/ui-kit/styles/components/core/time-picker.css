@@ -1,0 +1,147 @@
+@layer wl.components {
+  .wl-time-picker {
+    min-width: 0;
+  }
+  .wl-time-picker__input {
+    padding-inline-end: calc(var(--wl-input-height) + var(--wl-space-xs));
+  }
+  /* The editable time segments stay native. The calendar affordance is replaced by one shared trigger. */
+  .wl-time-picker__input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+  .wl-time-picker__trigger {
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-end: 1px;
+    display: grid;
+    place-items: center;
+    width: var(--wl-input-height);
+    border: 0;
+    border-inline-start: 1px solid var(--wl-border);
+    border-radius: 0 var(--wl-input-radius) var(--wl-input-radius) 0;
+    color: var(--wl-text-2);
+    background: transparent;
+    cursor: pointer;
+  }
+  .wl-time-picker__trigger:where(:hover, [aria-expanded="true"]) {
+    background: var(--wl-bg-soft);
+    color: var(--wl-text-accent);
+  }
+  .wl-time-picker__trigger:disabled {
+    cursor: default;
+    background: transparent;
+    color: var(--wl-text-3);
+  }
+  :where(.wl-time-picker[data-size="sm"]) > .wl-time-picker__trigger {
+    width: var(--wl-input-height-sm);
+    border-radius: 0 var(--wl-radius-sm) var(--wl-radius-sm) 0;
+  }
+  :where(.wl-time-picker[data-size="lg"]) > .wl-time-picker__trigger {
+    width: var(--wl-input-height-lg);
+  }
+  .wl-time-picker__panel {
+    box-sizing: border-box;
+    max-height: calc(100dvh - 8px);
+    padding: 0;
+    color: var(--wl-text);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .wl-time-picker__body { font-variant-numeric: tabular-nums; }
+  .wl-time-picker__header, .wl-time-picker__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--wl-space-sm);
+    padding: var(--wl-space-sm) var(--wl-space-md);
+  }
+  .wl-time-picker__header {
+    min-height: 48px;
+    border-block-end: 1px solid var(--wl-border);
+  }
+  .wl-time-picker__preview {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .wl-time-picker__periods {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: var(--wl-radius-sm);
+    background: var(--wl-bg-soft);
+  }
+  .wl-time-picker__period {
+    padding: var(--wl-space-xs) var(--wl-space-sm);
+    color: var(--wl-text-2);
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: var(--wl-radius-sm);
+    cursor: pointer;
+  }
+  .wl-time-picker__period[aria-pressed="true"] {
+    color: var(--wl-text-accent);
+    background: var(--wl-bg);
+  }
+  .wl-time-picker__period:disabled { opacity: 0.45; cursor: default; }
+  .wl-time-picker__columns {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: var(--wl-space-sm) var(--wl-space-xs);
+  }
+  .wl-time-picker__unit {
+    text-align: center;
+    padding-inline: var(--wl-space-xs);
+  }
+  .wl-time-picker__unit + .wl-time-picker__unit { border-inline-start: 1px solid var(--wl-border); }
+  .wl-time-picker__label {
+    margin-block-end: var(--wl-space-xs);
+    color: var(--wl-text-muted);
+    font-size: var(--wl-type-small-size);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .wl-time-picker__column {
+    position: relative;
+    --wl-time-column-height: clamp(108px, 26dvh, 180px);
+    box-sizing: border-box;
+    height: var(--wl-time-column-height);
+    padding-block: calc((var(--wl-time-column-height) - 36px) / 2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--wl-border) transparent;
+    border-radius: var(--wl-radius-sm);
+  }
+  .wl-time-picker__option {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    color: var(--wl-text);
+    border-radius: var(--wl-radius-sm);
+    font-size: var(--wl-input-font-size);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .wl-time-picker__option:hover { background: var(--wl-bg-soft); }
+  .wl-time-picker__option[aria-selected="true"] {
+    color: var(--wl-text-accent);
+    background: var(--wl-accent-soft);
+    font-weight: 600;
+  }
+  /* The selected option indicates the keyboard column, without a second ring around the list. */
+  .wl-time-picker__column:focus-visible { outline: none; }
+  :where(.wl-time-picker__column:focus-visible) .wl-time-picker__option[aria-selected="true"] {
+    background: var(--wl-accent);
+    color: var(--wl-on-accent);
+    font-weight: 600;
+  }
+  .wl-time-picker__empty {
+    margin: 0;
+    padding: var(--wl-space-lg);
+    color: var(--wl-text-2);
+    text-align: center;
+  }
+  .wl-time-picker__footer { border-block-start: 1px solid var(--wl-border); }
+}

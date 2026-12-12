@@ -1,0 +1,7 @@
+@layer wl.components {
+  .wl-list { margin: 0; padding-inline-start: 1.5em; list-style-type: disc; }
+  .wl-list:where(ol) { list-style-type: decimal; }
+  .wl-list__item { padding-block: var(--wl-space-xs); }
+  .wl-list__item[data-divider] { border-block-start: 1px solid var(--wl-border); }
+  .wl-list__empty-message { list-style: none; color: var(--wl-text-muted); }
+}

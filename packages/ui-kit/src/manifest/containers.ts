@@ -3,6 +3,19 @@ import { WL_DRAWER_POSITIONS } from "./values";
 
 export const containersManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlSplitter",
+    category: "containers",
+    description: "Two resizable panels with a keyboard-accessible divider.",
+    props: [
+      { name: "orientation", type: "enum", values: ["horizontal", "vertical"], default: "horizontal", description: "Direction in which the panels are laid out." },
+      { name: "min", type: "number", default: 10, description: "Minimum percentage of the available space for the first panel." },
+      { name: "max", type: "number", default: 90, description: "Maximum percentage for the first panel." }
+    ],
+    slots: [],
+    emits: [],
+    model: { name: "modelValue", type: "number", description: "First panel size, in percent." }
+  },
+  {
     name: "WlFieldGroup",
     category: "containers",
     description: "Joins a field, an action or an add-on with a shared edge.",

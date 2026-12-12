@@ -203,6 +203,47 @@ export function createWlPt(overrides: WlPtConfig = {}): WlPtConfig {
       expansionToggle: { class: "wl-table__expand" },
       expansionRow: { class: "wl-table__expansion" }
     },
+    list: {
+      root: { class: "wl-list" },
+      item: { class: "wl-list__item" },
+      emptyMessage: { class: "wl-list__empty-message" }
+    },
+    kbd: {
+      root: { class: "wl-kbd" },
+      key: { class: "wl-kbd__key" },
+      separator: { class: "wl-kbd__separator" }
+    },
+    skipLink: {
+      root: { class: "wl-skip-link" }
+    },
+    visuallyHidden: {
+      root: { class: "wl-visually-hidden" }
+    },
+    relativeTime: {
+      root: { class: "wl-relative-time" }
+    },
+    splitter: {
+      root: { class: "wl-splitter" },
+      first: { class: "wl-splitter__first" },
+      separator: { class: "wl-splitter__separator" },
+      second: { class: "wl-splitter__second" }
+    },
+    dateTimePicker: {
+      root: { class: "wl-date-time-picker" },
+      date: { class: "wl-date-time-picker__date" },
+      time: { class: "wl-date-time-picker__time" }
+    },
+    treeTable: {
+      root: { class: "wl-tree-table" },
+      table: { class: "wl-tree-table__table" },
+      header: { class: "wl-tree-table__header" },
+      row: { class: "wl-tree-table__row" },
+      cell: { class: "wl-tree-table__cell" },
+      toggle: { class: "wl-tree-table__toggle" },
+      selection: { class: "wl-tree-table__selection" },
+      emptyMessage: { class: "wl-tree-table__empty-message" },
+      loading: { class: "wl-tree-table__loading" }
+    },
     virtualList: {
       root: { class: "wl-virtual-list" },
       content: { class: "wl-virtual-list__content" },

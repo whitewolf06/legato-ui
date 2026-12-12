@@ -9,6 +9,23 @@ import {
 
 export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
   {
+    name: "WlDateTimePicker",
+    category: "inputs",
+    description: "A local date and time without timezone conversion.",
+    props: [
+      { name: "panelOptions", type: "object", description: "Calendar minWidth and maxWidth in pixels (280–360 by default) and align (start, center or end). Use maxWidth: \"none\" to follow wider fields." },
+      { name: "min", type: "string", description: "Earliest local date and time, inclusive." },
+      { name: "max", type: "string", description: "Latest local date and time, inclusive." },
+      { name: "step", type: "union", default: 60, description: "Increment in seconds or \"any\" for second precision." },
+      { name: "hourFormat", type: "enum", values: ["auto", 12, 24], default: "auto", description: "Time input presentation." },
+      { name: "disabled", type: "boolean", default: false, description: "Disable both controls and omit the value from FormData." },
+      { name: "invalid", type: "boolean", default: false, description: "Mark both controls invalid." }
+    ],
+    slots: [],
+    emits: [],
+    model: { name: "modelValue", type: "string | null", description: "Local ISO date and time, or null when cleared." }
+  },
+  {
     name: "WlInputOtp",
     category: "inputs",
     description: "One form field with visual cells for a short numeric code.",
@@ -74,19 +91,23 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
   {
     name: "WlTimePicker",
     category: "inputs",
-    description: "Нативный выбор локального времени с точностью до минуты; без даты и часового пояса.",
+    description: "Choose a local time from the panel or type it directly. No date or timezone is added.",
     props: [
       { name: "minTime", type: "string", description: "Нижняя граница HH:mm; minTime > maxTime задаёт ночной диапазон." },
       { name: "maxTime", type: "string", description: "Верхняя граница HH:mm." },
+      { name: "step", type: "union", default: 60, description: "Increment in seconds, or any for unrestricted step precision." },
+      { name: "hourFormat", type: "enum", values: ["auto", 12, 24], default: "auto", description: "System, twelve-hour or twenty-four-hour presentation. All three use the same time panel." },
+      { name: "allowedIntervals", type: "array", description: "Allowed time intervals; values outside them cannot be selected." },
+      { name: "motion", type: "boolean", description: "Animate the time panel according to WlConfig.motion unless overridden." },
       { name: "size", type: "enum", default: "md", values: WL_SIZES_SM, description: "Размер поля." },
       { name: "density", type: "enum", default: "default", values: WL_DENSITIES, description: "Плотность." },
       { name: "disabled", type: "boolean", default: false, description: "Отключает выбор." },
       { name: "invalid", type: "boolean", default: false, description: "Внешнее состояние ошибки." },
-      { name: "pt", type: "object", description: "Атрибуты root и input." }
+      { name: "pt", type: "object", description: "Attributes for the field, trigger and time panel." }
     ],
     slots: [],
     emits: [],
-    model: { name: "modelValue", type: "string | null", description: "Время HH:mm или null (default null)." }
+    model: { name: "modelValue", type: "string | null", description: "Local HH:mm or HH:mm:ss, or null when cleared." }
   },
   {
     name: "WlFilePicker",
@@ -238,6 +259,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
     description:
       "Выбор нескольких значений. Выбранные значения показываются чипами или через запятую; в списке можно включить фильтр.",
     props: [
+      { name: "formValueMode", type: "enum", values: ["label", "values"], default: "label", description: "Send the displayed label or repeat the name for each primitive value." },
       { name: "virtual", type: "union", default: false },
       { name: "options", type: "array", default: [], description: "Readonly-список TOption; тип выбранных значений определяется optionValue." },
       {
@@ -407,6 +429,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
       { name: "size", type: "enum", default: "md", values: WL_SIZES_SM, description: "Размер поля." },
       { name: "disabled", type: "boolean", default: false, description: "Отключает поле." },
       { name: "invalid", type: "boolean", default: false, description: "Состояние ошибки." },
+      { name: "panelOptions", type: "object", description: "Calendar minWidth and maxWidth in pixels (280–360 by default) and align (start, center or end). Use maxWidth: \"none\" to follow wider fields." },
       { name: "selectionMode", type: "enum", default: "single", values: ["single", "range"], description: "single: ISO-строка/null; range: [start, end|null]/null. Первый выбор задаёт начало, второй завершает и сортирует диапазон, следующий начинает новый." },
       { name: "startLabel", type: "string", description: "Visible range start label; falls back to WlConfig.locale.dateFrom (From in English)." },
       { name: "endLabel", type: "string", description: "Visible range end label; falls back to WlConfig.locale.dateTo (To in English)." },

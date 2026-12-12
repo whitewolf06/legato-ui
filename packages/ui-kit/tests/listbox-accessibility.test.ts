@@ -1,5 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
+import { nextTick } from "vue";
 import { WlAutocomplete, WlMultiSelect, WlSelect } from "../src";
 
 const components = [
@@ -7,6 +8,27 @@ const components = [
   { name: "MultiSelect", component: WlMultiSelect<string>, props: { options: ["One", "Two"] } },
   { name: "Autocomplete", component: WlAutocomplete<string, false>, props: { suggestions: ["One", "Two"] } }
 ] as const;
+
+it.each([components[0], components[1]])("$name returns focus after Escape in a portalled filter", async ({ component, props }) => {
+  const wrapper = mount(component, {
+    attachTo: document.body,
+    props: { ...props, filter: true, motion: false }
+  });
+  try {
+    const control = wrapper.get<HTMLElement>('[role="combobox"]');
+    control.element.focus();
+    await control.trigger("keydown", { key: "Enter" });
+    await nextTick();
+    const filter = document.querySelector<HTMLInputElement>('input[type="search"][role="combobox"]')!;
+    expect(document.activeElement).toBe(filter);
+    filter.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    await nextTick();
+    expect(control.attributes("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(control.element);
+  } finally {
+    wrapper.unmount();
+  }
+});
 
 describe.each(components)("$name accessible listbox", ({ component, props }) => {
   it.each(["aria-label", "aria-labelledby"] as const)("carries %s from the focus control and resolves aria-controls", async (attribute) => {

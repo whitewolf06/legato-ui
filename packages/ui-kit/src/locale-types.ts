@@ -87,6 +87,13 @@ export interface WlControlLocale {
   expandRow?: string;
   collapseRow?: string;
   expandRowColumn?: string;
+  resizePanels?: string;
+  chooseTime?: string;
+  timeHours?: string;
+  timeMinutes?: string;
+  timeSeconds?: string;
+  timeDone?: string;
+  rowSelection?: string;
   resizeColumn?: string;
   fileProgress?: string;
   optional?: string;

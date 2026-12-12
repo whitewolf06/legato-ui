@@ -1,0 +1,14 @@
+@layer wl.components {
+  .wl-skip-link {
+    position: fixed;
+    inset-block-start: var(--wl-space-sm);
+    inset-inline-start: var(--wl-space-sm);
+    z-index: var(--wl-layer-navigation);
+    padding: var(--wl-space-sm) var(--wl-space-md);
+    background: var(--wl-bg-raised);
+    color: var(--wl-text-accent);
+    border-radius: var(--wl-radius-sm);
+    transform: translateY(calc(-100% - 2rem));
+  }
+  .wl-skip-link:focus { transform: none; outline: 2px solid var(--wl-focus-color); }
+}

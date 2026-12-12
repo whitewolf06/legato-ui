@@ -10,6 +10,7 @@ import RawCommandPalette from "./WlCommandPalette.vue";
 import RawContextMenu from "./WlContextMenu.vue";
 import RawDataTable from "./WlDataTable.vue";
 import RawDatePicker from "./WlDatePicker.vue";
+import RawList from "./WlList.vue";
 import RawMenu from "./WlMenu.vue";
 import RawMultiSelect from "./WlMultiSelect.vue";
 import RawRadio from "./WlRadio.vue";
@@ -18,6 +19,7 @@ import RawSelect from "./WlSelect.vue";
 import RawSidebar from "./WlSidebar.vue";
 import RawTable from "./WlTable.vue";
 import RawTabs from "./WlTabs.vue";
+import RawTreeTable from "./WlTreeTable.vue";
 import RawVirtualList from "./WlVirtualList.vue";
 
 // Vue's generic SFC fallback may append Record<string, unknown>. Keep the
@@ -232,3 +234,15 @@ type CommandPaletteContract = <
   ...vue: VueArguments<Parameters<typeof RawCommandPalette<Item, Group>>>
 ) => ReturnType<typeof RawCommandPalette<Item, Group>>;
 export const WlCommandPalette = RawCommandPalette as CommandPaletteContract;
+
+type ListContract = <Item = unknown>(
+  props: WithNativeAttributes<Parameters<typeof RawList<Item>>[0], WlElementAttributes>,
+  ...vue: VueArguments<Parameters<typeof RawList<Item>>>
+) => ReturnType<typeof RawList<Item>>;
+export const WlList = RawList as ListContract;
+
+type TreeTableContract = <Row extends object = WlTableRow>(
+  props: WithNativeAttributes<Parameters<typeof RawTreeTable<Row>>[0], WlElementAttributes>,
+  ...vue: VueArguments<Parameters<typeof RawTreeTable<Row>>>
+) => ReturnType<typeof RawTreeTable<Row>>;
+export const WlTreeTable = RawTreeTable as TreeTableContract;

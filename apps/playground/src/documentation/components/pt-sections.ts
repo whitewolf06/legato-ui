@@ -3,6 +3,47 @@ import { localizeDocumentation } from "../localize";
 
 /** Canonical public DOM sections for the 1.0 pass-through contract. */
 export const documentationPtSections: Readonly<Record<string, readonly DocumentationPtSection[]>> = localizeDocumentation({
+  WlList: [
+    { name: "root", element: "ul.wl-list", description: "documentation.strings.ptReviewRoot" },
+    { name: "item", element: "li.wl-list__item", description: "documentation.strings.ptReviewItem" },
+    { name: "emptyMessage", element: "li.wl-list__empty-message", description: "documentation.strings.s0476" }
+  ],
+  WlKbd: [
+    { name: "root", element: "kbd.wl-kbd", description: "documentation.strings.ptReviewRoot" },
+    { name: "key", element: "kbd.wl-kbd__key", description: "documentation.strings.ptReviewContent" },
+    { name: "separator", element: "span.wl-kbd__separator", description: "documentation.strings.ptReviewContent" }
+  ],
+  WlSkipLink: [
+    { name: "root", element: "a.wl-skip-link", description: "documentation.strings.ptReviewRoot" }
+  ],
+  WlVisuallyHidden: [
+    { name: "root", element: "span.wl-visually-hidden", description: "documentation.strings.ptReviewRoot" }
+  ],
+  WlRelativeTime: [
+    { name: "root", element: "time.wl-relative-time", description: "documentation.strings.ptReviewRoot" }
+  ],
+  WlSplitter: [
+    { name: "root", element: "div.wl-splitter", description: "documentation.strings.ptReviewRoot" },
+    { name: "first", element: "div.wl-splitter__first", description: "documentation.strings.ptReviewContent" },
+    { name: "separator", element: "div.wl-splitter__separator", description: "documentation.strings.ptReviewContent" },
+    { name: "second", element: "div.wl-splitter__second", description: "documentation.strings.ptReviewContent" }
+  ],
+  WlDateTimePicker: [
+    { name: "root", element: "div.wl-date-time-picker", description: "documentation.strings.ptReviewRoot" },
+    { name: "date", element: "div.wl-date-time-picker__date", description: "documentation.strings.ptReviewContent" },
+    { name: "time", element: "div.wl-date-time-picker__time", description: "documentation.strings.ptReviewContent" }
+  ],
+  WlTreeTable: [
+    { name: "root", element: "div.wl-tree-table", description: "documentation.strings.ptReviewRoot" },
+    { name: "table", element: "table.wl-tree-table__table", description: "documentation.strings.ptReviewContent" },
+    { name: "header", element: "th.wl-tree-table__header", description: "documentation.strings.ptReviewContent" },
+    { name: "row", element: "tr.wl-tree-table__row", description: "documentation.strings.ptReviewContent" },
+    { name: "cell", element: "td.wl-tree-table__cell", description: "documentation.strings.ptReviewContent" },
+    { name: "toggle", element: "button.wl-tree-table__toggle", description: "documentation.strings.ptReviewContent" },
+    { name: "selection", element: "input.wl-tree-table__selection", description: "documentation.strings.ptReviewContent" },
+    { name: "emptyMessage", element: "td.wl-tree-table__empty-message", description: "documentation.strings.s0476" },
+    { name: "loading", element: "td.wl-tree-table__loading", description: "documentation.strings.ptReviewContent" }
+  ],
   WlVirtualList: [
     { name: "root", element: "div.wl-virtual-list", description: "documentation.strings.ptReviewRoot" },
     { name: "content", element: "div.wl-virtual-list__content", description: "documentation.strings.ptReviewContent" },
@@ -1954,7 +1995,15 @@ export const documentationPtSections: Readonly<Record<string, readonly Documenta
       name: "input",
       element: "input.wl-input",
       description: "documentation.strings.s0489"
-    }
+    },
+    { name: "dropdown", element: "button.wl-time-picker__trigger", description: "documentation.strings.timePt_dropdown" },
+    { name: "panel", element: "div.wl-time-picker__panel", description: "documentation.strings.timePt_panel" },
+    { name: "preview", element: "span.wl-time-picker__preview", description: "documentation.strings.timePt_preview" },
+    { name: "period", element: "button.wl-time-picker__period", description: "documentation.strings.timePt_period" },
+    { name: "column", element: "div.wl-time-picker__column", description: "documentation.strings.timePt_column" },
+    { name: "option", element: "button.wl-time-picker__option", description: "documentation.strings.timePt_option" },
+    { name: "clearButton", element: "button.wl-btn", description: "documentation.strings.timePt_clearButton" },
+    { name: "applyButton", element: "button.wl-btn", description: "documentation.strings.timePt_applyButton" }
   ],
   WlToast: [
     {

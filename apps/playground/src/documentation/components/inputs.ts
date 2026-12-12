@@ -36,6 +36,7 @@ export const inputDocumentationAccessibility: Record<string, readonly string[]> 
   WlCheckboxGroup: ["documentation.strings.generatedWlCheckboxGroupA11yContent", "documentation.strings.generatedWlCheckboxGroupA11ySemantics", "documentation.strings.generatedWlCheckboxGroupA11yKeyboard"],
   WlTimePicker: [
     "documentation.strings.s0254",
+    "documentation.strings.timePanelKeyboard",
     "documentation.strings.s0255",
     "documentation.strings.s0256",
     "documentation.strings.s0257"
@@ -82,7 +83,8 @@ export const inputDocumentationAccessibility: Record<string, readonly string[]> 
     "documentation.strings.s0282",
     "documentation.strings.s0283",
     "documentation.strings.s0284",
-    "documentation.strings.s0285"
+    "documentation.strings.s0285",
+    "documentation.strings.sendSelection"
   ],
   WlAutocomplete: [
     "documentation.strings.virtualOptionsA11y",
@@ -116,6 +118,7 @@ export const inputDocumentationAccessibility: Record<string, readonly string[]> 
     "documentation.strings.s0305"
   ],
   WlDatePicker: [
+    "documentation.strings.datePickerPanelGuide",
     "documentation.strings.s0306",
     "documentation.strings.s0307",
     "documentation.strings.s0308",

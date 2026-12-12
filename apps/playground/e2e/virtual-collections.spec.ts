@@ -24,7 +24,7 @@ test("scrolls a 10000-item list through native scrolling and the exposed index a
 
 test("keeps virtual detail rows fixed and exposes interactive column controls", async ({ page }) => {
   await page.goto("/en/docs/components/WlDataTable/");
-  const table = page.getByTestId("ds-example-preview").locator('[data-wl="data-table"]');
+  const table = page.locator('[data-docs-example="example-behavior"] [data-wl="data-table"]');
   await expect(table.getByRole("table")).toHaveAttribute("aria-rowcount", "10001");
   await table.getByRole("button", { name: "Expand row 1", exact: true }).click();
   const detail = table.locator(".wl-data-table__expansion-content");

@@ -138,3 +138,20 @@ Historical consumer snapshots and validation procedures belong to the
 
 For version-specific transitions see [migration](../migration.md); maintainers
 follow the [compatibility procedures](../maintainers/quality.md).
+
+## Stable keys and native forms
+
+Use `row-key="id"` when reordering rows. Without a key the table falls back to position, so selection or details can follow the wrong record. WlTreeTable requires keys that are unique throughout the tree. Its selection and expandedKeys models are independent. A closed parent keeps the selection of its descendants.
+
+An option object and its Vue proxy represent one choice. Two independently loaded objects with equal fields are distinct. Use `option-value="id"` across reloads. The rendering key `option-key` is independent of the model.
+
+```vue
+<WlMultiSelect
+  v-model="ids" :options="teams" option-label="title" option-value="id"
+  name="team" form-value-mode="values"
+/>
+```
+
+By default FormData contains the displayed label, which can be an abbreviated count. The values mode submits repeated fields in model order. Read them with `new FormData(form).getAll("team")`. Empty and disabled controls contribute no fields in either mode. Strings, numbers, booleans and bigint values become strings, including zero and false. Objects and nullish entries are omitted, so select a primitive field explicitly.
+
+WlDateTimePicker accepts a local ISO string or null. A step in seconds that does not divide into whole minutes enables seconds. The component does not apply a UTC conversion. Applications that store instants must define a time zone separately.

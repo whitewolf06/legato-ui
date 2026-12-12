@@ -1,0 +1,5 @@
+@layer wl.components {
+  .wl-kbd { display: inline-flex; align-items: center; gap: var(--wl-space-xs); font: inherit; }
+  .wl-kbd__key { border: 1px solid var(--wl-border); border-block-end-width: 2px; border-radius: var(--wl-radius-sm); padding: 0.1em 0.42em; font-size: 0.9em; }
+  .wl-kbd__separator { color: var(--wl-text-muted); }
+}

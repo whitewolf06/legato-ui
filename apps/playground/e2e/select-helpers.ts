@@ -132,7 +132,9 @@ export async function expectMainViewCurrent(page: Page, label: string): Promise<
   // Wait for the actual destination before reopening More to inspect its state.
   await expect(page.locator(marker)).toBeVisible();
   await expect(page.locator(".pg-header-inner")).toBeVisible();
-  const shared = await sharedNavigationLink(page, label);
+  // The site has a dedicated Components destination. The standalone Playground groups it under Docs.
+  const componentPage = label === "Документация" && await page.getByTestId("component-catalog").count() > 0;
+  const shared = await sharedNavigationLink(page, componentPage ? "Компоненты" : label);
   if (shared) {
     await expect(shared.link).toHaveAttribute("aria-current", "page");
     if (shared.trigger) {
