@@ -97,4 +97,95 @@ describe("WlTimePicker panel", () => {
     expect(locked.get("button").element.disabled).toBe(true);
     expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
+
+  it("follows the active option across bounded columns and commits the draft only on Enter", async () => {
+    const wrapper = mount(WlTimePicker, {
+      attachTo: document.body,
+      props: { modelValue: "08:35", minTime: "08:30", maxTime: "10:20", step: 300, hourFormat: 24, motion: false }
+    });
+    const input = wrapper.get("input");
+    await input.trigger("keydown", { key: "ArrowDown", altKey: true });
+    await flushPromises();
+    const hours = document.querySelector<HTMLElement>('[aria-label="Hours"]')!;
+    const minutes = document.querySelector<HTMLElement>('[aria-label="Minutes"]')!;
+    function activeOption(column: HTMLElement) {
+      const selected = column.querySelector('[aria-selected="true"]')!;
+      expect(column.getAttribute("aria-activedescendant")).toBe(selected.id);
+      return selected.textContent;
+    }
+    async function press(key: string) {
+      const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+      document.activeElement!.dispatchEvent(event);
+      await nextTick();
+      return event.defaultPrevented;
+    }
+
+    expect(document.activeElement).toBe(hours);
+    expect(await press("ArrowLeft")).toBe(true);
+    expect(document.activeElement).toBe(hours);
+    await press("End");
+    expect(activeOption(hours)).toBe("10");
+    expect(activeOption(minutes)).toBe("20");
+    await press("ArrowRight");
+    expect(document.activeElement).toBe(minutes);
+    await press("PageUp");
+    expect(activeOption(minutes)).toBe("00");
+    await press("ArrowUp");
+    expect(activeOption(minutes)).toBe("00");
+    await press("PageDown");
+    expect(activeOption(minutes)).toBe("20");
+    await press("Home");
+    await press("ArrowDown");
+    expect(activeOption(minutes)).toBe("05");
+    expect(await press("Tab")).toBe(false);
+    expect(input.element.value).toBe("08:35");
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(await press("Enter")).toBe(true);
+    await flushPromises();
+    expect(wrapper.emitted("update:modelValue")).toEqual([["10:05"]]);
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.activeElement).toBe(input.element);
+  });
+
+  it("reconciles an open draft with changed intervals and allows clearing an unavailable time", async () => {
+    const wrapper = mount(WlTimePicker, {
+      attachTo: document.body, props: { modelValue: "09:30", hourFormat: 24, step: 900, motion: false }
+    });
+    await wrapper.get("input").trigger("keydown", { key: "F4" });
+    await flushPromises();
+    const dialog = document.querySelector<HTMLElement>('[role="dialog"]')!;
+    const [clear, apply] = dialog.querySelectorAll<HTMLButtonElement>(".wl-time-picker__footer button");
+    await wrapper.setProps({ allowedIntervals: [{ start: "10:01", end: "10:14" }] });
+    expect(dialog.querySelector('[role="status"]')?.textContent).toBe("No options");
+    expect(apply!.disabled).toBe(true);
+    await wrapper.setProps({ allowedIntervals: [{ start: "10:01", end: "10:15" }] });
+    expect(dialog.querySelector(".wl-time-picker__preview")?.textContent).toBe("10:15");
+    expect(apply!.disabled).toBe(false);
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    await wrapper.setProps({ allowedIntervals: [] });
+    clear!.click();
+    await flushPromises();
+    expect(wrapper.emitted("update:modelValue")).toEqual([[null]]);
+    expect(document.activeElement).toBe(wrapper.get("input").element);
+  });
+
+  it("dismisses the panel on Tab from the input or when focus leaves a draft", async () => {
+    const wrapper = mount(WlTimePicker, {
+      attachTo: document.body, props: { modelValue: "12:00", hourFormat: 24, motion: false }
+    });
+    const outside = document.body.appendChild(document.createElement("button"));
+    const input = wrapper.get("input");
+    await input.trigger("click");
+    await input.trigger("keydown", { key: "Tab" });
+    expect(wrapper.get("button").attributes("aria-expanded")).toBe("false");
+    await wrapper.get("button").trigger("click");
+    await flushPromises();
+    document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown" }));
+    await nextTick();
+    outside.focus();
+    await flushPromises();
+    expect(document.activeElement).toBe(outside);
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+  });
 });

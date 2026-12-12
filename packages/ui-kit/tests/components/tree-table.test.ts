@@ -63,3 +63,70 @@ it("exposes loading, empty, expansion and typed field slots", async () => {
   expect(wrapper.text()).toContain("Waiting");
   wrapper.unmount();
 });
+
+it("keeps keyboard navigation within the visible tree and replaces a single selection", async () => {
+  const wrapper = mount(WlTreeTable<FileRow>, {
+    attachTo: document.body, props: { ...props, selectionMode: "single", selection: [3] }
+  });
+  const row = (position: number) => wrapper.get<HTMLElement>(`[data-row-index="${position}"]`);
+  async function press(key: string) {
+    document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+    await nextTick();
+    await nextTick();
+  }
+  try {
+    row(0).element.focus();
+    await press("ArrowUp");
+    expect(document.activeElement).toBe(row(0).element);
+    await press("Enter");
+    expect(row(0).attributes("aria-expanded")).toBe("true");
+    await press("ArrowDown");
+    expect(document.activeElement).toBe(row(1).element);
+    await press("Enter");
+    expect(wrapper.emitted("update:expandedKeys")).toEqual([[[1]]]);
+    await press(" ");
+    expect(row(1).attributes("aria-selected")).toBe("true");
+    expect(row(2).attributes("aria-selected")).toBe("false");
+    await press(" ");
+    expect(wrapper.emitted("update:selection")).toEqual([[[2]], [[]]]);
+    await press("ArrowDown");
+    await press("ArrowDown");
+    expect(document.activeElement).toBe(row(2).element);
+    await press("ArrowUp");
+    expect(document.activeElement).toBe(row(1).element);
+    await press("Home");
+    expect(document.activeElement).toBe(row(0).element);
+    await press("ArrowLeft");
+    expect(row(0).attributes("aria-expanded")).toBe("false");
+    expect(row(1).text()).toBe("Archive");
+  } finally {
+    wrapper.unmount();
+  }
+});
+
+it("leaves nested controls and unhandled keys alone in a read-only grid", async () => {
+  const wrapper = mount(WlTreeTable<FileRow>, {
+    props: { value, columns: props.columns, rowKey: "id", children: "files" },
+    slots: { "cell-name": '<button type="button" class="inspect">Inspect</button>' }
+  });
+  try {
+    const row = wrapper.get('[data-row-index="0"]');
+    const enter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+    row.get("button.inspect").element.dispatchEvent(enter);
+    expect(enter.defaultPrevented).toBe(false);
+    expect(wrapper.emitted("update:expandedKeys")).toBeUndefined();
+    const tab = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true });
+    row.element.dispatchEvent(tab);
+    expect(tab.defaultPrevented).toBe(false);
+    await row.trigger("keydown", { key: " " });
+    expect(wrapper.emitted("update:selection")).toBeUndefined();
+    await wrapper.setProps({ loading: true });
+    expect(wrapper.get("table").attributes("aria-busy")).toBe("true");
+    expect(wrapper.get("tbody").text()).toBe("Loading");
+    await wrapper.setProps({ loading: false, value: [] });
+    expect(wrapper.get("table").attributes("aria-busy")).toBeUndefined();
+    expect(wrapper.get("tbody").text()).toBe("No data");
+  } finally {
+    wrapper.unmount();
+  }
+});
