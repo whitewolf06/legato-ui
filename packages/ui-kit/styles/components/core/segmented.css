@@ -46,4 +46,32 @@
     align-items: center;
     gap: calc(6 * var(--wl-space-unit));
   }
+
+  .wl-segmented[data-wl-indicator] {
+    position: relative;
+    isolation: isolate;
+  }
+  .wl-segmented[data-wl-indicator] .wl-segmented__item {
+    background: transparent;
+    box-shadow: none;
+    transition-property: color;
+  }
+  .wl-segmented__indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--wl-indicator-width);
+    height: var(--wl-indicator-height);
+    pointer-events: none;
+    transform: translate(var(--wl-indicator-x), var(--wl-indicator-y));
+    z-index: -1;
+    border-radius: var(--wl-radius);
+    background: var(--wl-bg);
+    box-shadow: var(--wl-segmented-shadow);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wl-segmented[data-wl-indicator="moving"] .wl-segmented__indicator {
+      transition: transform var(--wl-dur-2) var(--wl-ease), width var(--wl-dur-2) var(--wl-ease), height var(--wl-dur-2) var(--wl-ease);
+    }
+  }
 }

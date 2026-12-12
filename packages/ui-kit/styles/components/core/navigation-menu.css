@@ -43,4 +43,30 @@
     outline: 2px solid var(--wl-focus-color);
     outline-offset: 1px;
   }
+
+  .wl-navigation-menu__list[data-wl-indicator] {
+    position: relative;
+    isolation: isolate;
+  }
+  .wl-navigation-menu__list[data-wl-indicator] .wl-navigation-menu__link[aria-current="page"] {
+    background: transparent;
+  }
+  .wl-navigation-menu__list[data-wl-indicator]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--wl-indicator-width);
+    height: var(--wl-indicator-height);
+    pointer-events: none;
+    transform: translate(var(--wl-indicator-x), var(--wl-indicator-y));
+    z-index: -1;
+    background: var(--wl-bg-hover);
+    border-radius: var(--wl-corner-control-sm);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wl-navigation-menu__list[data-wl-indicator="moving"]::before {
+      transition: transform var(--wl-dur-2) var(--wl-ease), width var(--wl-dur-2) var(--wl-ease), height var(--wl-dur-2) var(--wl-ease);
+    }
+  }
 }

@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
-import { describe, expect, it } from "vitest";
-import { h } from "vue";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { h, nextTick } from "vue";
 import type { WlTableColumn, WlTableRow } from "../../src";
 import type { GlobalMountOptions } from "../mounting-types";
 import { WlConfig } from "../../src";
@@ -23,7 +23,89 @@ const rows: WlTableRow[] = [
   { task: "Ревью макетов онбординга", project: "Атлас", status: "Черновик", estimate: "1 ч" },
   { task: "Отправить отчёт за июнь", project: "Работа", status: "Готово", estimate: "2 ч" }
 ];
+function observeWidth() {
+  let update!: ResizeObserverCallback;
+  const observe = vi.fn();
+  const disconnect = vi.fn();
+  vi.stubGlobal("ResizeObserver", class {
+    constructor(callback: ResizeObserverCallback) { update = callback; }
+    observe = observe;
+    disconnect = disconnect;
+  });
+  const resize = async (width: number) => {
+    update([{ contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver);
+    await nextTick();
+  };
+  return { observe, disconnect, resize };
+}
+
 describe("WlTable", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("preserves one focused cell slot, sorting and selection when the container crosses the breakpoint", async () => {
+    const { observe, disconnect, resize } = observeWidth();
+    const wrapper = mount(WlTable<WlTableRow>, {
+      attachTo: document.body,
+      props: {
+        value: rows.slice(0, 1), rowKey: "task", responsive: "stack",
+        columns: [{ key: "task", label: "Task", sortable: true, sticky: "start", width: 700 }, { key: "status", label: "Status" }],
+        selectionMode: "multiple", expandable: true
+      },
+      slots: {
+        "cell-status": () => h("input", { type: "text" }),
+        expansion: () => h("p", "Details")
+      }
+    });
+    await nextTick();
+    expect(observe).toHaveBeenCalledWith(wrapper.element);
+    const editor = wrapper.get<HTMLInputElement>('input[type="text"]');
+    editor.element.focus();
+    await editor.setValue("Edited");
+    await resize(640);
+    expect(wrapper.get("table").attributes("role")).toBe("table");
+    expect(wrapper.findAll(".wl-table__stack-label").map((label) => label.text())).toEqual(["Task", "Status"]);
+    expect(wrapper.get(".wl-table__stack-label").attributes("aria-hidden")).toBe("true");
+    expect(wrapper.findAll('input[type="text"]')).toHaveLength(1);
+    expect(document.activeElement).toBe(editor.element);
+    expect(wrapper.find("[data-sticky]").exists()).toBe(false);
+    expect(wrapper.get(".wl-table__sort").element.closest("th")?.style.width).toBe("");
+    await wrapper.get(".wl-table__sort").trigger("click");
+    expect(wrapper.get("th[aria-sort]").attributes("aria-sort")).toBe("ascending");
+    await wrapper.get("thead input").setValue(true);
+    expect(wrapper.get<HTMLInputElement>("tbody input").element.checked).toBe(true);
+    await wrapper.get(".wl-table__expand").trigger("click");
+    await resize(641);
+    expect(wrapper.find(".wl-table__stack-label").exists()).toBe(false);
+    expect(wrapper.get<HTMLInputElement>('input[type="text"]').element).toBe(editor.element);
+    expect(editor.element.value).toBe("Edited");
+    expect(wrapper.get(".wl-table__expansion").text()).toBe("Details");
+    expect(wrapper.get("th[data-sticky]").attributes("style")).toContain("width: 700px");
+    expect(wrapper.get<HTMLInputElement>("tbody input").element.checked).toBe(true);
+    await wrapper.setProps({ stackBreakpoint: 800 });
+    expect(wrapper.find(".wl-table__stack-label").exists()).toBe(true);
+    wrapper.unmount();
+    expect(disconnect).toHaveBeenCalledOnce();
+  });
+
+  it("observes only opted-in column tables and releases the observer when returning to custom markup", async () => {
+    const { observe, disconnect, resize } = observeWidth();
+    const wrapper = mount(WlTable<WlTableRow>, {
+      props: { value: rows, columns },
+      slots: { default: () => h("table", { id: "custom" }) }
+    });
+    expect(observe).not.toHaveBeenCalled();
+    await wrapper.setProps({ responsive: "stack", stackBreakpoint: 360 });
+    await resize(361);
+    expect(wrapper.find("[data-stacked]").exists()).toBe(false);
+    await resize(360);
+    expect(wrapper.find("[data-stacked]").exists()).toBe(true);
+    await wrapper.setProps({ columns: [] });
+    expect(disconnect).toHaveBeenCalledOnce();
+    expect(wrapper.get("table").attributes("id")).toBe("custom");
+    expect(wrapper.find("[data-stacked]").exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it("expands natural-height details and reports row clicks outside interactive cells", async () => {
     const wrapper = mount(WlTable<WlTableRow>, {
       props: { value: rows, columns: [{ ...columns[0]!, sticky: "start" }, ...columns.slice(1)], rowKey: "task", expandable: true, striped: true, density: "compact" },

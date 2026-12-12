@@ -6,6 +6,7 @@ import { computed, type PropType, ref, watch } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlDensity, WlSegmentedOption, WlSizeSm } from "../types";
+import { useActiveIndicator } from "../composables/useActiveIndicator";
 import { useWlPt } from "../config";
 import { useWlRovingFocus } from "../utils/rovingFocus";
 import WlIcon from "./WlIcon.vue";
@@ -44,11 +45,14 @@ const props = withDefaults(
      * @default "horizontal"
      */
     orientation?: "horizontal" | "vertical";
+    /** Animate the indicator when the active item changes. */
+    animatedIndicator?: boolean;
     /** Attributes of internal Legato UI elements. */
     pt?: WlPt<"segmented">;
   }>(),
   {
     options: () => [],
+    animatedIndicator: false,
     disabled: false,
     size: "md", density: "default", block: false, orientation: "horizontal"
   }
@@ -62,6 +66,7 @@ const props = withDefaults(
 const model = defineModel<NoInfer<Value> | null, never>({ type: String as unknown as PropType<Value | null>, default: null });
 const section = useWlPt("segmented", computed(() => props.pt));
 const root = ref<HTMLElement | null>(null);
+const indicator = useActiveIndicator(root, () => props.animatedIndicator, ':scope > button[aria-pressed="true"]');
 const roving = useWlRovingFocus({
   count: () => props.options.length,
   isDisabled: (index) => index < 0 || index >= props.options.length || props.disabled || !!props.options[index]?.disabled,
@@ -87,6 +92,8 @@ function onKeydown(event: KeyboardEvent, index: number): void {
   <div
     ref="root"
     v-bind="section('root')"
+    :data-wl-indicator="indicator?.state"
+    :style="indicator?.style"
     class="wl-segmented"
     role="group"
     data-wl="segmented"
@@ -119,5 +126,11 @@ function onKeydown(event: KeyboardEvent, index: number): void {
         <span class="wl-segmented__item-label">{{ option.label }}</span>
       </span>
     </button>
+    <span
+      v-if="indicator"
+      v-bind="section('indicator')"
+      class="wl-segmented__indicator"
+      aria-hidden="true"
+    ></span>
   </div>
 </template>

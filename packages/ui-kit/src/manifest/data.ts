@@ -29,6 +29,18 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
     model: { name: "expandedKeys", type: "readonly PropertyKey[]", description: "Keys of open branches, including hidden descendants." }
   },
   {
+    name: "WlMeter",
+    category: "data",
+    description: "A radial gauge for a measurement within a known range.",
+    props: [
+      { name: "label", type: "string", required: true, description: "Accessible name of the measured quantity." },
+      { name: "value", type: "union", required: true, description: "Measured value. Pass null for a missing reading." },
+      { name: "ticks", type: "number", default: 10, description: "Number of intervals on the scale. Zero hides the ticks." }
+    ],
+    slots: [],
+    emits: []
+  },
+  {
     name: "WlRelativeTime",
     category: "data",
     description: "A localized time relative to a reference instant.",
@@ -157,6 +169,8 @@ export const dataManifest = /* @__PURE__ */ defineComponentManifest([
         description:
           "readonly WlTableColumn<Row>[] проверяет ключи полей строки. Для виртуальной колонки (actions) явно укажите kind: \"virtual\". Без columns используется default-слот."
       },
+      { name: "responsive", type: "enum", values: ["stack"], description: "Stack labelled cells in narrow containers when columns are provided." },
+      { name: "stackBreakpoint", type: "number", default: 640, description: "Maximum container content width in CSS pixels for the stacked layout." },
       { name: "loading", type: "boolean", default: false, description: "Состояние загрузки." },
       { name: "density", type: "enum", default: "default", values: ["default", "compact"] },
       { name: "striped", type: "boolean", default: false },

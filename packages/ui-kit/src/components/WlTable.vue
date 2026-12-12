@@ -10,7 +10,7 @@
  * @slot expansion - Content of an expanded row.
  * @slot footer - Footer rows and cells.
  */
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlTableColumn, WlTableRow, WlTableRowClass, WlTableRowClick, WlTableRowKey, WlTableSelectionMode, WlTableSlots, WlTableSort, WlTableSortFn } from "../table-types";
@@ -32,6 +32,13 @@ const props = withDefaults(defineProps<{
    * "virtual". Without columns, the default slot is used.
    */
   columns?: readonly WlTableColumn<NoInfer<Row>>[];
+  /** Stack labelled cells when the table container is narrow. Only applies to tables with columns. */
+  responsive?: "stack";
+  /**
+   * Maximum container content width in CSS pixels for the stacked layout.
+   * @default 640
+   */
+  stackBreakpoint?: number;
   /** Field or callback resolving stable row identity across sorting and reordering. */
   rowKey?: WlTableRowKey<NoInfer<Row>>;
   /** Additional CSS classes, or a resolver returning classes for each row. */
@@ -75,7 +82,7 @@ const props = withDefaults(defineProps<{
   /** Attributes of internal Legato UI elements. */
   pt?: WlPt<"table">;
 }>(), {
-  value: () => [], columns: undefined, stickyHeader: false, loading: false
+  value: () => [], columns: undefined, stackBreakpoint: 640, stickyHeader: false, loading: false
 });
 
 const emit = defineEmits<{
@@ -100,6 +107,24 @@ const section = useWlPt("table", computed(() => props.pt));
 const uid = useWlHydrationId();
 const selectionName = `wl-table-selection-${uid}`;
 const resolveKeys = createTableKeyResolver("WlTable");
+
+const container = ref<HTMLElement | null>(null);
+const canStack = computed(() => props.responsive === "stack" && Boolean(props.columns?.length));
+const contentWidth = ref(0);
+const stacked = computed(() => canStack.value && contentWidth.value > 0 && contentWidth.value <= props.stackBreakpoint);
+
+// Measure the host, not the table. Wide columns can overflow the available space before stacking.
+watch(() => canStack.value ? container.value : null, (element, _, cleanup) => {
+  if (!element || typeof ResizeObserver === "undefined") return;
+  const observer = new ResizeObserver(([entry]) => {
+    if (entry) contentWidth.value = entry.contentRect.width;
+  });
+  observer.observe(element);
+  cleanup(() => {
+    observer.disconnect();
+    contentWidth.value = 0;
+  });
+}, { flush: "post" });
 
 const rows = computed(() => props.sortFn && sort.value ? props.sortFn(props.value, sort.value) : props.value);
 const entries = computed(() => {
@@ -168,8 +193,10 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
 
 <template>
   <div
+    ref="container"
     v-bind="section('root')"
     class="wl-table"
+    :class="{ 'wl-table--responsive': canStack }"
     data-wl="table"
     :data-wl-uid="uid"
     :data-density="density"
@@ -179,6 +206,8 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
     <slot v-if="!columns || columns.length === 0"></slot>
     <table
       v-else
+      :role="stacked ? 'table' : undefined"
+      :data-stacked="stacked || undefined"
       v-bind="mergeWlAttrs(section('table'), ariaLabel !== undefined ? { 'aria-label': ariaLabel } : {})"
       class="wl-table__table"
       :aria-busy="loading || undefined"
@@ -186,10 +215,17 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
       <caption v-if="caption !== undefined || slots.caption" v-bind="section('caption')" class="wl-table__caption">
         <slot name="caption">{{ caption }}</slot>
       </caption>
-      <thead v-bind="section('thead')" class="wl-table__head" :class="stickyHeader && 'wl-table__head--sticky'">
-        <tr>
+      <thead
+        :role="stacked ? 'rowgroup' : undefined"
+        v-bind="section('thead')"
+        class="wl-table__head"
+        :class="stickyHeader && 'wl-table__head--sticky'"
+      >
+        <tr :role="stacked ? 'row' : undefined" :class="{ 'wl-table__stack-header': stacked }">
           <th
             v-if="selectionMode"
+            :role="stacked ? 'columnheader' : undefined"
+            :class="{ 'wl-sr-only': stacked && selectionMode !== 'multiple' }"
             v-bind="section('selectionHeader')"
             class="wl-table__th wl-table__selection"
             scope="col"
@@ -208,6 +244,8 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
           </th>
           <th
             v-if="expandable"
+            :role="stacked ? 'columnheader' : undefined"
+            :class="{ 'wl-sr-only': stacked }"
             v-bind="section('expansionHeader')"
             class="wl-table__th wl-table__disclosure"
             scope="col"
@@ -216,12 +254,18 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
           <th
             v-for="col in columns"
             :key="col.key"
+            :role="stacked ? 'columnheader' : undefined"
             v-bind="section('headerCell')"
             class="wl-table__th"
-            :class="{ 'wl-table__cell--num': col.numeric }"
-            :style="{ width: widthOf(col), minWidth: col.sticky ? widthOf(col) : undefined,
-                      textAlign: col.align, ...stickyStyles.get(col.key) }"
-            :data-sticky="col.sticky"
+            :class="{
+              'wl-table__cell--num': col.numeric,
+              'wl-sr-only': stacked && !col.sortable && !slots[`header-${col.key}`]
+            }"
+            :style="stacked ? undefined : {
+              width: widthOf(col), minWidth: col.sticky ? widthOf(col) : undefined,
+              textAlign: col.align, ...stickyStyles.get(col.key)
+            }"
+            :data-sticky="stacked ? undefined : col.sticky"
             :aria-sort="directionOf(col) === 'asc' ? 'ascending' : directionOf(col) === 'desc' ? 'descending' : undefined"
             scope="col"
           >
@@ -252,20 +296,26 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
           </th>
         </tr>
       </thead>
-      <tbody v-bind="section('tbody')" class="wl-table__body">
+      <tbody :role="stacked ? 'rowgroup' : undefined" v-bind="section('tbody')" class="wl-table__body">
         <template v-for="entry in entries" :key="entry.key">
           <!-- Interactive cells supply their own keyboard actions. Row click is a pointer convenience. -->
           <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
           <tr
+            :role="stacked ? 'row' : undefined"
             v-bind="section('bodyRow')"
             class="wl-table__row"
-            :class="classOf(entry.row, entry.index)"
+            :class="[classOf(entry.row, entry.index), { 'wl-table__stack-row': stacked }]"
             :data-selected="selectionMode ? selectedKeys.has(entry.key) : undefined"
             :aria-selected="selectionMode ? selectedKeys.has(entry.key) : undefined"
             :data-stripe="striped && entry.index % 2 === 1 ? '' : undefined"
             @click="clickRow(entry, $event)"
           >
-            <td v-if="selectionMode" v-bind="section('selectionCell')" class="wl-table__td wl-table__selection">
+            <td
+              v-if="selectionMode"
+              :role="stacked ? 'cell' : undefined"
+              v-bind="section('selectionCell')"
+              class="wl-table__td wl-table__selection"
+            >
               <input
                 v-bind="section('selectionInput')"
                 :type="selectionMode === 'multiple' ? 'checkbox' : 'radio'"
@@ -279,7 +329,12 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
                 @change="selectRow(entry.key)"
               />
             </td>
-            <td v-if="expandable" v-bind="section('expansionToggleCell')" class="wl-table__td wl-table__disclosure">
+            <td
+              v-if="expandable"
+              :role="stacked ? 'cell' : undefined"
+              v-bind="section('expansionToggleCell')"
+              class="wl-table__td wl-table__disclosure"
+            >
               <button
                 v-bind="section('expansionToggle')"
                 type="button"
@@ -297,11 +352,13 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
             <td
               v-for="col in columns"
               :key="col.key"
+              :role="stacked ? 'cell' : undefined"
               class="wl-table__td"
               :class="{ 'wl-table__cell--num': col.numeric }"
-              :style="{ textAlign: col.align, ...stickyStyles.get(col.key) }"
-              :data-sticky="col.sticky"
+              :style="stacked ? undefined : { textAlign: col.align, ...stickyStyles.get(col.key) }"
+              :data-sticky="stacked ? undefined : col.sticky"
             >
+              <span v-if="stacked" class="wl-table__stack-label" aria-hidden="true">{{ col.label }}</span>
               <slot
                 :name="`cell-${col.key}`"
                 :row="entry.row"
@@ -312,10 +369,17 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
               >{{ valueOf(entry.row, col.key) }}</slot>
             </td>
           </tr>
-          <tr v-if="expandable && expandedKeys.has(entry.key)" v-bind="section('expansionRow')" class="wl-table__expansion">
+          <tr
+            v-if="expandable && expandedKeys.has(entry.key)"
+            :role="stacked ? 'row' : undefined"
+            v-bind="section('expansionRow')"
+            class="wl-table__expansion"
+            :class="{ 'wl-table__stack-row': stacked }"
+          >
             <td
               v-bind="section('expansionCell')"
               :id="expansionId(entry.index)"
+              :role="stacked ? 'cell' : undefined"
               :colspan="columnCount"
               class="wl-table__td"
             >
@@ -328,8 +392,18 @@ function clickRow(entry: { row: Row; index: number; key: PropertyKey }, event: M
             </td>
           </tr>
         </template>
-        <tr v-if="entries.length === 0 && !loading" v-bind="section('emptyMessage')">
-          <td v-bind="section('emptyMessageCell')" class="wl-table__empty-cell" :colspan="columnCount">
+        <tr
+          v-if="entries.length === 0 && !loading"
+          :role="stacked ? 'row' : undefined"
+          v-bind="section('emptyMessage')"
+          :class="{ 'wl-table__stack-row': stacked }"
+        >
+          <td
+            :role="stacked ? 'cell' : undefined"
+            v-bind="section('emptyMessageCell')"
+            class="wl-table__empty-cell"
+            :colspan="columnCount"
+          >
             <slot name="empty">{{ emptyMessage ?? locale.noData }}</slot>
           </td>
         </tr>

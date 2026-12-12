@@ -1,4 +1,8 @@
 {
+  "shell.design_system.RecipeGallery.log": "Event log",
+  "shell.design_system.RecipeGallery.logGuide": "Search events in a virtual list and switch to wrapped messages.",
+  "shell.design_system.RecipeGallery.history": "Reading history",
+  "shell.design_system.RecipeGallery.historyGuide": "Compare time series, inspect missing readings and navigate the chart with the keyboard.",
   "shell.themeDraft.apply": "Apply to Playground",
   "shell.themeDraft.help": "Apply this palette to every page. Undo is available in the header; choosing a built-in theme also cancels it.",
   "shell.themeDraft.active": "Custom palette: {name}",

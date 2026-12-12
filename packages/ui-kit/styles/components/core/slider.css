@@ -65,4 +65,56 @@
     opacity: 0.5;
     cursor: default;
   }
+  /* Keep the scale separate from the fill and aligned with the thumb's travel. */
+  .wl-slider__zones {
+    position: relative;
+    height: var(--wl-space-xs);
+    margin-inline: calc(var(--wl-slider-thumb) / 2);
+    border-radius: var(--wl-radius-full);
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--wl-bg-hover);
+  }
+  .wl-slider__zone {
+    position: absolute;
+    inset-block: 0;
+    box-sizing: border-box;
+    border-inline-end: 1px solid var(--wl-bg);
+    background: var(--wl-slider-zone-color, var(--wl-text-muted));
+  }
+  .wl-slider__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--wl-space-xs) var(--wl-space-md);
+    margin: var(--wl-space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--wl-type-small-size);
+    color: var(--wl-text-muted);
+  }
+  .wl-slider__zone-label {
+    display: flex;
+    align-items: baseline;
+    gap: var(--wl-space-xs);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .wl-slider__zone-label::before {
+    content: "";
+    flex: none;
+    width: .65em;
+    height: .65em;
+    border-radius: var(--wl-radius-full);
+    background: var(--wl-slider-zone-color, var(--wl-text-muted));
+  }
+  .wl-slider__zone-label:where([data-active]) {
+    color: var(--wl-text);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  :is(.wl-slider__zone, .wl-slider__zone-label):where([data-tone="accent"]) { --wl-slider-zone-color: var(--wl-accent); }
+  :is(.wl-slider__zone, .wl-slider__zone-label):where([data-tone="info"]) { --wl-slider-zone-color: var(--wl-info-text); }
+  :is(.wl-slider__zone, .wl-slider__zone-label):where([data-tone="success"]) { --wl-slider-zone-color: var(--wl-ok-text); }
+  :is(.wl-slider__zone, .wl-slider__zone-label):where([data-tone="warning"]) { --wl-slider-zone-color: var(--wl-warn-text); }
+  :is(.wl-slider__zone, .wl-slider__zone-label):where([data-tone="danger"]) { --wl-slider-zone-color: var(--wl-text-danger); }
 }

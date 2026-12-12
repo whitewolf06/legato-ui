@@ -9,6 +9,7 @@ const componentTopics: Readonly<Record<string, Partial<Record<Topic, readonly st
   WlKbd: { content: ["separator"] },
   WlSkipLink: { content: ["label"] },
   WlVisuallyHidden: { behavior: ["focusable"] },
+  WlMeter: { appearance: ["ticks"] },
   WlRelativeTime: { behavior: ["interval"] },
   WlSplitter: { appearance: ["orientation", "disabled"], limits: ["min", "max", "step"] },
   WlDateTimePicker: { format: ["hourFormat"], states: ["disabled", "invalid"] },

@@ -7,6 +7,12 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
+- Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.
+
+- WlTable can stack cells inside narrow containers. WlTabs, WlSegmented and WlNavigationMenu support an optional moving selection indicator. Both features are opt-in.
+
+- The Playground includes two new recipes for a history chart with missing samples and a searchable event log with 10,000 entries.
+
 ## 1.5.1 — prepared
 
 - Form fields now show a single inset focus indicator that stays visible in containers with clipped overflow. Keyboard focus distinguishes nested actions and the active date range endpoint. No API changes are required.

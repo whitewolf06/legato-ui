@@ -1749,6 +1749,55 @@
       "check": "Emitted when a menu checkbox or radio item changes its checked state."
     }
   },
+  "WlMeter": {
+    "props": {
+      "label": "string",
+      "value": "number | null",
+      "min": "number",
+      "max": "number",
+      "unit": "string",
+      "emptyText": "string",
+      "status": "string",
+      "tone": "WlTone",
+      "thresholds": "readonly WlMeterThreshold[]",
+      "ticks": "number",
+      "gradient": "readonly [string, string]",
+      "pt": "WlPt<\"meter\">"
+    },
+    "slots": {
+      "value": "value?(props: { value: number | null; text: string }): unknown;"
+    },
+    "emits": {},
+    "models": {},
+    "defaults": {
+      "min": 0,
+      "max": 100,
+      "ticks": 10,
+      "tone": "accent"
+    },
+    "required": [
+      "label",
+      "value"
+    ],
+    "descriptions": {
+      "label": "Accessible name of the measured quantity.",
+      "value": "Measured value. Pass null for a missing reading.",
+      "min": "Lower bound of the scale.",
+      "max": "Upper bound of the scale.",
+      "unit": "Unit displayed after the number.",
+      "emptyText": "Message shown when no measurement is available.",
+      "status": "Additional context such as the age of a reading.",
+      "tone": "Color used below the first threshold.",
+      "thresholds": "Named thresholds with inclusive starting values.",
+      "ticks": "Number of intervals on the scale. Zero hides the ticks.",
+      "gradient": "Optional start and end colors for the arc.",
+      "pt": "Attributes of the gauge, scale and labels."
+    },
+    "slotDescriptions": {
+      "value": "Custom reading with the bounded value and its formatted text."
+    },
+    "eventDescriptions": {}
+  },
   "WlMultiSelect": {
     "props": {
       "modelModifiers": "WlNoModelModifiers",
@@ -1900,6 +1949,7 @@
       "items": "readonly WlNavigationMenuItem[]",
       "label": "string",
       "orientation": "\"horizontal\" | \"vertical\"",
+      "animatedIndicator": "boolean",
       "pt": "WlPt<\"navigationMenu\">"
     },
     "slots": {
@@ -1908,7 +1958,8 @@
     "emits": {},
     "models": {},
     "defaults": {
-      "orientation": "horizontal"
+      "orientation": "horizontal",
+      "animatedIndicator": false
     },
     "required": [
       "items"
@@ -1917,6 +1968,7 @@
       "items": "Links and one level of disclosure groups.",
       "label": "Accessible name of the navigation landmark.",
       "orientation": "Layout of the top-level links and groups.",
+      "animatedIndicator": "Animate the indicator when the active item changes.",
       "pt": "Attributes of the landmark, lists, items, links and disclosures."
     },
     "slotDescriptions": {
@@ -2363,6 +2415,7 @@
       "density": "WlDensity",
       "block": "boolean",
       "orientation": "\"horizontal\" | \"vertical\"",
+      "animatedIndicator": "boolean",
       "pt": "WlPt<\"segmented\">"
     },
     "slots": {},
@@ -2372,6 +2425,7 @@
     },
     "defaults": {
       "options": [],
+      "animatedIndicator": false,
       "disabled": false,
       "size": "md",
       "density": "default",
@@ -2388,6 +2442,7 @@
       "density": "Spacing density for this component family.",
       "block": "Fill the available inline width.",
       "orientation": "Layout direction and applicable arrow-key navigation direction.",
+      "animatedIndicator": "Animate the indicator when the active item changes.",
       "pt": "Attributes of internal Legato UI elements."
     },
     "slotDescriptions": {},
@@ -2615,6 +2670,7 @@
       "startLabel": "string",
       "endLabel": "string",
       "marks": "readonly (number | { value: number; label?: string })[]",
+      "zones": "readonly WlSliderZone[]",
       "pt": "WlPt<\"slider\">"
     },
     "slots": {},
@@ -2650,6 +2706,7 @@
       "startLabel": "Accessible label for the range start control.",
       "endLabel": "Accessible label for the range end control.",
       "marks": "Labeled positions displayed along the slider track.",
+      "zones": "Named scale intervals with a visible legend. The final interval includes the maximum.",
       "pt": "Attributes and callbacks for the component's documented pass-through sections."
     },
     "slotDescriptions": {},
@@ -2878,6 +2935,8 @@
     "props": {
       "value": "readonly Row[]",
       "columns": "readonly WlTableColumn<NoInfer<Row>>[]",
+      "responsive": "\"stack\"",
+      "stackBreakpoint": "number",
       "rowKey": "WlTableRowKey<NoInfer<Row>>",
       "rowClass": "WlTableRowClass<NoInfer<Row>>",
       "caption": "string",
@@ -2917,6 +2976,7 @@
     },
     "defaults": {
       "value": [],
+      "stackBreakpoint": 640,
       "stickyHeader": false,
       "loading": false,
       "sort": null,
@@ -2927,6 +2987,8 @@
     "descriptions": {
       "value": "Readonly Row extends object list; interfaces without an index signature are supported.",
       "columns": "readonly WlTableColumn<Row>[] validates row field keys. For a virtual column (actions), explicitly set kind:\n\"virtual\". Without columns, the default slot is used.",
+      "responsive": "Stack labelled cells when the table container is narrow. Only applies to tables with columns.",
+      "stackBreakpoint": "Maximum container content width in CSS pixels for the stacked layout.",
       "rowKey": "Field or callback resolving stable row identity across sorting and reordering.",
       "rowClass": "Additional CSS classes, or a resolver returning classes for each row.",
       "caption": "Visible table caption associated with the table.",
@@ -2965,6 +3027,7 @@
       "modelModifiers": "WlNoModelModifiers",
       "items": "readonly Item[]",
       "orientation": "\"horizontal\" | \"vertical\"",
+      "animatedIndicator": "boolean",
       "lazy": "boolean",
       "keepAlive": "boolean",
       "pt": "WlPt<\"tabs\">"
@@ -2979,6 +3042,7 @@
     "defaults": {
       "items": [],
       "orientation": "horizontal",
+      "animatedIndicator": false,
       "lazy": true,
       "keepAlive": false,
       "modelValue": ""
@@ -2988,6 +3052,7 @@
       "modelModifiers": "Modifier flags accepted by the component's typed model contract.",
       "items": "WlTabItem[]: { key, label, icon?, count? }.",
       "orientation": "Layout direction and applicable arrow-key navigation direction.",
+      "animatedIndicator": "Animate the indicator when the active item changes.",
       "lazy": "Defer a tab panel's first render until it becomes active.",
       "keepAlive": "Keep a previously visited tab panel mounted while it is inactive.",
       "pt": "Attributes of internal Legato UI elements."

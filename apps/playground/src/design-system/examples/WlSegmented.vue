@@ -18,6 +18,7 @@ const options = computed(() => [
       v-model="selected"
       size="sm"
       block
+      animated-indicator
       :options="options"
       :aria-label="t('examples.view_0114')"
       v-bind="preview"

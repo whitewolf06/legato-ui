@@ -1,4 +1,8 @@
 {
+  "shell.design_system.RecipeGallery.log": "Журнал событий",
+  "shell.design_system.RecipeGallery.logGuide": "Найдите событие в виртуальном списке и включите перенос длинных строк.",
+  "shell.design_system.RecipeGallery.history": "История показаний",
+  "shell.design_system.RecipeGallery.historyGuide": "Сравните ряды с пропусками и пройдите по точкам графика с клавиатуры.",
   "shell.themeDraft.apply": "Применить ко всей витрине",
   "shell.themeDraft.help": "Примените палитру ко всем страницам. Кнопка «Отменить» будет в шапке; выбор готовой темы тоже отменит применение.",
   "shell.themeDraft.active": "Своя палитра: {name}",

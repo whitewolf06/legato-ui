@@ -245,9 +245,9 @@ describe("copyable examples are public package consumers", () => {
     const menu = wlManifest.find((entry) => entry.name === "WlMenu")!;
     expect(documentationPresets(menu)).toEqual([]);
   });
-  it("all six complete scenarios compile as standalone Vue examples", () => {
+  it("all eight complete scenarios compile as standalone Vue examples", () => {
     const names = readdirSync(recipes);
-    expect(names).toHaveLength(6);
+    expect(names).toHaveLength(8);
     for (const filename of names) assertCompiles(consumerSource(readFileSync(join(recipes, filename), "utf8")), filename);
   });
   it("preserves quoted content and typed overrides without duplicate attributes", () => {

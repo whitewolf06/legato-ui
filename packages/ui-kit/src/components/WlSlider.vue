@@ -5,7 +5,7 @@
 import { computed, useAttrs } from "vue";
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
-import type { WlDensity, WlSizeSm } from "../types";
+import type { WlDensity, WlSizeSm, WlSliderZone } from "../types";
 import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
 import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
 import { clamp, finiteOr, toPercent } from "../utils/number";
@@ -68,6 +68,8 @@ const props = withDefaults(defineProps<{
    * @default []
    */
   marks?: readonly (number | { value: number; label?: string })[];
+  /** Named scale intervals with a visible legend. The final interval includes the maximum. */
+  zones?: readonly WlSliderZone[];
   /** Attributes and callbacks for the component's documented pass-through sections. */
   pt?: WlPt<"slider">;
 }>(), { min: 0, max: 100, step: 1, disabled: false, invalid: false, range: false, size: "md", density: "default", marks: () => [] });
@@ -100,14 +102,42 @@ const rangeStyle = computed(() => ({
 }));
 const marks = computed(() => props.marks.map((mark) => typeof mark === "number" ? { value: mark, label: String(mark) } : mark)
   .filter((mark) => Number.isFinite(mark.value) && mark.value >= minimum.value && mark.value <= maximum.value));
+// Sort a copy. Clipping and discarding overlaps keeps one unambiguous label per value.
+const scaleZones = computed(() => {
+  const result: WlSliderZone[] = [];
+  const ordered = (props.zones ?? []).filter((zone) =>
+    Number.isFinite(zone.start) && Number.isFinite(zone.end) && zone.label.trim()
+  ).sort((a, b) => a.start - b.start);
+  let previousEnd = minimum.value;
+  for (const zone of ordered) {
+    const start = Math.max(zone.start, minimum.value);
+    const end = Math.min(zone.end, maximum.value);
+    if (start < previousEnd || start >= end) continue;
+    result.push({ ...zone, start, end, label: zone.label.trim() });
+    previousEnd = end;
+  }
+  return result;
+});
+const activeZones = computed(() => {
+  const values = props.range ? currentRange.value : [currentValue.value];
+  return values.map((value) => scaleZones.value.find((zone) =>
+    value >= zone.start && (value < zone.end || (zone.end === maximum.value && value === zone.end))
+  ));
+});
+function zoneStyle(zone: WlSliderZone) {
+  const start = toPercent(zone.start, minimum.value, maximum.value);
+  const end = toPercent(zone.end, minimum.value, maximum.value);
+  return { left: `${start}%`, width: `${end - start}%` };
+}
 const baseLabel = computed(() => props.ariaLabel ?? getWlControlProps(attrGroups.value.inputAttrs).ariaLabel);
 const startText = computed(() => props.startLabel ?? `${baseLabel.value ?? locale.value.slider} ${locale.value.rangeStart}`);
 const endText = computed(() => props.endLabel ?? `${baseLabel.value ?? locale.value.slider} ${locale.value.rangeEnd}`);
 function valueText(value: number, index: 0 | 1 = 0): string | undefined {
   if (typeof props.ariaValueText === "function") return props.ariaValueText(value, index);
-  return props.ariaValueText ?? (typeof attrGroups.value.inputAttrs["aria-valuetext"] === "string"
-    ? attrGroups.value.inputAttrs["aria-valuetext"]
-    : undefined);
+  const explicit = props.ariaValueText ?? attrGroups.value.inputAttrs["aria-valuetext"];
+  if (typeof explicit === "string") return explicit;
+  const zone = activeZones.value[index];
+  return zone ? `${value}, ${zone.label}` : undefined;
 }
 function rangeAttrs(index: 0 | 1): Record<string, unknown> {
   const base = attrGroups.value.inputAttrs;
@@ -132,7 +162,7 @@ function onInput(event: Event, index?: 0 | 1): void {
 
 <template>
   <div
-    v-if="range || marks.length"
+    v-if="range || marks.length || zones"
     v-bind="mergeWlAttrs(attrGroups.rootAttrs, section('root'))"
     class="wl-slider-wrap"
     :class="{ 'wl-slider-range': range, 'is-disabled': disabled, 'is-invalid': invalid, 'is-compact': density === 'compact' }"
@@ -185,6 +215,21 @@ function onInput(event: Event, index?: 0 | 1): void {
       @input="onInput($event)"
     />
     <div
+      v-if="scaleZones.length"
+      v-bind="section('zones')"
+      class="wl-slider__zones"
+      aria-hidden="true"
+    >
+      <span
+        v-for="zone in scaleZones"
+        :key="zone.start"
+        v-bind="section('zone')"
+        class="wl-slider__zone"
+        :data-tone="zone.tone ?? 'neutral'"
+        :style="zoneStyle(zone)"
+      ></span>
+    </div>
+    <div
       v-if="marks.length"
       v-bind="section('marks')"
       class="wl-slider__marks"
@@ -199,6 +244,18 @@ function onInput(event: Event, index?: 0 | 1): void {
         :style="{ left: `${toPercent(mark.value, minimum, maximum)}%` }"
       ><span v-bind="section('label')">{{ mark.label }}</span></span>
     </div>
+    <ul v-if="scaleZones.length" v-bind="section('legend')" class="wl-slider__legend">
+      <li
+        v-for="zone in scaleZones"
+        :key="zone.start"
+        v-bind="section('zoneLabel')"
+        class="wl-slider__zone-label"
+        :data-tone="zone.tone ?? 'neutral'"
+        :data-active="activeZones.includes(zone) || undefined"
+      >
+        {{ zone.label }} ({{ zone.start }}–{{ zone.end }})
+      </li>
+    </ul>
   </div>
   <input
     v-else
