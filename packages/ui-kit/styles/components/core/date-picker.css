@@ -1,6 +1,7 @@
 @layer wl.components {
   /* ---------- DatePicker ---------- */
   .wl-dp {
+    position: relative;
     display: inline-flex;
     align-items: stretch;
     width: 100%;
@@ -15,15 +16,8 @@
   .wl-dp:where(:hover:not(:focus-within, .is-disabled)) {
     border-color: var(--wl-border-2);
   }
-  .wl-dp:focus-within {
-    outline: 2px solid var(--wl-focus-color);
-    outline-offset: 2px;
-  }
   .wl-dp.is-invalid {
     border-color: var(--wl-danger);
-  }
-  .wl-dp.is-invalid:focus-within {
-    outline-color: var(--wl-focus-invalid-color);
   }
   .wl-dp.is-disabled {
     background: var(--wl-bg-soft);
@@ -50,10 +44,6 @@
   }
   .wl-dp__input.wl-input--lg {
     height: calc(var(--wl-input-height-lg) - 2px);
-  }
-  .wl-dp__input:focus,
-  .wl-dp__input.is-invalid:focus {
-    box-shadow: none;
   }
   .wl-dp__input:disabled {
     background: transparent;

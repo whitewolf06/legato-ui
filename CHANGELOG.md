@@ -7,7 +7,11 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
-## 1.5.0 — prepared
+## 1.5.1 — prepared
+
+- Form fields now show a single inset focus indicator that stays visible in containers with clipped overflow. Keyboard focus distinguishes nested actions and the active date range endpoint. No API changes are required.
+
+## 1.5.0 — 2026-12-12
 
 - Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter,
   WlDateTimePicker and WlTreeTable with live English and Russian examples.

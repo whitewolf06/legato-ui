@@ -20,16 +20,8 @@
   .wl-textarea:hover {
     border-color: var(--wl-border-2);
   }
-  .wl-textarea:focus {
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
-    outline: none;
-  }
   .wl-textarea.is-invalid {
     border-color: var(--wl-danger);
-  }
-  .wl-textarea.is-invalid:focus {
-    box-shadow: var(--wl-focus-ring-danger);
   }
   .wl-textarea:disabled,
   .wl-textarea.is-disabled {

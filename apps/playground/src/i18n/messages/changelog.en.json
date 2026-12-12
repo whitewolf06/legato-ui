@@ -1,4 +1,5 @@
 {
+  "changelog.insetFieldFocus": "Form fields now show a single inset focus indicator that stays visible in containers with clipped overflow. Keyboard focus distinguishes nested actions and the active date range endpoint. No API changes are required.",
   "changelog.eightComponents": "Added WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter, WlDateTimePicker and WlTreeTable with live English and Russian examples.",
   "changelog.collectionUtilities": "Added getWlVirtualRange, createWlSelectionIndex and toggleWlSelection to `legato-ui/utils`. See the [collection guide](docs/guide/utilities.md).",
   "changelog.selectionPerformance": "Optimized bulk selection, flat virtual lists and table details. Selection now recognizes Vue proxies of the same option. Development builds diagnose unstable row keys. The [measurement notes](docs/guide/collection-performance.md) explain the scenario and its limitations.",

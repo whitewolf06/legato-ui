@@ -50,16 +50,8 @@
   .wl-input:hover {
     border-color: var(--wl-border-2);
   }
-  .wl-input:focus {
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
-    outline: none;
-  }
   .wl-input.is-invalid {
     border-color: var(--wl-danger);
-  }
-  .wl-input.is-invalid:focus {
-    box-shadow: var(--wl-focus-ring-danger);
   }
   .wl-input:disabled,
   .wl-input.is-disabled {

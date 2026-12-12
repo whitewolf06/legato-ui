@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { expectInsetFocus } from "./field-focus";
 import { russianPlaygroundUrl } from "./playground-url";
 
 async function selectPicker(page: Page, name: "WlTimePicker" | "WlFilePicker") {
@@ -64,38 +65,26 @@ test("time picker uses its labelled native input for keyboard focus and minute p
     await expect(input).toBeFocused();
   };
   await focusTimeViaKeyboard();
-  // Native time segments differ in :focus-visible heuristics; the control must still show its focus ring.
-  await expect(input).not.toHaveCSS("box-shadow", "none");
-  const normalRing = await input.evaluate((element) => {
-    const expected = document.createElement("span").style;
-    expected.boxShadow = getComputedStyle(element).getPropertyValue("--wl-focus-ring");
-    return expected.boxShadow;
-  });
-  expect(normalRing).not.toBe("");
-  expect(normalRing).not.toBe("none");
-  await expect(input).toHaveCSS("box-shadow", normalRing);
+  // Native segments can own focus while the field wrapper draws the indicator.
+  await expectInsetFocus(root);
 
   const invalid = explorer.getByRole("checkbox", { name: "invalid", exact: true });
   await invalid.check();
   await expect(input).toHaveAttribute("aria-invalid", "true");
   await focusTimeViaKeyboard();
-  const dangerFocus = await input.evaluate((element) => {
-    const theme = getComputedStyle(element);
+  const dangerBorder = await input.evaluate((element) => {
     const expected = document.createElement("span").style;
-    expected.color = theme.getPropertyValue("--wl-danger");
-    expected.boxShadow = theme.getPropertyValue("--wl-focus-ring-danger");
-    return { border: expected.color, shadow: expected.boxShadow };
+    expected.color = getComputedStyle(element).getPropertyValue("--wl-danger");
+    return expected.color;
   });
-  expect(dangerFocus.border).not.toBe("");
-  expect(dangerFocus.shadow).not.toBe("");
-  expect(dangerFocus.shadow).not.toBe("none");
-  await expect(input).toHaveCSS("border-color", dangerFocus.border);
-  await expect(input).toHaveCSS("box-shadow", dangerFocus.shadow);
+  expect(dangerBorder).not.toBe("");
+  await expect(input).toHaveCSS("border-color", dangerBorder);
+  await expectInsetFocus(root, "--wl-focus-invalid-color");
 
   await invalid.uncheck();
   await expect(input).not.toHaveAttribute("aria-invalid", "true");
   await focusTimeViaKeyboard();
-  await expect(input).toHaveCSS("box-shadow", normalRing);
+  await expectInsetFocus(root);
 
   await input.fill("12:34");
   await input.press("Enter");

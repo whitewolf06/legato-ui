@@ -1,4 +1,5 @@
 {
+  "changelog.insetFieldFocus": "Поля теперь выделяются одной внутренней рамкой. Она остаётся видимой, даже если контейнер обрезает содержимое по краям. При переходе с клавиатуры видно, какая кнопка или дата в диапазоне выбрана для редактирования. API не изменился.",
   "changelog.eightComponents": "Добавили WlList, WlKbd, WlSkipLink, WlVisuallyHidden, WlRelativeTime, WlSplitter, WlDateTimePicker и WlTreeTable. У каждого компонента есть интерактивный пример на русском и английском.",
   "changelog.collectionUtilities": "В `legato-ui/utils` появились getWlVirtualRange, createWlSelectionIndex и toggleWlSelection. Собрали [примеры работы с коллекциями](docs/guide/utilities.md).",
   "changelog.selectionPerformance": "Ускорили массовый выбор, прокрутку плоских списков и подготовку строк с деталями. Компоненты выбора распознают один объект и его Vue Proxy. В режиме разработки таблицы предупреждают о проблемах с ключами строк. В [разборе замеров](docs/guide/collection-performance.md) описали условия и ограничения эксперимента.",

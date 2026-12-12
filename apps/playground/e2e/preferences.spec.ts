@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { wlDesignThemes } from "../../../packages/ui-kit/src/design-system/tokens.generated";
 import { wlManifest } from "../../../packages/ui-kit/src/manifest";
+import { expectInsetFocus } from "./field-focus";
 import { playgroundRouteParams } from "./playground-url";
 import { chooseDropdownOption, chooseShowcaseLanguage, nativeReload, navigateMainView, openDocumentationMenu } from "./select-helpers";
 
@@ -194,15 +195,14 @@ test("sidebar components are alphabetical, searchable, clearable, and keep the c
   await search.press("Escape");
   await expect(search).toHaveValue("");
   await expect(search).toBeFocused();
-  const outlineFits = await search.evaluate((input, compact) => {
+  await expectInsetFocus(search);
+  const fieldFits = await search.evaluate((input, compact) => {
     const scrollport = input.closest<HTMLElement>(compact ? ".docs-menu-content" : ".docs-sidebar")!;
     const { left, right } = input.getBoundingClientRect();
     const clipLeft = scrollport.getBoundingClientRect().left + scrollport.clientLeft;
-    const style = getComputedStyle(input);
-    const extent = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
-    return extent > 0 && left - extent >= clipLeft && right + extent <= clipLeft + scrollport.clientWidth;
+    return left >= clipLeft && right <= clipLeft + scrollport.clientWidth;
   }, compact);
-  expect(outlineFits, "The catalog scrollport has room for the focused search outline").toBe(true);
+  expect(fieldFits, "The catalog scrollport contains the entire focused search field").toBe(true);
   await expect(catalog.getByRole("link")).toHaveCount(wlManifest.length);
   await expect(docs.getByText("Ничего не найдено", { exact: true })).toHaveCount(0);
   await expect(docs.getByRole("heading", { name: "WlFilePicker", level: 1, exact: true })).toBeVisible();

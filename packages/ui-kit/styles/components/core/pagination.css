@@ -66,11 +66,6 @@
     font-size: var(--wl-component-control-font-size, 13px);
     font-family: inherit;
   }
-  .wl-pager__input:focus {
-    outline: none;
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
-  }
   .wl-pager__total {
     color: var(--wl-text-3);
     font-size: var(--wl-component-small-font-size, 13px);

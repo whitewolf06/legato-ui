@@ -21,15 +21,8 @@
   .wl-multiselect:hover {
     border-color: var(--wl-border-2);
   }
-  .wl-multiselect:focus-within {
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
-  }
   .wl-multiselect.is-invalid {
     border-color: var(--wl-danger);
-  }
-  .wl-multiselect.is-invalid:focus-within {
-    box-shadow: var(--wl-focus-ring-danger);
   }
   .wl-multiselect.is-disabled {
     background: light-dark(var(--wl-gray-100), var(--wl-gray-800));

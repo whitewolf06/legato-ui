@@ -28,5 +28,4 @@
   }
   .wl-pagination__range { color: var(--wl-text-muted); font-size: var(--wl-type-small-size); }
   .wl-pagination__size { border: 1px solid var(--wl-border); border-radius: var(--wl-corner-input); color: var(--wl-text); background: var(--wl-bg); padding: var(--wl-space-xs); font: inherit; }
-  .wl-pagination__size:focus-visible { outline: 2px solid var(--wl-focus-color); outline-offset: 2px; }
 }
