@@ -7,6 +7,8 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
+- Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors and tabs. Field values and placeholders now share the same baseline.
+
 - Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.
 
 - WlTable can stack cells inside narrow containers. WlTabs, WlSegmented and WlNavigationMenu support an optional moving selection indicator. Both features are opt-in.

@@ -22,11 +22,12 @@
     display: flex;
     align-items: center;
     gap: var(--wl-space-sm);
-    min-block-size: var(--wl-input-height);
+    min-block-size: calc(var(--wl-input-height) - 2px);
     padding: 0 var(--wl-space-md);
     border: 0;
     border-radius: var(--wl-corner-input);
     font: inherit;
+    font-size: var(--wl-input-font-size);
     color: inherit;
     background: transparent;
     text-align: start;
