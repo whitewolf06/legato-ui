@@ -132,7 +132,7 @@ function clearFilters(): void {
       :height="rowHeight * 5"
       :item-height="rowHeight"
       :aria-label="t('examples.eventLogTitle')"
-      @scroll.passive="rememberPosition"
+      :pt="{ root: { onScroll: rememberPosition } }"
     >
       <template #default="{ item }">
         <div class="event-log__row event-log__row--compact">
