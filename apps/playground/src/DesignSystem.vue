@@ -546,12 +546,13 @@ const tokenCode = t("shell.DesignSystem.text167");
         </section>
 
         <section id="ds-recipes" class="ds-section wl-stack" data-space="xl">
-          <div class="wl-stack" data-space="sm">
-            <p class="ds-eyebrow">{{ t('shell.DesignSystem.text276') }}</p>
-            <h2 class="wl-text-title">{{ t('shell.DesignSystem.text277') }}</h2>
-            <p class="wl-text-body wl-text-muted">{{ t('shell.DesignSystem.text278') }}</p>
-          </div>
-          <RecipeGallery />
+          <RecipeGallery v-slot="{ count }">
+            <div class="wl-stack" data-space="sm">
+              <p class="ds-eyebrow">{{ t('shell.DesignSystem.text276') }}</p>
+              <h2 class="wl-text-title">{{ t('shell.DesignSystem.text277') }} · {{ count }}</h2>
+              <p class="wl-text-body wl-text-muted">{{ t('shell.DesignSystem.text278') }}</p>
+            </div>
+          </RecipeGallery>
         </section>
         <section id="ds-stress" class="ds-section wl-stack" data-space="xl">
           <div class="wl-stack" data-space="sm">

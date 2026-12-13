@@ -34,6 +34,7 @@ const setupSource = t("shell.design_system.RecipeGallery.text459");
 </script>
 
 <template>
+  <slot :count="recipes.length" />
   <div class="wl-stack" data-space="lg" data-testid="ds-recipes">
     <div
       class="wl-inline"

@@ -286,7 +286,7 @@
   "shell.DesignSystem.text275": "Open panel",
   "shell.DesignSystem.text276": "07 / Recipes",
   "shell.DesignSystem.text277": "Workflow examples",
-  "shell.DesignSystem.text278": "Six examples with copyable code: data states, cancellation, errors and retries. Workflows are checked alongside components.",
+  "shell.DesignSystem.text278": "Try cancelling a request, retrying after an error or showing a gap in a chart. You can copy the code for each example.",
   "shell.DesignSystem.text279": "08 / Complex content",
   "shell.DesignSystem.text280": "Long text and large lists",
   "shell.DesignSystem.text281": "Long text, eight tags, 80 options, 20 table rows, date limits and nested overlays. Change the window width and text size.",
