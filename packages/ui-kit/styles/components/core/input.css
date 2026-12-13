@@ -72,10 +72,11 @@
     padding: 0 calc(14 * var(--wl-space-unit));
     font-size: var(--wl-scale-control-lg, var(--wl-component-control-font-size, 14.5px));
   }
-  /* Native text editors round the baseline down compared with flex labels.
-     Keep the correction relative to type size and leave numeric fields alone. */
+  /* Use a whole pixel for native editors. Fractional padding can put the
+     baseline and the adjacent icon on different rows after layout rounding. */
   .wl-input:where(:not(.wl-input--sm, .wl-stepper__input, .wl-dp__input, .wl-time-picker__input, [type="number"])) {
-    padding-block-end: 0.1em;
+    line-height: 1.45;
+    padding-block-end: 1px;
   }
   /* Joined controls and their inner fields must use the same height scale. */
   .wl-dp:where([data-density="compact"]),

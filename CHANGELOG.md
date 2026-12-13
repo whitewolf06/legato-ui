@@ -11,7 +11,7 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 - Increased the hit area of field actions and range slider handles to at least 24 pixels. The visible track keeps its original thickness.
 
-- Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors and tabs. Field values and placeholders now share the same baseline.
+- Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors, tabs and button labels. Field values and placeholders now share the same baseline.
 
 - Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.
 
@@ -19,7 +19,7 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 - The Playground includes two new recipes for a history chart with missing samples and a searchable event log with 10,000 entries.
 
-- Form fields now show a single inset focus indicator that stays visible in containers with clipped overflow. Keyboard focus distinguishes nested actions and the active date range endpoint. No API changes are required.
+- Form fields now show a single inset focus indicator that stays visible in containers with clipped overflow. Keyboard focus distinguishes nested actions and the active date range endpoint. Filtered lists distinguish the active option from search focus. WlMultiSelect keeps focus in the search field after selection. WlColorPicker marks the selected color with a check. No API changes are required.
 
 ## 1.5.0 — 2026-12-12
 

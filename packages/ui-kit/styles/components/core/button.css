@@ -168,6 +168,9 @@
     animation: wl-spin 0.7s linear infinite;
   }
   .wl-btn__label {
+    /* A fractional line box from a surrounding paragraph can round a pixel
+       away from the icon. Match the default control rhythm for the label. */
+    line-height: 1.45;
     display: inline-flex;
     align-items: center;
     min-width: 0;
