@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "version": "1.4.1",
-  "measuredAt": "2026-12-04T16:50:40.202Z",
+  "version": "1.6.0",
+  "measuredAt": "2026-12-13T16:51:38.621Z",
   "source": {
-    "revision": "0a21a4ed023f093d19555c0981b952cde18fa808",
+    "revision": "cb5ea69f94306b57a58a83c69e91544c2a1362ae",
     "dirty": true,
     "environment": "ci"
   },
   "tests": {
-    "passed": 1135,
-    "total": 1135
+    "passed": 1208,
+    "total": 1208
   },
   "coverage": {
-    "lines": 98.77,
-    "statements": 97.25,
-    "branches": 92.35,
-    "functions": 98.33
+    "lines": 98.96,
+    "statements": 97.35,
+    "branches": 92.72,
+    "functions": 98.55
   }
 }
