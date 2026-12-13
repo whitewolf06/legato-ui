@@ -42,6 +42,14 @@ describe("precompiled page and language catalogs", () => {
         examples: examplesRussian, tokens: tokensRussian, changelog: changelogRussian
       }
     };
+    // The bilingual lookup must keep the same winner for duplicate phrases
+    // even when this locale's keys are reconstructed from the compiled text.
+    const expectedAliases = new Map<string, string>();
+    for (const { documentation } of Object.values(languages)) {
+      for (const [key, text] of Object.entries(flattenCatalog(documentation, "documentation"))) {
+        expectedAliases.set(text, key);
+      }
+    }
     for (const locale of ["en", "ru"] as const) {
       // The installer must use this locale even while the other one is visible.
       await ensurePlaygroundMessages(["documentation", "examples", "tokens", "changelog"], locale);
@@ -55,7 +63,8 @@ describe("precompiled page and language catalogs", () => {
         const raw = flattenCatalog(languages[locale][namespace], namespace);
         expect(Object.fromEntries(Object.keys(raw).map((key) => [key, playgroundMessages()[key]]))).toEqual(raw);
       }
-      expect(playgroundTranslationKey("documentation", languages[locale].documentation.strings.s0001)).toBe("documentation.strings.s0001");
+      const mismatches = [...expectedAliases].filter(([text, key]) => playgroundTranslationKey("documentation", text) !== key);
+      expect(mismatches, locale + " reverse translations").toEqual([]);
     }
     await setPlaygroundLocale("en");
     const key = "shell.design_system.states.text470";

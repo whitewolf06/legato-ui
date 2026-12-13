@@ -1,6 +1,6 @@
 import { shallowReactive, watch } from "vue";
 import { createI18n, useI18n } from "vue-i18n";
-import { catalogTextKey, createCatalogLoader, type PlaygroundNamespace } from "./catalog";
+import { catalogTextKey, createCatalogLoader, localTextAliases, type PlaygroundNamespace } from "./catalog";
 import { playgroundLocale, type PlaygroundLocale } from "./locale";
 import { loadPlaygroundCatalogResource, namespacesForPlaygroundView } from "./preload";
 export { namespacesForPlaygroundView } from "./preload";
@@ -39,7 +39,10 @@ const loadCatalog = createCatalogLoader(
         ]))
       : resource.sourceMessages;
     Object.assign(originals[locale], sourceMessages);
-    aliases.set(namespace, resource.aliases);
+    const lookup = namespace === "documentation"
+      ? { ...localTextAliases(sourceMessages), ...resource.aliases }
+      : resource.aliases;
+    aliases.set(namespace, lookup);
   }
 );
 

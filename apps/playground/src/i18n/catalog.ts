@@ -44,3 +44,10 @@ export function catalogTextKey(text: string): string {
   }
   return (first >>> 0).toString(16).padStart(8, "0") + (second >>> 0).toString(16).padStart(8, "0");
 }
+
+/** Match the last key for duplicate text, just as the bilingual catalog does. */
+export function localTextAliases(messages: Record<string, string>): Record<string, string> {
+  const lookup: Record<string, string> = {};
+  for (const [key, text] of Object.entries(messages)) lookup[catalogTextKey(text)] = key;
+  return lookup;
+}
