@@ -5,6 +5,9 @@ This guide describes current procedures and budgets. Dated measurements are in
 [release records](../archive/release-history.md); they are not fresh checks of a
 later checkout. User-facing requirements are in [compatibility](../guide/compatibility.md).
 
+For repeatable manual checks of the live component catalog, focus and text
+alignment, see the [local regression lab](regression-lab.md).
+
 ## Versions and public contract
 
 All components ship in one Legato UI version. The manifest records each

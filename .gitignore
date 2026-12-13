@@ -19,3 +19,4 @@ packages/ui-kit/README.md
 apps/playground/test-results/
 apps/playground/test-results-*/
 apps/playground/playwright-report/
+apps/playground/qa/.reference/
