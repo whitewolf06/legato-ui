@@ -7,7 +7,7 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
-## 1.6.0 — prepared
+## 1.6.0 — 2026-12-13
 
 - Increased the hit area of field actions and range slider handles to at least 24 pixels. The visible track keeps its original thickness.
 

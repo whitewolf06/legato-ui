@@ -4,6 +4,12 @@ Release history is in [GitHub Releases](https://github.com/whitewolf06/legato-ui
 and the preserved [release evidence ledger](../archive/release-history.md). Historical
 counts, hashes and deployment statements are not current verification.
 
+Legato UI 1.6.0 was published to npm `latest` on 2026-12-13.
+The downloaded archive matched the SHA-512 checked by the release workflow.
+Its SHA-256 is `9ea43daf26fde16aefcae6604049a4302972147dfd249d3b1ca7a2309d5a683a`.
+No API migration is required. Rebuild the existing stylesheet imports.
+[Published package](https://www.npmjs.com/package/legato-ui/v/1.6.0) · [Release job](https://github.com/whitewolf06/legato-ui/actions/runs/49136304773/job/151154325163) · [Upgrade guide](../migration-1.6.0.md) · [GitHub Release](https://github.com/whitewolf06/legato-ui/releases/tag/v1.6.0)
+
 Legato UI 1.4.1 was published to npm `latest` on 2026-12-04.
 The downloaded archive matches the registry integrity and has SHA-256
 `e7a07a104413392b38501d38a58b58ae5385b41fa997b96fe8de3dc3e597f310`.
