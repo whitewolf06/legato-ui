@@ -31,6 +31,7 @@ import RawInput from "./WlInput.vue";
 import RawInputOtp from "./WlInputOtp.vue";
 import RawKbd from "./WlKbd.vue";
 import RawLink from "./WlLink.vue";
+import RawMeter from "./WlMeter.vue";
 import RawNavigationMenu from "./WlNavigationMenu.vue";
 import RawNavItem from "./WlNavItem.vue";
 import RawNumberInput from "./WlNumberInput.vue";
@@ -196,6 +197,7 @@ export const WlPageHeader = RawPageHeader as unknown as WithNativeAttributes<typ
 export const WlPasswordInput = RawPasswordInput as unknown as WithNativeAttributes<typeof RawPasswordInput, WlPasswordInputAttributes>;
 export const WlPill = RawPill as unknown as WithNativeAttributes<typeof RawPill, WlElementAttributes>;
 export const WlPopover = RawPopover as unknown as WithNativeAttributes<typeof RawPopover, WlElementAttributes>;
+export const WlMeter = RawMeter as unknown as WithNativeAttributes<typeof RawMeter, WlElementAttributes>;
 export const WlProgress = RawProgress as unknown as WithNativeAttributes<typeof RawProgress, WlElementAttributes>;
 export const WlSkeleton = RawSkeleton as unknown as WithNativeAttributes<typeof RawSkeleton, WlElementAttributes>;
 export const WlSlider = RawSlider as unknown as SliderContract;

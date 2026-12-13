@@ -166,6 +166,7 @@ export const actionsManifest = /* @__PURE__ */ defineComponentManifest([
         description: "Опции WlSegmentedOption[]: { label, value, icon?, disabled? }."
       },
       { name: "disabled", type: "boolean", default: false, description: "Отключает весь переключатель." },
+      { name: "animatedIndicator", type: "boolean", default: false, description: "Animate the indicator when the active item changes." },
       { name: "pt", type: "object", description: "Атрибуты внутренних элементов Legato UI." }
     ],
     slots: [],

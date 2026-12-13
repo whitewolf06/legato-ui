@@ -8,6 +8,7 @@ import { WL_ICON_NAMES, WL_ICONS } from "../../src/icons.generated";
 import baseline from "../fixtures/icons-0.3.json";
 
 const noteKeys = "file-edit file book bookmark check-circle users lightbulb calendar briefcase heart star flag map chart-bar list-check code database link image comments".split(" ");
+const hardwareKeys = ["cpu", "gpu", "memory", "drive", "terminal"];
 const referenceDefaults = "sparkles smile cloud-rain alert-circle flame waves lightbulb zap home users heart briefcase cross wrench circle".split(" ");
 
 describe("icon display compatibility", () => {
@@ -18,7 +19,7 @@ describe("icon display compatibility", () => {
     }
   });
 
-  it.each([...noteKeys, ...referenceDefaults])("renders persisted %s without changing it", (key) => {
+  it.each([...noteKeys, ...referenceDefaults, ...hardwareKeys])("renders persisted %s without changing it", (key) => {
     const resolved = resolveWlIconName(key);
     expect(resolved).toBeDefined();
     expect(WL_ICONS[resolved!]).toBeTruthy();

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { expectInsetFocus } from "./field-focus";
 
 async function openExample(page: Page, baseURL: string | undefined, name: string) {
   const url = new URL(baseURL ?? "http://127.0.0.1:4173/");
@@ -27,7 +28,8 @@ test("shows OTP focus only on the current digit and preserves trailing digits on
   await input.press("Home");
   await expect(input).toBeFocused();
   await expect(input).toHaveCSS("outline-style", "none");
-  await expect(cells.first()).toHaveCSS("outline-style", "solid");
+  await expectInsetFocus(cells.first());
+  await expect(cells.nth(1)).toHaveCSS("box-shadow", "none");
   const bounds = await otp.boundingBox();
   const last = await cells.last().boundingBox();
   expect(Math.abs(bounds!.x + bounds!.width - last!.x - last!.width)).toBeLessThan(1);

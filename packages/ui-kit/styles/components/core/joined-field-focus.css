@@ -1,12 +1,58 @@
 @layer wl.components {
-  /* Joined controls draw one outline around the full field. */
-  .wl-dp__input:focus-visible,
-  .wl-dp__trigger:focus-visible {
-    outline: none;
+  /* A native time segment can own focus even when the input itself does not match :focus. */
+  .wl-time-picker {
+    border-radius: var(--wl-input-radius);
   }
+  .wl-time-picker:where([data-size="sm"]),
+  .wl-autocomplete:where([data-size="sm"]) {
+    border-radius: var(--wl-radius-sm);
+  }
+  .wl-dp:where(.is-invalid),
+  .wl-time-picker:where(:has(.wl-input.is-invalid)),
+  .wl-autocomplete:where(.is-invalid) {
+    --wl-focus-color: var(--wl-focus-invalid-color);
+  }
+
+  /* Paint above the opaque inputs and triggers without intercepting pointer events. */
+  .wl-dp:where(:not(.wl-dp--range)):focus-within::after,
+  .wl-time-picker:has(.wl-time-picker__input:focus-within)::after,
+  .wl-autocomplete:has(> .wl-input:focus, > .wl-autocomplete__multiple > .wl-autocomplete__inner-input:focus)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 2px var(--wl-focus-color);
+  }
+  :is(.wl-dp, .wl-autocomplete[data-multiple]):focus-within::after {
+    inset: -1px;
+  }
+  .wl-dp__trigger:focus,
   .wl-autocomplete__inner-input:focus,
-  :where(.wl-autocomplete) > .wl-input:focus {
+  .wl-dp:where(:not(.wl-dp--range)) > .wl-dp__input:focus,
+  .wl-autocomplete > .wl-input:focus,
+  .wl-time-picker > .wl-time-picker__input:focus-within {
     outline: none;
     box-shadow: none;
+  }
+  .wl-dp__trigger:focus-visible {
+    color: var(--wl-text-accent);
+    background: var(--wl-accent-soft);
+  }
+  /* Each range endpoint must indicate which date will be edited. */
+  .wl-dp__endpoint > .wl-dp__input:focus,
+  .wl-dp--range > .wl-dp__trigger:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--wl-focus-color);
+  }
+  @media (forced-colors: active) {
+    .wl-dp:focus-within::after,
+    .wl-time-picker:focus-within::after,
+    .wl-autocomplete:focus-within::after,
+    .wl-dp__endpoint > .wl-dp__input:focus,
+    .wl-dp--range > .wl-dp__trigger:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 }

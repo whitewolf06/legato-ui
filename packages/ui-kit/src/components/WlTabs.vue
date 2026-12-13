@@ -7,6 +7,7 @@ import { type ComponentPublicInstance, computed, type PropType, ref, shallowRef,
 import type { WlNoModelModifiers } from "../model-types";
 import type { WlPt } from "../pt-types";
 import type { WlTabItem } from "../types";
+import { useActiveIndicator } from "../composables/useActiveIndicator";
 import { useWlPt } from "../config";
 import { useWlRovingFocus } from "../utils/rovingFocus";
 import { useWlHydrationId } from "../utils/useWlId";
@@ -27,6 +28,8 @@ const props = withDefaults(
      * @default "horizontal"
      */
     orientation?: "horizontal" | "vertical";
+    /** Animate the indicator when the active item changes. */
+    animatedIndicator?: boolean;
     /**
      * Defer a tab panel's first render until it becomes active.
      * @default true
@@ -43,6 +46,7 @@ const props = withDefaults(
   {
     items: () => [],
     orientation: "horizontal",
+    animatedIndicator: false,
     lazy: true,
     keepAlive: false
   }
@@ -80,6 +84,8 @@ function onUpdate(item: Item, event?: MouseEvent): void {
 }
 
 const section = useWlPt("tabs", computed(() => props.pt));
+const list = shallowRef<HTMLElement | null>(null);
+const indicator = useActiveIndicator(list, () => props.animatedIndicator, ':scope > [role="tab"][aria-selected="true"]');
 const buttons = ref<({ focus: () => void } | undefined)[]>([]);
 const scrollContainer = shallowRef<HTMLElement | null>(null);
 function onFocus(event: FocusEvent, index: number): void {
@@ -132,7 +138,10 @@ function onKeydown(event: KeyboardEvent, index: number): void {
   >
     <div ref="scrollContainer" v-bind="section('content')" class="wl-tabs__content">
       <div
+        ref="list"
         v-bind="section('tabList')"
+        :data-wl-indicator="indicator?.state"
+        :style="indicator?.style"
         class="wl-tabs__list"
         role="tablist"
         :aria-orientation="orientation"

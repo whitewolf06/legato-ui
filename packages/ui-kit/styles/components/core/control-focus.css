@@ -1,18 +1,62 @@
 @layer wl.components {
-  :is([data-wl], [class^="wl-"], [class*=" wl-"]):focus-visible {
+  :is([data-wl], [class^="wl-"], [class*=" wl-"]):where(:not(
+    .wl-input, .wl-textarea, .wl-select, .wl-slider, .wl-color-picker__sw, .wl-input-otp__input, .wl-tree-select__trigger, .wl-tree-select__clear,
+    .wl-dp__trigger, .wl-autocomplete__inner-input, .wl-time-picker__column
+  )):focus-visible {
     outline: 2px solid var(--wl-focus-color);
     outline-offset: 2px;
   }
   :is([data-wl], [class^="wl-"], [class*=" wl-"]):where(.is-invalid, [aria-invalid="true"]):focus-visible {
     outline-color: var(--wl-focus-invalid-color);
   }
+  /* Use the border plus one inner pixel. The indicator fits flush against a scrollport. */
+  :is(.wl-input:where(:not(.wl-time-picker__input, .wl-dp__input)), .wl-textarea, .wl-select, .wl-color-picker__hex, .wl-pager__input, .wl-pagination__size):focus,
+  .wl-tags-input:has(.wl-tags-input__input:focus),
+  .wl-multiselect:has(.wl-multiselect__focus:focus) {
+    border-color: var(--wl-focus-color);
+    box-shadow: inset 0 0 0 1px var(--wl-focus-color);
+    outline: none;
+  }
+  :is(.wl-input, .wl-textarea, .wl-select, .wl-color-picker__hex, .wl-tags-input, .wl-multiselect).is-invalid {
+    --wl-focus-color: var(--wl-focus-invalid-color);
+  }
+  .wl-tags-input__input:focus,
+  .wl-multiselect__focus:focus {
+    outline: none;
+  }
+
+  /* An action inside a field remains a separate keyboard stop. */
+  :is(.wl-input-wrap__btn, .wl-stepper__btn, .wl-select__clear, .wl-autocomplete__clear, .wl-autocomplete__dropdown,
+      .wl-tags-input__remove, .wl-multiselect__chip-remove, .wl-cal__nav, .wl-upload__drop):focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--wl-focus-color);
+  }
+  :where(.wl-file-picker, .wl-field-group) > .wl-btn:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -3px;
+  }
+  @media (forced-colors: active) {
+    :is(.wl-input:where(:not(.wl-time-picker__input, .wl-dp__input)), .wl-textarea, .wl-select, .wl-color-picker__hex, .wl-pager__input, .wl-pagination__size):focus,
+    .wl-tags-input:has(.wl-tags-input__input:focus),
+    .wl-multiselect:has(.wl-multiselect__focus:focus),
+    :is(.wl-input-wrap__btn, .wl-stepper__btn, .wl-select__clear, .wl-autocomplete__clear, .wl-autocomplete__dropdown,
+        .wl-tags-input__remove, .wl-multiselect__chip-remove, .wl-cal__nav, .wl-upload__drop):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
   .wl-tab:focus-visible {
     outline-offset: -3px;
     border-radius: var(--wl-corner-control);
   }
-  .wl-check-input:focus-visible + :where(.wl-checkbox__box, .wl-radio__box, .wl-switch__slider) {
+  /* On a filled control the focus mark must contrast with its own background. */
+  .wl-check-input:focus-visible + :is(.wl-checkbox__box, .wl-radio__box, .wl-switch__slider) {
     outline: 2px solid var(--wl-focus-color);
-    outline-offset: 2px;
+    outline-offset: -2px;
+  }
+  .wl-check-input:where(:checked, :indeterminate):focus-visible + :is(.wl-checkbox__box, .wl-radio__box, .wl-switch__slider) {
+    outline-color: var(--wl-on-accent);
+    outline-offset: -3px;
   }
   /* The search row owns the focus indicator for the borderless command input. */
   .wl-command-palette__input:focus-visible {

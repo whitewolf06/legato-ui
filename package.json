@@ -1,6 +1,6 @@
 {
   "name": "legato-ui-workspace",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "Legato UI workspace: an independent Vue 3 design system and component library",
   "license": "MIT",
@@ -9,6 +9,10 @@
     "node": "^22.13.0 || ^24.0.0"
   },
   "scripts": {
+    "qa": "pnpm --filter legato-ui-playground exec vite --host 127.0.0.1 --port 5192 --strictPort --open /qa/",
+    "qa:baseline": "node scripts/snapshot-qa-styles.mjs",
+    "qa:typecheck": "pnpm --filter legato-ui-playground exec vue-tsc --noEmit -p tsconfig.qa.json",
+    "qa:test": "pnpm exec playwright test --config apps/playground/playwright.qa.config.ts",
     "lint": "eslint . --cache",
     "lint:fix": "eslint . --fix --cache",
     "dev": "pnpm --filter legato-ui-playground dev",

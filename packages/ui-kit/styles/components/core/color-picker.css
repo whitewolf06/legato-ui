@@ -12,17 +12,17 @@
     max-width: var(--wl-color-picker-max-width);
   }
   .wl-color-picker__sw {
+    position: relative;
+    padding: 0;
     width: var(--wl-colorpick-sw);
     height: var(--wl-colorpick-sw);
     border-radius: var(--wl-radius-sm);
     border: 1px solid var(--wl-ink-a08);
     cursor: pointer;
-    transition:
-      transform var(--wl-dur-1) var(--wl-ease),
-      box-shadow var(--wl-dur-1) var(--wl-ease);
+    transition: border-color var(--wl-dur-1) var(--wl-ease);
   }
-  .wl-color-picker__sw:hover {
-    transform: scale(1.1);
+  .wl-color-picker__sw:where(:not(:disabled)):hover {
+    border-color: var(--wl-text);
   }
   .wl-color-picker__sw:disabled {
     cursor: not-allowed;
@@ -30,13 +30,40 @@
   .wl-color-picker.is-disabled {
     opacity: 0.5;
   }
-  .wl-color-picker__sw:disabled:hover {
-    transform: none;
+  /* A check on its own surface stays legible even when the fill matches the ink. */
+  .wl-color-picker__sw:where(.is-selected)::before {
+    content: "";
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: var(--wl-bg);
   }
-  .wl-color-picker__sw.is-selected {
-    box-shadow:
-      0 0 0 1px var(--wl-accent),
-      var(--wl-focus-ring);
+  .wl-color-picker__sw:where(.is-selected)::after {
+    content: "";
+    position: absolute;
+    inset: 26% 39% 36%;
+    border: solid var(--wl-text);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  /* Keep both edges inside the button so a clipped grid cannot cut off focus. */
+  .wl-color-picker__sw:focus-visible {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 3px var(--wl-bg);
+  }
+  @media (forced-colors: active) {
+    /* Preserve actual palette samples. The check and focus use system colors. */
+    .wl-color-picker__sw {
+      forced-color-adjust: none;
+      border-color: ButtonText;
+    }
+    .wl-color-picker__sw::before { background: Canvas; }
+    .wl-color-picker__sw::after { border-color: CanvasText; }
+    .wl-color-picker__sw:focus-visible {
+      outline-color: Highlight;
+      box-shadow: inset 0 0 0 3px Canvas;
+    }
   }
   .wl-color-picker[data-size="sm"] .wl-color-picker__sw {
     width: var(--wl-colorpick-sw-sm);
@@ -59,14 +86,7 @@
   .wl-color-picker__hex::placeholder {
     color: var(--wl-text-3);
   }
-  .wl-color-picker__hex:focus {
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
-  }
   .wl-color-picker__hex.is-invalid {
     border-color: var(--wl-danger);
-  }
-  .wl-color-picker__hex.is-invalid:focus {
-    box-shadow: var(--wl-focus-ring-danger);
   }
 }

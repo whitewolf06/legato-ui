@@ -14,11 +14,6 @@
     color: var(--wl-text-3);
     cursor: pointer;
   }
-  .wl-select__clear:focus-visible,
-  .wl-autocomplete__clear:focus-visible {
-    outline: none;
-    box-shadow: var(--wl-focus-ring);
-  }
   .wl-autocomplete__clear {
     /* The adjacent dropdown shares a one-pixel border seam. */
     min-width: 25px;

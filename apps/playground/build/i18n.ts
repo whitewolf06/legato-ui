@@ -3,7 +3,7 @@ import VueI18nPlugin from "@intlify/unplugin-vue-i18n/vite";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { catalogTextKey, flattenCatalog } from "../src/i18n/catalog";
+import { catalogTextKey, flattenCatalog, localTextAliases } from "../src/i18n/catalog";
 
 const messagesDirectory = fileURLToPath(new URL("../src/i18n/messages/", import.meta.url)).split("\\").join("/");
 const virtualDirectory = fileURLToPath(new URL("../src/i18n/precompiled/", import.meta.url)).split("\\").join("/");
@@ -85,6 +85,13 @@ export function playgroundI18nPlugins(): Plugin[] {
           if (texts.has(hash) && texts.get(hash) !== text) this.error("Localization reverse lookup collision");
           texts.set(hash, text);
           aliases[hash] = key;
+        }
+      }
+      // Documentation already materializes this locale's text for copyable examples.
+      // Ship only foreign text and conflicts where the bilingual lookup must win.
+      if (namespace === "documentation") {
+        for (const [hash, key] of Object.entries(localTextAliases(catalog))) {
+          if (aliases[hash] === key) delete aliases[hash];
         }
       }
       const parameters = Object.fromEntries(Object.entries(catalog).flatMap(([key, text]) => {

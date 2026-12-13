@@ -1,6 +1,7 @@
 import { localizeDocumentation } from "../localize";
 
 export const releaseComponentDescriptions: Readonly<Record<string, string>> = localizeDocumentation({
+  WlMeter: "documentation.strings.meterGuide",
   WlList: "documentation.strings.collectionsListGuide",
   WlKbd: "documentation.strings.collectionsKbdGuide",
   WlSkipLink: "documentation.strings.collectionsSkipLinkGuide",
@@ -24,6 +25,11 @@ export const releaseComponentDescriptions: Readonly<Record<string, string>> = lo
 });
 
 export const releaseComponentAccessibility: Readonly<Record<string, readonly string[]>> = localizeDocumentation({
+  WlMeter: [
+    "documentation.strings.meterGuide",
+    "documentation.strings.meterKeyboard",
+    "documentation.strings.meterAdvice"
+  ],
   WlList: [
     "documentation.strings.collectionsListGuide",
     "documentation.strings.collectionsListKeyboard",

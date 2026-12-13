@@ -8,7 +8,7 @@ export { formatWlBytes, formatWlCount, formatWlNumber, formatWlPercent, wlPlural
 export type { WlByteFormatOptions, WlByteUnit, WlPluralForms } from "./format";
 export { getWlInitials } from "./initials";
 export { deepMerge } from "./merge";
-export { clamp, finiteOr, roundToStep, toPercent } from "./number";
+export { clamp, finiteOr, fromPercent, roundToStep, toPercent } from "./number";
 export { createWlLocaleFromIntl } from "../locale";
 export { getWlVirtualRange } from "./virtualRange";
 export type { WlVirtualRangeOptions } from "./virtualRange";

@@ -1,9 +1,9 @@
 # Legato UI public documentation
 
-## Public documentation and the 1.4.0 candidate
+## Public documentation
 
-The 1.4.0 documentation build covers 72 components, 587 design tokens, 113 SVG
-icons, four active themes and six copyable recipes. The gallery shows six interactive
+The 1.6.0 documentation covers 81 components, 587 design tokens, 118 SVG
+icons, four active themes and eight copyable recipes. The gallery shows six interactive
 projects, and four additional projects can be opened by direct link. Changelog
 reads the root CHANGELOG.md and marks prepared versions separately.
 Vue Router belongs to the Playground; the library keeps Vue as its only required peer.
@@ -17,8 +17,9 @@ and mobile after each deployment.
 The last Gavia release is [gavia-ui@1.1.0](https://www.npmjs.com/package/gavia-ui/v/1.1.0).
 Legato releases start at 1.2.0 under the npm name `legato-ui`.
 The first release, 0.7.0, was published on 2026-10-05 (Moscow).
-The home page uses `pnpm add legato-ui` for installation. The package name and version
-come from the [published package record](../../apps/playground/src/project/published-package.json).
+The home page uses `pnpm add legato-ui` for installation. Its version comes from
+[package.json](../../packages/ui-kit/package.json). The [published package record](../../apps/playground/src/project/published-package.json)
+tracks npm availability for installation instructions and online examples.
 [Publication and validation history](releases.md).
 
 ## Publication setup

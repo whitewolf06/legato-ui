@@ -12,7 +12,9 @@ const recipes = [
   { id: "Preferences", label: t("shell.design_system.RecipeGallery.text451"), description: t("shell.design_system.RecipeGallery.text452") },
   { id: "MaterialDetail", label: t("shell.design_system.RecipeGallery.text453"), description: t("shell.design_system.RecipeGallery.text454") },
   { id: "ProjectWizard", label: t("shell.design_system.RecipeGallery.text455"), description: t("shell.design_system.RecipeGallery.text456") },
-  { id: "AttachmentUpload", label: t("shell.design_system.RecipeGallery.text457"), description: t("shell.design_system.RecipeGallery.text458") }
+  { id: "AttachmentUpload", label: t("shell.design_system.RecipeGallery.text457"), description: t("shell.design_system.RecipeGallery.text458") },
+  { id: "HistoryChart", label: t("shell.design_system.RecipeGallery.history"), description: t("shell.design_system.RecipeGallery.historyGuide") },
+  { id: "EventLog", label: t("shell.design_system.RecipeGallery.log"), description: t("shell.design_system.RecipeGallery.logGuide") }
 ] as const;
 const modules = import.meta.glob<{ default: Component }>("./recipes/*.vue");
 const sources = import.meta.glob<string>("./recipes/*.vue", { query: "?raw", import: "default" });
@@ -32,6 +34,7 @@ const setupSource = t("shell.design_system.RecipeGallery.text459");
 </script>
 
 <template>
+  <slot :count="recipes.length"></slot>
   <div class="wl-stack" data-space="lg" data-testid="ds-recipes">
     <div
       class="wl-inline"

@@ -37,16 +37,22 @@
   .wl-switch-wrap:where([data-label-position="start"]) { flex-direction: row-reverse; }
   .wl-switch__spinner { width: 10px; height: 10px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: wl-spin .8s linear infinite; }
   .wl-slider-wrap {
+    --wl-slider-handle-size: var(--wl-slider-thumb);
+    --wl-slider-row-height: max(24px, calc(var(--wl-slider-handle-size) + 4px));
     position: relative;
-    padding-block-start: max(24px, calc(var(--wl-slider-thumb) + 4px));
+    padding-block-start: var(--wl-slider-row-height);
     width: 100%;
     max-width: var(--wl-slider-max-width);
+  }
+  /* Only the handles receive pointer events on the overlapping native inputs. */
+  .wl-slider-range {
+    --wl-slider-handle-size: max(24px, var(--wl-slider-thumb));
   }
   .wl-slider-range::before {
     content: "";
     position: absolute;
-    inset-inline: calc(var(--wl-slider-thumb) / 2);
-    inset-block-start: calc((max(24px, calc(var(--wl-slider-thumb) + 4px)) - var(--wl-slider-height)) / 2);
+    inset-inline: calc(var(--wl-slider-handle-size) / 2);
+    inset-block-start: calc((var(--wl-slider-row-height) - var(--wl-slider-height)) / 2);
     height: var(--wl-slider-height);
     border-radius: calc(var(--wl-slider-height) / 2);
     background: linear-gradient(to right, var(--wl-border) var(--wl-slider-start), var(--wl-accent) var(--wl-slider-start), var(--wl-accent) var(--wl-slider-end), var(--wl-border) var(--wl-slider-end));
@@ -54,15 +60,27 @@
   .wl-slider__input {
     position: absolute;
     inset-inline: 0;
-    inset-block-start: calc((max(24px, calc(var(--wl-slider-thumb) + 4px)) - var(--wl-slider-height)) / 2);
+    inset-block-start: calc((var(--wl-slider-row-height) - var(--wl-slider-height)) / 2);
     width: 100%;
   }
   .wl-slider__thumb {
+    inset-block-start: calc((var(--wl-slider-row-height) - var(--wl-slider-handle-size)) / 2);
+    height: var(--wl-slider-handle-size);
     background: transparent;
     pointer-events: none;
   }
-  .wl-slider__thumb::-webkit-slider-thumb { pointer-events: auto; }
-  .wl-slider__thumb::-moz-range-thumb { pointer-events: auto; }
+  .wl-slider__thumb::-webkit-slider-thumb {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: var(--wl-slider-handle-size);
+    height: var(--wl-slider-handle-size);
+  }
+  .wl-slider__thumb::-moz-range-thumb {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: var(--wl-slider-handle-size);
+    height: var(--wl-slider-handle-size);
+  }
   .wl-slider__marks {
     position: relative;
     display: grid;
@@ -70,7 +88,7 @@
     min-height: 1.8em;
     margin-block-start: 6px;
     /* Match the native thumb's travel; grid items reserve space for wrapped labels. */
-    margin-inline: calc(var(--wl-slider-thumb) / 2);
+    margin-inline: calc(var(--wl-slider-handle-size) / 2);
     font-size: var(--wl-type-small-size);
     color: var(--wl-text-muted);
   }
@@ -85,11 +103,11 @@
   }
   .wl-slider__mark:where([data-edge="start"]) {
     grid-column: 1;
-    transform: translateX(max(-50%, calc(var(--wl-slider-thumb) / -2)));
+    transform: translateX(max(-50%, calc(var(--wl-slider-handle-size) / -2)));
   }
   .wl-slider__mark:where([data-edge="end"]) {
     grid-column: 2;
-    transform: translateX(min(-50%, calc(var(--wl-slider-thumb) / 2 - 100%)));
+    transform: translateX(min(-50%, calc(var(--wl-slider-handle-size) / 2 - 100%)));
   }
   .wl-dialog--sm { width: min(100% - 32px, 400px); }
   .wl-dialog--md { width: min(100% - 32px, 640px); }

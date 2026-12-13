@@ -133,10 +133,10 @@ const tokenCode = t("shell.DesignSystem.text167");
         :breadcrumbs="[{ label: t('shell.DesignSystem.text170') }]"
       >
         <template #meta><div class="ds-metrics wl-inline" data-space="xl">
-          <span><strong>{{ wlManifest.length }}</strong> {{ t('shell.DesignSystem.text171') }}</span>
-          <span><strong>{{ wlDesignTokens.length }}</strong> {{ t('shell.DesignSystem.text172') }}</span>
-          <span><strong>{{ WL_ICON_NAMES.length }}</strong> {{ t('shell.DesignSystem.text173') }}</span>
-          <span><strong>{{ wlDesignThemes.length }}</strong> {{ t('shell.DesignSystem.text174') }}</span>
+          <span>{{ t('shell.DesignSystem.text171') }} <strong>{{ wlManifest.length }}</strong></span>
+          <span>{{ t('shell.DesignSystem.text172') }} <strong>{{ wlDesignTokens.length }}</strong></span>
+          <span>{{ t('shell.DesignSystem.text173') }} <strong>{{ WL_ICON_NAMES.length }}</strong></span>
+          <span>{{ t('shell.DesignSystem.text174') }} <strong>{{ wlDesignThemes.length }}</strong></span>
         </div></template>
       </PlaygroundPageHeader>
       <PageOutline class="ds-on-page" :headings="sections" :active-id="activeId" />
@@ -546,12 +546,13 @@ const tokenCode = t("shell.DesignSystem.text167");
         </section>
 
         <section id="ds-recipes" class="ds-section wl-stack" data-space="xl">
-          <div class="wl-stack" data-space="sm">
-            <p class="ds-eyebrow">{{ t('shell.DesignSystem.text276') }}</p>
-            <h2 class="wl-text-title">{{ t('shell.DesignSystem.text277') }}</h2>
-            <p class="wl-text-body wl-text-muted">{{ t('shell.DesignSystem.text278') }}</p>
-          </div>
-          <RecipeGallery />
+          <RecipeGallery v-slot="{ count }">
+            <div class="wl-stack" data-space="sm">
+              <p class="ds-eyebrow">{{ t('shell.DesignSystem.text276') }}</p>
+              <h2 class="wl-text-title">{{ t('shell.DesignSystem.text277') }} · {{ count }}</h2>
+              <p class="wl-text-body wl-text-muted">{{ t('shell.DesignSystem.text278') }}</p>
+            </div>
+          </RecipeGallery>
         </section>
         <section id="ds-stress" class="ds-section wl-stack" data-space="xl">
           <div class="wl-stack" data-space="sm">
@@ -632,7 +633,8 @@ const tokenCode = t("shell.DesignSystem.text167");
   color: var(--wl-text-muted);
 }
 .ds-metrics { color: var(--wl-text-muted); font-size: 12px; }
-.ds-metrics strong { color: var(--wl-text); font-size: 18px; margin-right: 4px; }
+.ds-metrics span { display: inline-flex; align-items: baseline; gap: 0.4rem; }
+.ds-metrics strong { color: var(--wl-text); font-size: 18px; }
 .ds-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 180px;

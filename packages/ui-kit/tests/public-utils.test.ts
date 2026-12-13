@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
-import { createWlLocaleFromIntl, deepMerge, formatWlDate, formatWlRelativeTime, getWlColorFromString, getWlContrastRatio, meetsWlContrast, mergeWlAttrs, normalizeWlHex, WL_STRING_COLOR_PALETTE } from "../src/utils";
+import { createWlLocaleFromIntl, deepMerge, formatWlDate, formatWlRelativeTime, fromPercent, getWlColorFromString, getWlContrastRatio, meetsWlContrast, mergeWlAttrs, normalizeWlHex, WL_STRING_COLOR_PALETTE } from "../src/utils";
 import { getWlFirstDayOfWeek, getWlMonthNames, getWlWeekdayNames, parseWlIsoDate, toWlIsoDate } from "../src/utils/date";
 import { createDateInputFormat, localizedDigits, normalizeDateInput } from "../src/utils/dateInputFormat";
 import { formatWlBytes, formatWlCount, formatWlNumber, formatWlPercent, wlPlural } from "../src/utils/format";
@@ -9,6 +9,22 @@ import { clamp, finiteOr, roundToStep, toPercent } from "../src/utils/number";
 import { createTimeInputFormat, timeInInterval, timeSeconds, timeValue } from "../src/utils/timeInputFormat";
 
 describe("pure public utilities", () => {
+  it("inverts bounded percentages across offsets and extreme finite endpoints", () => {
+    for (const value of [-40, -13, 0, 84, 120]) {
+      expect(fromPercent(toPercent(value, -40, 120), -40, 120)).toBeCloseTo(value);
+    }
+    const limit = Number.MAX_VALUE;
+    expect(fromPercent(50, -limit, limit)).toBe(0);
+    expect(fromPercent(25, -limit, limit)).toBeLessThan(0);
+    expect(fromPercent(100, -limit, 1)).toBe(1);
+    expect(fromPercent(-5, 30, 60)).toBe(30);
+    expect(fromPercent(101, 30, 60)).toBe(60);
+    expect(fromPercent(NaN, 30, 60)).toBe(30);
+    expect(fromPercent(25, 5, 5)).toBe(5);
+    expect(fromPercent(50, 20, 10)).toBe(20);
+    expect(fromPercent(90, NaN, 20)).toBe(0);
+    expect(fromPercent(90, -1, Infinity)).toBe(-1);
+  });
   it("shares opaque color normalization and WCAG thresholds without DOM", () => {
     expect(normalizeWlHex(" #aBc ")).toBe("#aabbcc");
     expect(normalizeWlHex("#abcdef80")).toBeNull();

@@ -17,6 +17,14 @@ export type WlAvatarPresence = "online" | "busy" | "offline";
 
 export type WlMultiSelectDisplay = "comma" | "chip";
 
+/** A named part of the slider scale. The upper bound is exclusive except at the slider maximum. */
+export interface WlSliderZone {
+  start: number;
+  end: number;
+  label: string;
+  tone?: WlTone;
+}
+
 /** DatePicker mode; single keeps the original ISO string model. */
 export type WlDatePickerSelectionMode = "single" | "range";
 /** Inclusive ISO range. A null end means the first date has been selected. */

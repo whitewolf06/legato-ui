@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expectInsetFocus } from "./field-focus";
 import { russianPlaygroundUrl } from "./playground-url";
 
 function docsUrl(baseURL: string | undefined, component: string): string {
@@ -17,6 +18,25 @@ test.beforeEach(async ({ page }) => {
 
 test.afterEach(async ({ page }) => {
   expect(errors.get(page), "Input documentation has no runtime errors").toEqual([]);
+});
+
+test("a clipped text field keeps its focus mark inside the border, including forced colors", async ({ page, baseURL }) => {
+  await page.goto(russianPlaygroundUrl(docsUrl(baseURL, "WlInput")), { waitUntil: "domcontentloaded" });
+  const input = page.locator(".docs-content .docs-example-stage .wl-input").first();
+  await input.evaluate((node) => {
+    node.parentElement!.style.overflow = "hidden";
+    node.parentElement!.style.padding = "0";
+  });
+  await input.click();
+  await expect(input).toBeFocused();
+  await expectInsetFocus(input);
+  await page.emulateMedia({ forcedColors: "active" });
+  await expect(input).toHaveCSS("outline-style", "solid");
+  await expect(input).toHaveCSS("outline-width", "2px");
+  await expect(input).toHaveCSS("outline-offset", "-2px");
+  await input.press("Tab");
+  await expect(input).not.toBeFocused();
+  await expect(input).toHaveCSS("outline-style", "none");
 });
 
 test("checkbox documentation demonstrates a real mixed group, labels, validation and disabled state", async ({ page, baseURL }) => {
@@ -72,6 +92,18 @@ test("multiselect documentation filters and selects with the keyboard, removes c
   await expect(example.getByRole("combobox", { name: "Недоступный мультивыбор", exact: true })).toBeDisabled();
 });
 
+async function expectActiveMarker(filter: Locator, option: Locator): Promise<void> {
+  await expect(filter).toBeFocused();
+  await expect(option).toHaveAttribute("data-active", "true");
+  await expect(filter).toHaveAttribute("aria-activedescendant", (await option.getAttribute("id"))!);
+  await expect(option).toHaveCSS("box-shadow", "none");
+  await expect(option).toHaveCSS("outline-style", "none");
+  await expect.poll(() => option.evaluate((node) => {
+    const marker = getComputedStyle(node, "::before");
+    return marker.content !== "none" && parseFloat(marker.borderInlineStartWidth) > 0 && parseFloat(marker.height) > 0;
+  })).toBe(true);
+}
+
 test("clearing a select removes the selection fill while keeping keyboard navigation", async ({ page, baseURL }) => {
   const url = new URL(russianPlaygroundUrl(docsUrl(baseURL, "WlSelect")));
   url.searchParams.set("theme", "legato");
@@ -81,6 +113,9 @@ test("clearing a select removes the selection fill while keeping keyboard naviga
   const list = page.getByRole("listbox");
   const team = list.getByRole("option", { name: "Команда", exact: true });
   await control.click();
+  const filter = page.getByRole("combobox", { name: "Фильтр", exact: true });
+  await expectInsetFocus(filter);
+  await expectActiveMarker(filter, team);
   await expect(team).toHaveAttribute("aria-selected", "true");
   const selectedFill = await team.evaluate((option) => getComputedStyle(option).backgroundColor);
 
@@ -89,15 +124,14 @@ test("clearing a select removes the selection fill while keeping keyboard naviga
   await control.click();
   await page.mouse.move(0, 0);
   await expect(list.getByRole("option", { selected: true })).toHaveCount(0);
-  await expect(team).toHaveAttribute("data-active", "true");
-  await expect(team).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(team).not.toHaveCSS("box-shadow", "none");
+  await expectActiveMarker(filter, team);
+  await expect(team).not.toHaveCSS("background-color", selectedFill);
   await team.hover();
   await expect(team).not.toHaveCSS("background-color", selectedFill);
 
-  const filter = page.getByRole("combobox", { name: "Фильтр", exact: true });
-  await expect(filter).toBeFocused();
   await filter.press("ArrowDown");
+  await expectActiveMarker(filter, list.getByRole("option", { name: "Личное" }));
+  await expect(team).toHaveAttribute("data-active", "false");
   await filter.press("Enter");
   await expect(control).toContainText("Личное");
 });
@@ -111,9 +145,15 @@ test("clearing all multiselect choices removes selection while keyboard navigati
   const list = page.getByRole("listbox");
   const design = list.getByRole("option", { name: "Дизайн", exact: true });
   const all = page.getByRole("checkbox", { name: "Выбрать всё", exact: true });
+  const filter = page.getByRole("combobox", { name: "Фильтр", exact: true });
+  await expectInsetFocus(filter);
+  await expectActiveMarker(filter, design);
   await expect(design).toHaveAttribute("aria-selected", "true");
   await expect(design.locator(".wl-multiselect__option-check")).toBeVisible();
-
+  await filter.press("ArrowDown");
+  await expectActiveMarker(filter, list.getByRole("option", { name: "Разработка" }));
+  await expect(design).toHaveAttribute("data-active", "false");
+  await filter.press("Home");
   await all.uncheck();
   await expect(list.locator('[aria-selected="true"]')).toHaveCount(0);
   await expect(preview.locator(".wl-multiselect__value-chip")).toHaveCount(0);
@@ -121,13 +161,38 @@ test("clearing all multiselect choices removes selection while keyboard navigati
   await expect(design).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(design).toHaveCSS("box-shadow", "none");
 
-  const filter = page.getByRole("combobox", { name: "Фильтр", exact: true });
   await filter.press("Home");
-  await expect(design).toHaveAttribute("data-active", "true");
-  await expect(design).not.toHaveCSS("box-shadow", "none");
+  await expectActiveMarker(filter, design);
   await filter.press("Enter");
   await expect(design).toHaveAttribute("aria-selected", "true");
   await expect(design.locator(".wl-multiselect__option-check")).toBeVisible();
+  await expectActiveMarker(filter, design);
+  await design.click();
+  await expect(design).toHaveAttribute("aria-selected", "false");
+  await expectActiveMarker(filter, design);
+  await filter.press("Enter");
+  await page.emulateMedia({ forcedColors: "active" });
+  await expect(filter).toHaveCSS("outline-style", "solid");
+  await expectActiveMarker(filter, design);
+  await filter.press("Escape");
+  await expect(preview.getByRole("combobox", { name: "Направления", exact: true })).toBeFocused();
+});
+
+test("unfiltered select controls keep their keyboard marker on the active option", async ({ page }) => {
+  await page.goto("/e2e.html?review-control-width", { waitUntil: "domcontentloaded" });
+  const group = page.getByTestId("control-width-fixture").locator('[data-fluid="false"]');
+  for (const name of ["Select", "Multiple"]) {
+    const field = group.getByRole("combobox", { name, exact: true });
+    await field.press("ArrowDown");
+    const active = page.getByRole("listbox").locator('[data-active="true"]');
+    await expect(field).toBeFocused();
+    await expect(active).not.toHaveCSS("box-shadow", "none");
+    await page.emulateMedia({ forcedColors: "active" });
+    await expect(active).toHaveCSS("outline-style", "solid");
+    await field.press("Escape");
+    await expect(field).toHaveAttribute("aria-expanded", "false");
+    await page.emulateMedia({ forcedColors: "none" });
+  }
 });
 
 test("file documentation preserves cancelled batches and enforces local upload rejection, removal and replacement", async ({ page, baseURL }) => {
@@ -211,8 +276,7 @@ test("autocomplete keeps one focus ring and anchors suggestions to the full chip
   const popup = page.locator(".wl-autocomplete-overlay:not([inert])");
   await button.click();
   await expect(input).toBeFocused();
-  await expect(input).toHaveCSS("outline-style", "none");
-  await expect(field).toHaveCSS("outline-style", "solid");
+  await expectInsetFocus(field);
 
   async function expectAligned() {
     await expect(popup).toBeVisible();
@@ -242,6 +306,7 @@ test("autocomplete keeps one focus ring and anchors suggestions to the full chip
   await expect(popup.getByRole("option")).toHaveCount(1);
   await field.locator(".wl-multiselect__chip-remove").click();
   await expect(input).toBeFocused();
+  await expectInsetFocus(field);
   await expect(input).toHaveValue("Ел");
   await expect(popup.getByRole("option")).toHaveCount(1);
 });
@@ -252,8 +317,7 @@ test("date picker fits and centers its grid as the field and viewport resize", a
   const field = page.locator(".docs-content .docs-example-stage").first().locator(".wl-dp");
   const panel = page.locator(".wl-dp__panel:not([inert])");
   await field.getByRole("button").click();
-  await expect(field).toHaveCSS("outline-style", "solid");
-  await expect(field).toHaveCSS("box-shadow", "none");
+  await expectInsetFocus(field);
   await expect(field.getByRole("button")).toHaveCSS("outline-style", "none");
   const resizeField = (width: number) => field.evaluate((node, pixels) => {
     node.style.width = pixels + "px";
@@ -281,4 +345,25 @@ test("date picker fits and centers its grid as the field and viewport resize", a
   await expect(panel).toHaveCSS("width", "264px");
   await expect(panel).toHaveCSS("left", "4px");
   expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+});
+
+test("date range focus follows the active endpoint without an outer ring @cross-browser", async ({ page, baseURL }) => {
+  await page.goto(russianPlaygroundUrl(docsUrl(baseURL, "WlDatePicker")), { waitUntil: "domcontentloaded" });
+  const range = page.getByTestId("docs-date-range");
+  const endpoints = range.locator(".wl-dp__input");
+  await expect(endpoints).toHaveCount(2);
+  const start = endpoints.first();
+  const end = endpoints.last();
+  await start.focus();
+  await expectInsetFocus(start);
+  await start.press("Tab");
+  await expect(end).toBeFocused();
+  await expectInsetFocus(end);
+  await expect(start).toHaveCSS("box-shadow", "none");
+  await expect(range).toHaveCSS("outline-style", "none");
+  expect(await range.evaluate((node) => getComputedStyle(node, "::after").boxShadow)).toBe("none");
+  await end.press("Shift+Tab");
+  await expect(start).toBeFocused();
+  await expectInsetFocus(start);
+  await expect(end).toHaveCSS("box-shadow", "none");
 });

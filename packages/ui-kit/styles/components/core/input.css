@@ -50,16 +50,8 @@
   .wl-input:hover {
     border-color: var(--wl-border-2);
   }
-  .wl-input:focus {
-    border-color: var(--wl-accent);
-    box-shadow: var(--wl-focus-ring);
-    outline: none;
-  }
   .wl-input.is-invalid {
     border-color: var(--wl-danger);
-  }
-  .wl-input.is-invalid:focus {
-    box-shadow: var(--wl-focus-ring-danger);
   }
   .wl-input:disabled,
   .wl-input.is-disabled {
@@ -80,6 +72,15 @@
     padding: 0 calc(14 * var(--wl-space-unit));
     font-size: var(--wl-scale-control-lg, var(--wl-component-control-font-size, 14.5px));
   }
+  /* Use a whole pixel for native editors. Fractional padding can put the
+     baseline and the adjacent icon on different rows after layout rounding. */
+  .wl-input:where(:not(.wl-input--sm, .wl-stepper__input, .wl-dp__input, .wl-time-picker__input, [type="number"])) {
+    line-height: 1.45;
+    padding-block-end: 1px;
+  }
+  /* Joined controls and their inner fields must use the same height scale. */
+  .wl-dp:where([data-density="compact"]),
+  .wl-autocomplete:where(.is-compact),
   .wl-input.is-compact {
     --wl-input-height: 34px;
     --wl-input-height-sm: 28px;

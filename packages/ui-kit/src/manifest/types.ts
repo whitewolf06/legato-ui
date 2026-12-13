@@ -74,6 +74,7 @@ export type WlComponentManifestDefinition = Omit<WlComponentManifest, "introduce
  * entry; source versioning and publication evidence remain separate.
  */
 export const WL_COMPONENT_INTRODUCED_IN: Readonly<Record<string, string>> = {
+  WlMeter: "1.6.0",
   WlList: "1.5.0",
   WlKbd: "1.5.0",
   WlSkipLink: "1.5.0",

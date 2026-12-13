@@ -9,12 +9,14 @@ async function geometry(fixture: Locator): Promise<void> {
     const range = root.classList.contains("wl-slider-range");
     const before = getComputedStyle(root, "::before");
     const trackY = range ? box.top + Number.parseFloat(before.top) + Number.parseFloat(before.height) / 2 : null;
-    const thumb = Number.parseFloat(getComputedStyle(root).getPropertyValue("--wl-slider-thumb"));
+    const preferred = Number.parseFloat(getComputedStyle(root).getPropertyValue("--wl-slider-thumb"));
+    const thumb = range ? Math.max(24, preferred) : preferred;
     const inputs = root instanceof HTMLInputElement ? [root] : [...root.querySelectorAll("input")];
     const next = element.querySelector("[data-after-slider]")?.getBoundingClientRect();
     return {
       name: element.getAttribute("data-slider-case"), left: box.left, right: box.right, bottom: box.bottom,
-      trackY, trackHeight: Number.parseFloat(before.height), nextTop: next?.top,
+      trackY, trackHeight: Number.parseFloat(before.height),
+      expectedThickness: Number.parseFloat(getComputedStyle(root).getPropertyValue("--wl-slider-height")), nextTop: next?.top,
       inputY: inputs.map((input) => {
         const r = input.getBoundingClientRect();
         return r.top + r.height / 2;
@@ -32,7 +34,8 @@ async function geometry(fixture: Locator): Promise<void> {
   for (const item of cases) {
     if (item.trackY !== null) {
       for (const center of item.inputY) expect(Math.abs(center - item.trackY), `${item.name}: thumb and track axis`).toBeLessThanOrEqual(0.5);
-      expect(item.trackHeight, `${item.name}: shared track thickness`).toBeCloseTo(item.inputHeight, 1);
+      expect(item.trackHeight, `${item.name}: shared track thickness`).toBeCloseTo(item.expectedThickness, 1);
+      expect(item.inputHeight, `${item.name}: handle hit area`).toBeGreaterThanOrEqual(24);
     }
     for (const mark of item.marks) {
       expect(mark.left, `${item.name}: ${mark.text} left bound`).toBeGreaterThanOrEqual(item.left - 0.5);
@@ -92,7 +95,7 @@ test("slider geometry preserves keyboard bounds, drag and model updates @cross-b
   await inputs.first().scrollIntoViewIfNeeded();
   const position = await inputs.first().evaluate((input) => {
     const box = input.getBoundingClientRect();
-    const thumb = Number.parseFloat(getComputedStyle(input).getPropertyValue("--wl-slider-thumb"));
+    const thumb = box.height;
     return { x: box.left + thumb / 2 + (box.width - thumb) * 0.2, y: box.top + box.height / 2,
       target: box.left + thumb / 2 + (box.width - thumb) * 0.45 };
   });

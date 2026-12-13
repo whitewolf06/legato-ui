@@ -12,6 +12,7 @@
 @import "./components/kbd.css";
 @import "./components/skip-link.css";
 @import "./components/relative-time.css";
+@import "./components/meter.css";
 @import "./components/splitter.css";
 @import "./components/date-time-picker-rules.css";
 @import "./components/tree-table-rules.css";

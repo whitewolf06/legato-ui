@@ -24,6 +24,8 @@
     font-size: var(--wl-component-control-font-size, 13.5px);
     font-weight: 500;
     color: var(--wl-text-2);
+    /* Balance the selection stroke without moving the label on activation. */
+    border-top: 2px solid transparent;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
     display: flex;
@@ -53,5 +55,33 @@
   }
   .wl-tabs__panels {
     padding: var(--wl-space-lg) 0;
+  }
+
+  .wl-tabs__list[data-wl-indicator] .wl-tab {
+    border-bottom-color: transparent;
+    transition-property: color;
+  }
+  .wl-tabs__list[data-wl-indicator] .wl-tabs__active-bar {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--wl-indicator-width);
+    height: 2px;
+    background: var(--wl-accent);
+    pointer-events: none;
+    transform: translate(var(--wl-indicator-x), calc(var(--wl-indicator-y) + var(--wl-indicator-height) - 2px));
+  }
+  .wl-tabs__list[data-wl-indicator][aria-orientation="vertical"] .wl-tabs__active-bar {
+    left: auto;
+    inset-inline-end: -1px;
+    width: 2px;
+    height: var(--wl-indicator-height);
+    transform: translateY(var(--wl-indicator-y));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wl-tabs__list[data-wl-indicator="moving"] .wl-tabs__active-bar {
+      transition: transform var(--wl-dur-2) var(--wl-ease), width var(--wl-dur-2) var(--wl-ease), height var(--wl-dur-2) var(--wl-ease);
+    }
   }
 }

@@ -10,13 +10,6 @@
     max-width: var(--wl-autocomplete-max-width);
     border-radius: var(--wl-input-radius);
   }
-  .wl-autocomplete:where(:has(.wl-input:focus, .wl-autocomplete__inner-input:focus)) {
-    outline: 2px solid var(--wl-focus-color);
-    outline-offset: 2px;
-  }
-  .wl-autocomplete:where(.is-invalid):where(:has(.wl-input:focus, .wl-autocomplete__inner-input:focus)) {
-    outline-color: var(--wl-focus-invalid-color);
-  }
   .wl-autocomplete__dropdown {
     display: inline-flex;
     align-items: center;

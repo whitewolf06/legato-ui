@@ -78,6 +78,7 @@ export const containersManifest = /* @__PURE__ */ defineComponentManifest([
         default: [],
         description: "WlTabItem[]: { key, label, icon?, count? }."
       },
+      { name: "animatedIndicator", type: "boolean", default: false, description: "Animate the indicator when the active item changes." },
       { name: "pt", type: "object", description: "Атрибуты внутренних элементов Legato UI." }
     ],
     slots: [{ name: "panel", description: "Содержимое панели; scope: { item }." }],

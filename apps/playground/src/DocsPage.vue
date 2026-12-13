@@ -500,9 +500,10 @@ onBeforeUnmount(() => {
               <p class="docs-eyebrow">{{ t('documentation.strings.s0855') }}</p>
               <h2 :id="componentsHeading.id" class="wl-text-heading">
                 <a :href="guideHref('components')" @click="navigateGuide($event, 'components')">{{ componentsHeading.title }}</a>
+                · {{ wlManifest.length }}
               </h2>
               <p class="wl-text-body wl-text-muted">
-                {{ t('documentation.strings.s0856') }} {{ wlManifest.length }} {{ t('documentation.strings.s0857') }}
+                {{ t('documentation.strings.s0856') }} {{ t('documentation.strings.s0857') }}
               </p>
             </div>
             <article class="docs-pilot-card wl-stack" data-space="md">

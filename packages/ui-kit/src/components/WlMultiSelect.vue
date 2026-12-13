@@ -222,7 +222,8 @@ function choose(index: number): void {
   model.value = selection.value.has(value)
     ? model.value.filter((current) => !sameOption(current, value))
     : [...model.value, value];
-  nextTick(() => control.value?.focus({ preventScroll: true }));
+  // The panel stays open, so the next keystroke should continue the search.
+  nextTick(() => (filterInput.value ?? control.value)?.focus({ preventScroll: true }));
 }
 function remove(value: WlOptionValue<Option, TResolver>): void {
   if (props.disabled) return;

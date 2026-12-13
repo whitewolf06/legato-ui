@@ -40,6 +40,48 @@
     color: var(--wl-text-muted);
     font-size: var(--wl-component-body-font-size, 13px);
   }
+  /* Let the host shrink independently of column widths, including in flex and grid panels. */
+  .wl-table--responsive {
+    min-inline-size: 0;
+    contain: inline-size;
+  }
+  .wl-table__table:where([data-stacked]),
+  .wl-table__table:where([data-stacked]) > :where(caption, thead, tbody) {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .wl-table__table:where([data-stacked]) > :where(tfoot) {
+    display: table;
+    width: 100%;
+  }
+  .wl-table__stack-header,
+  .wl-table__stack-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--wl-border);
+  }
+  .wl-table__stack-header:where(:not(:has(> th:not(.wl-sr-only)))) {
+    border-bottom: 0;
+  }
+  .wl-table__stack-header > :where(th:not(.wl-sr-only)),
+  .wl-table__stack-row > :where(td) {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    border-bottom: 0;
+    text-align: start;
+  }
+  .wl-table__stack-row > :where(td:not(.wl-table__selection, .wl-table__disclosure)) {
+    flex-basis: 100%;
+  }
+  .wl-table__stack-label {
+    display: block;
+    margin-block-end: var(--wl-space-xs);
+    color: var(--wl-text-muted);
+    font-size: var(--wl-component-label-font-size, 11.5px);
+    font-weight: 600;
+  }
   .wl-table__mask {
     position: absolute;
     inset: 0;
