@@ -9,7 +9,8 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 PRIMARY = "https://legato-ui.ru/"
-VERIFY = "yandex_4ebe5cdcb9707dc7.html"
+YANDEX_TOKEN = "4ebe5cdcb9707dc7"
+VERIFY = f"yandex_{YANDEX_TOKEN}.html"
 APPLICATIONS = {"dashboard", "product", "chat", "monitoring", "portfolio", "mail"}
 LEGACY_APPLICATIONS = {"dashboard", "board", "calendar", "orders", "settings"}
 SMOKE = ["", "ru/docs/", "docs/", "ru/docs/components/", "docs/components/",
@@ -21,6 +22,8 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.meta = {}
+        self.in_head = False
+        self.yandex_tokens = []
         self.anchors = []
         self.text = {"h1": [], "title": []}
         self.capture = None
@@ -29,10 +32,14 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "link":
+        if tag == "head":
+            self.in_head = True
+        elif tag == "link":
             self.links.append(a)
         elif tag == "meta":
             self.meta[a.get("property") or a.get("name")] = a.get("content")
+            if self.in_head and a.get("name") == "yandex-verification":
+                self.yandex_tokens.append(a.get("content"))
         elif tag == "a":
             self.anchors.append(a.get("href", ""))
         elif tag == "html":
@@ -45,6 +52,8 @@ class Page(HTMLParser):
             self.text[self.capture].append(value)
 
     def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
         if tag == self.capture:
             self.capture = None
 
@@ -67,6 +76,7 @@ def check(read, paths, release=None):
     for path in dict.fromkeys(paths):
         html = read(path)
         page = Page(html)
+        require(page.yandex_tokens == [YANDEX_TOKEN], path, "expected one Yandex verification meta tag in head")
         alias = "ru/docs/components/" if path == "ru/" else path
         url = urljoin(PRIMARY, alias)
         title = "".join(page.text["title"]).strip()
@@ -112,11 +122,13 @@ def check(read, paths, release=None):
     urls = {node.text for node in ET.fromstring(read("sitemap.xml")).findall("{*}url/{*}loc")}
     require(all(url and url.startswith(PRIMARY) for url in urls) and all(PRIMARY + path in urls for path in paths if path != "ru/"), "sitemap.xml", "incorrect canonical URLs")
     example_entry = read("examples/")
-    require('id="app-example"' in example_entry and Page(example_entry).meta.get("robots") == "noindex"
+    example = Page(example_entry)
+    require(example.yandex_tokens == [YANDEX_TOKEN], "examples/", "expected one Yandex verification meta tag in head")
+    require('id="app-example"' in example_entry and example.meta.get("robots") == "noindex"
             and PRIMARY + "examples/" not in urls, "examples/", "missing interactive entry or incorrect indexing")
     require(".project-preview" in read("project-previews/gallery.css"), "project-previews/gallery.css", "missing gallery style")
     require("Sitemap: " + PRIMARY + "sitemap.xml" in read("robots.txt"), "robots.txt", "missing sitemap")
-    require("Verification: 4ebe5cdcb9707dc7" in read(VERIFY), VERIFY, "wrong verification token")
+    require(f"Verification: {YANDEX_TOKEN}" in read(VERIFY), VERIFY, "wrong verification token")
     if release:
         require(json.loads(read("legato-release.json")).get("release") == release, "", "unexpected live release")
 

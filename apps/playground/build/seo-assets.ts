@@ -1,7 +1,7 @@
 import type { Plugin } from "vite";
 import { readdirSync, readFileSync } from "node:fs";
 import { documentationGuideSections } from "../src/documentation/guides";
-import { pagesAddress } from "./site-address";
+import { pagesAddress, primaryAddress } from "./site-address";
 
 export function documentationRoutes(components: readonly string[]): string[] {
   const pages = ["", "docs/", "docs/components/", "system/", "font/", "theme-builder/", "changelog/",
@@ -16,8 +16,13 @@ export function gaviaSeoAssets(base = pagesAddress, mode = "production", noindex
   return {
     name: "gavia-seo-assets",
     transformIndexHtml: { order: "pre", handler(html) {
-      return html.split("__LEGATO_PUBLIC_URL__").join(base)
+      const page = html.split("__LEGATO_PUBLIC_URL__").join(base)
         .replace("<!-- site-index-policy -->", noindex ? '<meta name="robots" content="noindex,follow">' : "");
+      if (mode !== "site" || base !== primaryAddress) return page;
+      return {
+        html: page,
+        tags: [{ tag: "meta", attrs: { name: "yandex-verification", content: "4ebe5cdcb9707dc7" }, injectTo: "head-prepend" }]
+      };
     } },
     configResolved(config) { deploymentBase = config.base; },
     generateBundle() {
