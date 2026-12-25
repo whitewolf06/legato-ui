@@ -580,6 +580,7 @@
       "invalid": "boolean",
       "alpha": "boolean",
       "custom": "boolean",
+      "motion": "boolean",
       "pt": "WlPt<\"colorpicker\">",
       "paletteLabel": "string",
       "inputLabel": "string"
@@ -609,24 +610,25 @@
       "disabled": false,
       "invalid": false,
       "alpha": false,
-      "custom": false
+      "custom": true
     },
     "required": [],
     "descriptions": {
       "modelValue": "Normalized lowercase hex; alpha mode includes the final opacity byte.",
       "swatches": "Palette HEX colours.",
-      "size": "Colour swatch size.",
+      "size": "Field and swatch size.",
       "disabled": "Disables the palette and input.",
       "invalid": "External error state.",
       "alpha": "Enable an alpha channel in the selected color.",
-      "custom": "Allow entering a custom color beyond the swatch palette.",
+      "custom": "Show the gradient and hue slider alongside the swatches.",
+      "motion": "Animate the color panel according to WlConfig.motion unless overridden.",
       "pt": "Attributes and callbacks for the component's documented pass-through sections.",
       "paletteLabel": "Accessible colour list name.\nDefaults to WlConfig.locale.colorPalette (English when unconfigured).",
       "inputLabel": "Accessible HEX field name.\nDefaults to WlConfig.locale.colorHex (English when unconfigured)."
     },
     "slotDescriptions": {},
     "eventDescriptions": {
-      "update:modelValue": "New normalised #rrggbb colour."
+      "update:modelValue": "Normalized #rrggbb, or #rrggbbaa with alpha enabled."
     }
   },
   "WlCommandPalette": {

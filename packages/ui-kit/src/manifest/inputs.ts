@@ -467,13 +467,13 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
   {
     name: "WlColorPicker",
     category: "inputs",
-    description: "Выбор цвета из палитры или по HEX-коду. Значение приводится к #rrggbb в нижнем регистре.",
+    description: "Нажмите на поле, чтобы выбрать цвет на градиенте или из палитры. Если знаете HEX-код, введите его сразу.",
     props: [
       {
         name: "modelValue",
         type: "string",
         default: "",
-        description: "Текущий цвет: #rgb или #rrggbb. Приводится к #rrggbb."
+        description: "Цвет в формате #rgb или #rrggbb. С alpha можно также передать #rgba или #rrggbbaa."
       },
       {
         name: "swatches",
@@ -494,7 +494,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
         ],
         description: "Hex-цвета палитры."
       },
-      { name: "size", type: "enum", default: "md", values: WL_COLOR_PICKER_SIZES, description: "Размер образцов цвета." },
+      { name: "size", type: "enum", default: "md", values: WL_COLOR_PICKER_SIZES, description: "Размер поля и образцов цвета." },
       { name: "disabled", type: "boolean", default: false, description: "Отключает палитру и ввод." },
       { name: "invalid", type: "boolean", default: false, description: "Внешнее состояние ошибки." },
       { name: "paletteLabel", type: "string", description: "Accessible color list name; falls back to WlConfig.locale.colorPalette (Palette in English)." },
@@ -502,7 +502,7 @@ export const inputsManifest = /* @__PURE__ */ defineComponentManifest([
     ],
     slots: [],
     emits: [
-      { name: "update:modelValue", payload: "string", description: "Новый нормализованный цвет #rrggbb." }
+      { name: "update:modelValue", payload: "string", description: "Цвет в нижнем регистре. Формат #rrggbb, с alpha — #rrggbbaa." }
     ],
     model: { name: "modelValue", type: "string", description: "Через modelValue + update:modelValue (default \"\")." }
   },

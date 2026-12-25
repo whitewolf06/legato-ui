@@ -5,9 +5,15 @@
 import { computed, nextTick, ref, useAttrs, watch } from "vue";
 import type { WlPt } from "../pt-types";
 import type { WlColorPickerSize } from "../types";
-import { mergeWlAttrs, useWlLocale, useWlPt } from "../config";
+import { mergeWlAttrs, useWlLocale, useWlMotion, useWlPt } from "../config";
+import { useAnchoredOverlay } from "../utils/anchoredOverlay";
 import { normalizePickerColor, pickerHex, pickerHsva, type PickerHsva } from "../utils/colorPicker";
 import { getWlControlProps, splitInputAttrs } from "../utils/inputAttrs";
+import { getFocusableElements } from "../utils/overlayLifecycle";
+import { markOverlayLeaving, restoreOverlayEntering } from "../utils/overlayTransition";
+import { useWlHydrationId } from "../utils/useWlId";
+import ColorPickerControls from "./internal/ColorPickerControls.vue";
+
 defineOptions({ inheritAttrs: false });
 /** Kit accent / success / warn / danger + gray ramp (foundation hexes).
  *  Inlined into withDefaults — defineProps cannot reference local variables. */
@@ -18,7 +24,7 @@ const props = withDefaults(
     /** Palette HEX colours. */
     swatches?: readonly string[];
     /**
-     * Colour swatch size.
+     * Field and swatch size.
      * @default "md"
      */
     size?: WlColorPickerSize;
@@ -38,10 +44,12 @@ const props = withDefaults(
      */
     alpha?: boolean;
     /**
-     * Allow entering a custom color beyond the swatch palette.
-     * @default false
+     * Show the gradient and hue slider alongside the swatches.
+     * @default true
      */
     custom?: boolean;
+    /** Animate the color panel according to WlConfig.motion unless overridden. */
+    motion?: boolean;
     /** Attributes and callbacks for the component's documented pass-through sections. */
     pt?: WlPt<"colorpicker">;
     /**
@@ -76,12 +84,14 @@ const props = withDefaults(
     size: "md",
     disabled: false,
     invalid: false,
-    alpha: false, custom: false
+    alpha: false,
+    custom: true,
+    motion: undefined
   }
 );
 
 const emit = defineEmits<{
-  /** New normalised #rrggbb colour. */
+  /** Normalized #rrggbb, or #rrggbbaa with alpha enabled. */
   "update:modelValue": [value: string];
 }>();
 
@@ -91,95 +101,116 @@ const section = useWlPt("colorpicker", computed(() => props.pt));
 const attrGroups = computed(() => splitInputAttrs(attrs));
 const inputAttrs = computed(() => mergeWlAttrs(attrGroups.value.inputAttrs, section("input")));
 const controlProps = computed(() => getWlControlProps(inputAttrs.value));
-const readonly = computed(() => {
-  const value = inputAttrs.value.readonly ?? inputAttrs.value.readOnly;
-  return value !== undefined && value !== null && value !== false;
-});
+const locked = computed(() => props.disabled || controlProps.value.readonly);
 const hexLabel = computed(() => controlProps.value.ariaLabel
   ?? (controlProps.value.ariaLabelledby ? undefined : props.inputLabel ?? locale.value.colorHex));
-function normalizeHex(value: string): string | null {
-  return normalizePickerColor(value, props.alpha);
-}
-
-const normalizedValue = computed(() => normalizeHex(props.modelValue));
-
-function isSelected(hex: string): boolean {
-  const n = normalizeHex(hex);
-  return n !== null && n === normalizedValue.value;
-}
-
-function select(hex: string): void {
-  if (props.disabled || readonly.value) return;
-  const n = normalizeHex(hex);
-  if (!n) return;
-  draftInvalid.value = false;
-  draft.value = n;
-  hsva.value = pickerHsva(n);
-  emit("update:modelValue", n);
-}
-
-/* Hex text input: drafts validate on every keystroke; only valid
-   normalized values are emitted, bad input just flags the field. */
-const draft = ref(props.modelValue);
+const paletteName = computed(() => props.paletteLabel ?? locale.value.colorPalette);
+const uid = useWlHydrationId();
+const panelId = "wl-color-panel-" + uid;
+const motion = useWlMotion(computed(() => props.motion));
+const control = ref<HTMLInputElement | null>(null);
+const { anchor, panel, visible, style, show, hide } = useAnchoredOverlay({
+  width: { min: 268, max: 268 }, offset: 6
+});
+const hasPanel = computed(() => props.custom || props.alpha || props.swatches.length > 0);
+const draft = ref("");
 const draftInvalid = ref(false);
 const isInvalid = computed(() => props.invalid || draftInvalid.value);
 const focusedIndex = ref(0);
-const hsva = ref<PickerHsva>(pickerHsva(props.modelValue));
-const channels = computed(() => [
-  ...(props.custom
-    ? [
-        { key: "h" as const, label: locale.value.colorHue, value: hsva.value.h, max: 360 },
-        { key: "s" as const, label: locale.value.colorSaturation, value: hsva.value.s * 100, max: 100 },
-        { key: "v" as const, label: locale.value.colorValue, value: hsva.value.v * 100, max: 100 }
-      ]
-    : []),
-  ...(props.alpha ? [{ key: "a" as const, label: locale.value.colorAlpha, value: hsva.value.a * 100, max: 100 }] : [])
-]);
-function changeChannel(key: keyof PickerHsva, event: Event): void {
-  const target = event.target as HTMLInputElement;
-  if (props.disabled || readonly.value || target.disabled) return;
-  const value = Number(target.value);
-  if (!Number.isFinite(value)) return;
-  hsva.value = { ...hsva.value, [key]: key === "h" ? Math.max(0, Math.min(360, value)) : Math.max(0, Math.min(100, value)) / 100 };
-  const hex = pickerHex(hsva.value, props.alpha);
-  draft.value = hex;
-  draftInvalid.value = false;
-  emit("update:modelValue", hex);
+const hsva = ref<PickerHsva>(pickerHsva(props.modelValue || "#ff0000"));
+const selected = computed(() => normalizePickerColor(draft.value, props.alpha)
+  ?? normalizePickerColor(props.modelValue, props.alpha));
+
+function isSelected(hex: string): boolean {
+  return selected.value !== null && normalizePickerColor(hex, props.alpha) === selected.value;
 }
 
-watch(
-  [() => props.modelValue, () => props.alpha],
-  ([value, alpha], previous) => {
-    if (!previous || alpha !== previous[1] || normalizeHex(value) !== normalizeHex(draft.value)) hsva.value = pickerHsva(value);
-    draft.value = value;
-    draftInvalid.value = false;
-    const selected = props.swatches.findIndex((swatch) => isSelected(swatch));
-    if (selected >= 0) focusedIndex.value = selected;
-  },
-  { immediate: true }
-);
+function select(hex: string): void {
+  const value = normalizePickerColor(hex, props.alpha);
+  if (locked.value || !value) return;
+  draftInvalid.value = false;
+  draft.value = value;
+  hsva.value = pickerHsva(value);
+  emit("update:modelValue", value);
+}
 
-watch(
-  () => props.swatches.length,
-  (length) => {
-    focusedIndex.value = Math.min(focusedIndex.value, Math.max(0, length - 1));
-  }
-);
+function changeColor(color: PickerHsva): void {
+  if (locked.value) return;
+  hsva.value = color;
+  draft.value = pickerHex(color, props.alpha);
+  draftInvalid.value = false;
+  emit("update:modelValue", draft.value);
+}
 
-function onInput(): void {
-  if (props.disabled || readonly.value) return;
-  if (draft.value.trim() === "") {
-    draftInvalid.value = false;
-    return;
+watch([() => props.modelValue, () => props.alpha], ([value, alpha], previous) => {
+  const next = normalizePickerColor(value, alpha);
+  // A model echo must not round the pointer position, lose hue at black or expand a short HEX mid-keystroke.
+  if (next && alpha === previous?.[1] && next === normalizePickerColor(draft.value, alpha)) return;
+  draft.value = next ?? normalizePickerColor(value, true)?.slice(0, 7) ?? value;
+  draftInvalid.value = false;
+  // With no selection, moving just the hue bar should already produce a visible color.
+  hsva.value = pickerHsva(draft.value || "#ff0000");
+}, { immediate: true });
+
+watch([selected, () => props.swatches], () => {
+  const index = props.swatches.findIndex(isSelected);
+  focusedIndex.value = index >= 0 ? index : Math.min(focusedIndex.value, Math.max(0, props.swatches.length - 1));
+}, { immediate: true, deep: true });
+
+watch([locked, hasPanel], () => {
+  if (locked.value || !hasPanel.value) hide();
+});
+
+function onInput(event: Event): void {
+  if (locked.value) return;
+  draft.value = (event.target as HTMLInputElement).value;
+  const value = normalizePickerColor(draft.value, props.alpha);
+  draftInvalid.value = Boolean(draft.value.trim()) && !value;
+  if (value) {
+    hsva.value = pickerHsva(value);
+    emit("update:modelValue", value);
   }
-  const n = normalizeHex(draft.value);
-  if (n) {
-    draftInvalid.value = false;
-    hsva.value = pickerHsva(n);
-    emit("update:modelValue", n);
-  } else {
-    draftInvalid.value = true;
+}
+
+function finishInput(): void {
+  draft.value = normalizePickerColor(draft.value, props.alpha) ?? draft.value;
+}
+
+function open(focusPanel: boolean): void {
+  if (locked.value || !hasPanel.value) return;
+  if (!visible.value) show();
+  if (focusPanel) void nextTick(() => getFocusableElements(panel.value)[0]?.focus({ preventScroll: true }));
+}
+
+function close(): void {
+  hide();
+  control.value?.focus({ preventScroll: true });
+}
+
+function onFieldKeydown(event: KeyboardEvent): void {
+  if (event.key === "ArrowDown" || event.key === "F4") {
+    if (hasPanel.value && !locked.value) {
+      event.preventDefault();
+      open(true);
+    }
+  } else if (visible.value && event.key === "Enter") {
+    event.preventDefault();
+    finishInput();
+    hide();
+  } else if (event.key === "Tab") hide();
+}
+
+function onPanelTab(event: KeyboardEvent): void {
+  const items = getFocusableElements(panel.value);
+  if (event.target === (event.shiftKey ? items[0] : items[items.length - 1])) {
+    event.preventDefault();
+    close();
   }
+}
+
+function leave(event: FocusEvent): void {
+  const next = event.relatedTarget;
+  if (next instanceof Node && !anchor.value?.contains(next) && !panel.value?.contains(next)) hide();
 }
 
 async function onSwatchKeydown(event: KeyboardEvent, index: number): Promise<void> {
@@ -207,74 +238,115 @@ async function onSwatchKeydown(event: KeyboardEvent, index: number): Promise<voi
 
 <template>
   <div
+    ref="anchor"
     v-bind="mergeWlAttrs(section('root'), attrGroups.rootAttrs)"
     class="wl-color-picker"
     :class="{ 'is-disabled': disabled, 'is-invalid': isInvalid }"
     data-wl="color-picker"
+    :data-wl-uid="uid"
     :data-size="size"
     :data-disabled="disabled || undefined"
     :data-invalid="isInvalid || undefined"
+    :data-open="visible || undefined"
+    @focusout="leave"
   >
-    <div
-      v-bind="section('grid')"
-      class="wl-color-picker__grid"
-      role="listbox"
-      :aria-label="paletteLabel ?? locale.colorPalette"
-      :aria-disabled="disabled || undefined"
-    >
-      <button
-        v-for="(hex, index) in swatches"
-        :key="hex"
-        v-bind="section('swatch', { selected: isSelected(hex), disabled: disabled })"
-        type="button"
-        role="option"
-        class="wl-color-picker__sw"
-        :class="{ 'is-selected': isSelected(hex) }"
-        :style="{ background: hex }"
-        :aria-selected="isSelected(hex)"
-        :disabled="disabled || readonly"
-        :tabindex="index === focusedIndex ? 0 : -1"
-        :aria-label="hex"
-        :title="hex"
-        @click="select(hex)"
-        @focus="focusedIndex = index"
-        @keydown="onSwatchKeydown($event, index)"
-      ></button>
-    </div>
     <input
+      ref="control"
       v-bind="inputAttrs"
-      v-model="draft"
+      :value="draft"
       class="wl-color-picker__hex"
       :class="{ 'is-invalid': isInvalid }"
       :aria-invalid="isInvalid || undefined"
       :aria-label="hexLabel"
+      :aria-haspopup="hasPanel ? 'dialog' : undefined"
+      :aria-controls="visible ? panelId : undefined"
+      :aria-keyshortcuts="hasPanel ? 'ArrowDown F4' : undefined"
       :disabled="disabled"
       :placeholder="alpha ? '#000000ff' : '#000000'"
       spellcheck="false"
       autocomplete="off"
       @input="onInput"
+      @blur="finishInput"
+      @click="open(false)"
+      @keydown="onFieldKeydown"
     />
-    <div v-if="channels.length" v-bind="section('controls')" class="wl-color-picker__controls">
-      <label
-        v-for="channel in channels"
-        :key="channel.key"
-        v-bind="section('channel')"
-        class="wl-color-picker__channel"
+    <span
+      v-bind="section('preview')"
+      class="wl-color-picker__preview"
+      :style="{ '--wl-picker-color': selected ?? 'transparent' }"
+      aria-hidden="true"
+    ></span>
+    <button
+      v-if="hasPanel"
+      v-bind="section('trigger')"
+      type="button"
+      class="wl-color-picker__trigger"
+      :disabled="locked"
+      :aria-label="paletteName"
+      aria-haspopup="dialog"
+      :aria-expanded="visible"
+      :aria-controls="visible ? panelId : undefined"
+      @click="visible ? close() : open(true)"
+    ></button>
+    <Teleport to="body">
+      <Transition
+        name="wl-pop-motion"
+        :css="motion"
+        @before-leave="markOverlayLeaving"
+        @before-enter="restoreOverlayEntering"
+        @leave-cancelled="restoreOverlayEntering"
       >
-        <span v-bind="section('channelLabel')">{{ channel.label }}</span>
-        <input
-          v-bind="section('channelInput')"
-          class="wl-color-picker__channel-input"
-          type="range"
-          :min="0"
-          :max="channel.max"
-          :step="0.1"
-          :value="channel.value"
-          :disabled="disabled || readonly"
-          :data-channel="channel.key"
-          @input="changeChannel(channel.key, $event)"
-        />
-      </label>
-    </div>
+        <!-- Tab at a portal boundary returns to the field instead of jumping to the end of body. -->
+        <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -->
+        <div
+          v-if="visible"
+          :id="panelId"
+          ref="panel"
+          v-bind="section('panel')"
+          class="wl-color-picker__panel"
+          :data-size="size"
+          :style="style"
+          role="dialog"
+          :aria-label="paletteName"
+          @focusout="leave"
+          @keydown.tab="onPanelTab"
+        >
+          <ColorPickerControls
+            v-if="custom || alpha"
+            :value="hsva"
+            :custom="custom"
+            :alpha="alpha"
+            :pt="pt"
+            @change="changeColor"
+          />
+          <div
+            v-if="swatches.length"
+            v-bind="section('grid')"
+            class="wl-color-picker__grid"
+            role="listbox"
+            :aria-label="paletteName"
+          >
+            <button
+              v-for="(hex, index) in swatches"
+              :key="index"
+              v-bind="section('swatch', { selected: isSelected(hex), disabled })"
+              type="button"
+              role="option"
+              class="wl-color-picker__sw"
+              :class="{ 'is-selected': isSelected(hex) }"
+              :style="{ backgroundColor: hex }"
+              :aria-selected="isSelected(hex)"
+              :disabled="locked"
+              :tabindex="index === focusedIndex ? 0 : -1"
+              :aria-label="hex"
+              :title="hex"
+              @click="select(hex)"
+              @focus="focusedIndex = index"
+              @keydown="onSwatchKeydown($event, index)"
+            ></button>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>

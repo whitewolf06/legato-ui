@@ -42,6 +42,30 @@ async function expectKeyboardFocus(option: Locator) {
   await expect(option).toHaveCSS("box-shadow", /inset/);
 }
 
+test("the color square, hue strip and opacity track update the same HEX field", async ({ page }) => {
+  await page.goto("/?view=docs&component=WlColorPicker&theme=legato");
+  const picker = page.locator('[data-wl="color-picker"]').first();
+  const field = picker.getByRole("textbox");
+  await field.fill("#ff000080");
+  await field.press("ArrowDown");
+  const panel = page.getByRole("dialog").filter({ has: page.locator(".wl-color-picker__plane") });
+  const plane = panel.locator(".wl-color-picker__plane");
+  await expect(plane).toBeVisible();
+  await plane.click();
+  await expect(field).toHaveValue("#80404080");
+  const hue = panel.locator('[data-channel="h"]');
+  const alpha = panel.locator('[data-channel="a"]');
+  await hue.press("Home");
+  await hue.press("ArrowDown");
+  await expect(hue).toHaveValue("1");
+  await alpha.press("End");
+  await expect(field).toHaveValue(/ff$/);
+  await alpha.press("Home");
+  await expect(field).toHaveValue(/00$/);
+  await page.keyboard.press("Escape");
+  await expect(field).toBeFocused();
+});
+
 for (const theme of playgroundThemes) {
   test(`${theme} color selection stays inside a clipped palette and remains distinct from keyboard focus`, async ({ page }) => {
     await page.goto("/?view=docs&component=WlColorPicker&theme=" + theme);
@@ -50,21 +74,25 @@ for (const theme of playgroundThemes) {
     for (const size of ["sm", "md"]) {
       const picker = examples.locator(`[data-wl="color-picker"][data-size="${size}"]`).first();
       const field = picker.getByRole("textbox");
-      const palette = picker.getByRole("listbox");
+      await field.fill("#2563eb");
+      await expectInsetFocus(field);
+      await field.press("ArrowDown");
+      const panel = page.getByRole("dialog").filter({ has: page.locator(".wl-color-picker__grid") });
+      const palette = panel.getByRole("listbox");
       await palette.evaluate((node) => {
         node.style.overflow = "hidden";
         node.style.padding = "0";
-        node.style.width = "max-content";
       });
       const first = palette.getByRole("option").first();
       const light = palette.getByRole("option", { name: "#f7f7f8" });
       const dark = palette.getByRole("option", { name: "#22252b" });
-      await field.fill("#2563eb");
-      await expectInsetFocus(field);
       await expectSelected(first);
       await expect(first).toHaveCSS("box-shadow", "none");
       await expect(first).toHaveCSS("outline-style", "none");
-      await field.press("Shift+Tab");
+      await expect(panel.locator('[data-channel="s"]')).toBeFocused();
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
       await expectKeyboardFocus(first);
       await expectSelected(first);
       await first.press("End");
@@ -87,9 +115,12 @@ for (const theme of playgroundThemes) {
       await expectSelected(dark);
       await dark.press("Tab");
       await expect(field).toBeFocused();
-      await expect(dark).toHaveCSS("outline-style", "none");
-      await expect(dark).toHaveCSS("box-shadow", "none");
+      await expect(panel).toHaveCount(0);
+      await field.press("ArrowDown");
       await expectSelected(dark);
+      await page.keyboard.press("Escape");
+      await expect(field).toBeFocused();
+      await expect(panel).toHaveCount(0);
       await page.emulateMedia({ forcedColors: "none" });
     }
   });

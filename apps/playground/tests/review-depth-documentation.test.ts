@@ -45,6 +45,9 @@ describe("review depth documentation contracts", () => {
     const name = filename.replace(/\.vue$/, "");
     const source = readFileSync(components + filename, "utf8");
     const sections = usedSections(source);
+    if (name === "WlColorPicker") {
+      sections.push(...usedSections(readFileSync(components + "internal/ColorPickerControls.vue", "utf8")));
+    }
     if (name === "WlMenu" || name === "WlContextMenu") {
       sections.push(...usedSections(readFileSync(components + "internal/MenuPanel.vue", "utf8"), name === "WlContextMenu" ? "menuPt." : ""));
     }

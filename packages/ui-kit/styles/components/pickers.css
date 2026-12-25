@@ -28,19 +28,124 @@
   }
 
   .wl-color-picker__controls {
+    position: relative;
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: var(--wl-space-md);
+    direction: ltr;
+    forced-color-adjust: none;
   }
-
+  .wl-color-picker__plane {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: var(--wl-radius-sm);
+    background:
+      linear-gradient(to top, #000, transparent),
+      linear-gradient(to right, #fff, transparent),
+      var(--wl-picker-hue);
+    box-shadow: inset 0 0 0 1px var(--wl-ink-a08);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+  }
+  .wl-color-picker__point,
+  .wl-color-picker__channel:where([data-axis="h"], [data-axis="a"])::after {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #0004, 0 1px 4px #0006;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .wl-color-picker__point {
+    left: var(--wl-picker-x);
+    top: var(--wl-picker-y);
+    background: var(--wl-picker-color);
+  }
   .wl-color-picker__channel {
-    display: grid;
-    gap: 0.25rem;
-    color: var(--wl-text);
-    font-size: var(--wl-component-label-font-size, 0.8125rem);
+    position: relative;
+    display: block;
+    cursor: pointer;
+    touch-action: none;
   }
-
+  .wl-color-picker__label,
+  .wl-color-picker__channel:where([data-axis="s"], [data-axis="v"]) {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .wl-color-picker__channel:where([data-axis="h"], [data-axis="a"])::before {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+  }
+  .wl-color-picker__channel:where([data-axis="h"])::before {
+    inset: 0 5px;
+    background: linear-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  }
+  .wl-color-picker__channel:where([data-axis="h"])::after {
+    left: 50%;
+    top: var(--wl-picker-tone);
+    background: var(--wl-picker-hue);
+  }
+  .wl-color-picker__channel:where([data-axis="a"]) {
+    grid-column: 1;
+    height: 24px;
+  }
+  .wl-color-picker__channel:where([data-axis="a"])::before {
+    inset: 5px 0;
+    background: linear-gradient(to right, transparent, var(--wl-picker-color)), var(--wl-picker-checks);
+  }
+  .wl-color-picker__channel:where([data-axis="a"])::after {
+    left: var(--wl-picker-alpha);
+    top: 50%;
+    background-color: var(--wl-picker-color);
+  }
+  .wl-color-picker__percent {
+    align-self: center;
+    justify-self: center;
+    font: 12px var(--wl-mono);
+    color: var(--wl-text-2);
+    forced-color-adjust: auto;
+  }
   .wl-color-picker__channel-input {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
     width: 100%;
-    accent-color: var(--wl-accent);
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: inherit;
+    touch-action: none;
+    appearance: none;
+  }
+  .wl-color-picker__channel-input:where([data-channel="h"]) {
+    writing-mode: vertical-lr;
+  }
+  /* The drawn handle follows the full track, including the two end stops. */
+  .wl-color-picker__channel-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1px;
+    height: 1px;
+  }
+  .wl-color-picker__channel-input::-moz-range-thumb {
+    width: 1px;
+    height: 1px;
+    border: 0;
+  }
+  .wl-color-picker__controls:has(:is([data-channel="s"], [data-channel="v"]):focus-visible) > .wl-color-picker__plane,
+  .wl-color-picker__channel:where([data-axis="h"], [data-axis="a"]):has(:focus-visible)::before {
+    outline: 2px solid var(--wl-focus-color);
+    outline-offset: 3px;
   }
 }

@@ -7,6 +7,8 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
+- WlColorPicker now opens a gradient, hue slider and swatches from a compact HEX field. Use `alpha` for opacity and `:custom="false"` to keep just the swatches and HEX input.
+
 ## 1.6.0 — 2026-12-13
 
 - Increased the hit area of field actions and range slider handles to at least 24 pixels. The visible track keeps its original thickness.

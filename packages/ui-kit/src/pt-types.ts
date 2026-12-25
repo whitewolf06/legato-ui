@@ -196,6 +196,10 @@ export interface WlPtMap<TOpen extends boolean = true> {
   }, TOpen>;
   colorpicker?: Sections<{
     root: WlPtSection;
+    trigger: WlPtSection;
+    preview: WlPtSection;
+    panel: WlPtSection;
+    plane: WlPtSection;
     grid: WlPtSection;
     swatch: WlPtSection;
     input: WlPtSection;

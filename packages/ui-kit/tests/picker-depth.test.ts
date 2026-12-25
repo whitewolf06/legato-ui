@@ -202,8 +202,9 @@ describe("ColorPicker alpha and HSV", () => {
     expect(input.element.readOnly).toBe(true);
     expect(wrapper.findAll("button, input[type=range]").every((control) => (control.element as HTMLInputElement).disabled)).toBe(true);
     await input.setValue("#00ff0080");
-    await wrapper.get('[data-channel="h"]').setValue("120");
+    await input.trigger("keydown", { key: "ArrowDown" });
     await wrapper.get("button").trigger("click");
+    expect(document.querySelector(".wl-color-picker__panel")).toBeNull();
     expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
@@ -218,8 +219,12 @@ describe("ColorPicker alpha and HSV", () => {
   });
 
   it("edits HSV and opacity through labelled native sliders and reacts to external colors", async () => {
-    const wrapper = mount(WlColorPicker, { props: { modelValue: "#ff000080", alpha: true, custom: true } });
+    const wrapper = mount(WlColorPicker, {
+      global: { stubs: { teleport: true } },
+      props: { modelValue: "#ff000080", alpha: true, custom: true }
+    });
     wrappers.push(wrapper);
+    await wrapper.get("button").trigger("click");
     expect(wrapper.findAll('input[type="range"]')).toHaveLength(4);
     await wrapper.get('[data-channel="h"]').setValue("120");
     expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["#00ff0080"]);
@@ -231,7 +236,8 @@ describe("ColorPicker alpha and HSV", () => {
     expect((wrapper.get('[data-channel="h"]').element as HTMLInputElement).value).toBe("240");
     await wrapper.setProps({ disabled: true });
     const count = wrapper.emitted("update:modelValue")!.length;
-    await wrapper.get('[data-channel="h"]').setValue("60");
+    expect(wrapper.find('[data-channel="h"]').exists()).toBe(false);
+    await wrapper.get("button").trigger("click");
     expect(wrapper.emitted("update:modelValue")).toHaveLength(count);
   });
 

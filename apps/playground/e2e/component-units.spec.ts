@@ -15,7 +15,7 @@ for (const theme of playgroundThemes) {
     await expect(field.locator(".wl-cal")).toHaveCSS("max-width", "380px");
     await expect(field.locator(".wl-progress")).toHaveCSS("max-width", "320px");
     const fluid = page.getByTestId("control-width-fixture").locator('[data-fluid="true"]');
-    for (const selector of [".wl-checkline", ".wl-cal", ".wl-progress", ".wl-color-picker__grid"]) {
+    for (const selector of [".wl-checkline", ".wl-cal", ".wl-progress", ".wl-color-picker"]) {
       await expect(fluid.locator(selector)).toHaveCSS("max-width", "none");
     }
 

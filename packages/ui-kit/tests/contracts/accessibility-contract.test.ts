@@ -139,13 +139,15 @@ describe("accessibility contract", () => {
         props: { swatches: ["#2563eb", "#2e9e68", "#d2494f"] }
       })
     );
-    const options = picker.findAll<HTMLElement>('[role="option"]');
-    expect(options.map((option) => option.attributes("tabindex"))).toEqual(["0", "-1", "-1"]);
+    await picker.get(".wl-color-picker__trigger").trigger("click");
+    const options = [...document.querySelectorAll<HTMLElement>('.wl-color-picker__grid [role="option"]')];
+    expect(options.map((option) => option.tabIndex)).toEqual([0, -1, -1]);
 
-    options[0]!.element.focus();
-    await options[0]!.trigger("keydown", { key: "ArrowRight" });
-    expect(document.activeElement).toBe(options[1]!.element);
-    expect(options[1]!.attributes("tabindex")).toBe("0");
+    options[0]!.focus();
+    options[0]!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    await nextTick();
+    expect(document.activeElement).toBe(options[1]);
+    expect(options[1]!.tabIndex).toBe(0);
   });
 
   it("keeps landmark, status and range semantics available to consumers", () => {

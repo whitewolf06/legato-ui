@@ -1,4 +1,5 @@
 {
+  "changelog.colorPickerPanel": "WlColorPicker now opens a gradient, hue slider and swatches from a compact HEX field. Use `alpha` for opacity and `:custom=\"false\"` to keep just the swatches and HEX input.",
   "changelog.actionTargetSize": "Increased the hit area of field actions and range slider handles to at least 24 pixels. The visible track keeps its original thickness.",
   "changelog.controlAlignment": "Fixed vertical alignment in compact date and autocomplete fields, text inputs, tree selectors, tabs and button labels. Field values and placeholders now share the same baseline.",
   "changelog.meterZones": "Added WlMeter for bounded measurements, five hardware and terminal icons, named WlSlider zones and `fromPercent` in `legato-ui/utils`.",

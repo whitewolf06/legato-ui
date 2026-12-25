@@ -90,7 +90,9 @@ describe("wlManifest", () => {
     }
     const color = wlManifest.find((entry) => entry.name === "WlColorPicker")!;
     expect(color.emits.find((event) => event.name === "update:modelValue")?.description)
-      .toBe("Новый нормализованный цвет #rrggbb.");
+      .toContain("#rrggbbaa");
+    expect(color.props.find((prop) => prop.name === "custom")?.default).toBe(true);
+    expect(color.props.find((prop) => prop.name === "alpha")?.default).toBe(false);
   });
 
   it("keeps enum defaults inside their documented values", () => {

@@ -4,6 +4,22 @@ Choose the section for the version or contract you are changing. Historical
 sections describe that release; they do not report current validation or a new
 publication. Stable public namespaces remain `Wl*`, `wl-*` and `--wl-*`.
 
+## WlColorPicker (unreleased)
+
+The HEX field and color sample stay visible. Opening the field mounts a panel
+in `body`. The gradient and hue control are now on by default. Pass
+`:custom="false"` to keep only the swatches and HEX entry. Pass
+`:swatches="[]"` to hide presets. The model still emits lowercase `#rrggbb`
+by default and `#rrggbbaa` when `alpha` is enabled.
+
+For scoped styles, apply a class through `pt.panel` or `pt.plane`. Existing
+`grid`, `swatch` and channel sections now live in the panel. In interaction
+tests, open the picker before querying those controls and use the trigger's
+`aria-controls` to locate the panel. The HEX field retains the form name,
+label and native attributes.
+
+## Earlier releases
+
 For the theme transition, selective CSS and new list and table options, see
 [Upgrading from 1.3.0 to 1.4.0](migration-1.4.0.md). The prepared 1.3.1 fixes
 are included in 1.4.0.

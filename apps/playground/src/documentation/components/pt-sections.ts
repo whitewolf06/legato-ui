@@ -570,6 +570,26 @@ export const documentationPtSections: Readonly<Record<string, readonly Documenta
       description: "documentation.strings.ptReviewRoot"
     },
     {
+      name: "trigger",
+      element: "button.wl-color-picker__trigger",
+      description: "documentation.strings.ptColorTrigger"
+    },
+    {
+      name: "preview",
+      element: "span.wl-color-picker__preview",
+      description: "documentation.strings.ptColorPreview"
+    },
+    {
+      name: "panel",
+      element: "div.wl-color-picker__panel",
+      description: "documentation.strings.ptColorPanel"
+    },
+    {
+      name: "plane",
+      element: "div.wl-color-picker__plane",
+      description: "documentation.strings.ptColorPlane"
+    },
+    {
       name: "grid",
       element: "div.wl-color-picker__grid",
       description: "documentation.strings.ptReviewGrid"
