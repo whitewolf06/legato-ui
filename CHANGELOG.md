@@ -7,7 +7,7 @@ Historical generated Changeset paragraphs are preserved in [the maintainer archi
 
 ## Unreleased
 
-## 1.7.0 — prepared
+## 1.7.0 — 2026-12-25
 
 - WlColorPicker now opens a gradient, hue slider and swatches from a compact HEX field. Use `alpha` for opacity and `:custom="false"` to keep just the swatches and HEX input.
 
